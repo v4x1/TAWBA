@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200" role="img" aria-label="Tawba icon: a sunset inside a prayer rug">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17122E"/><stop offset="1" stop-color="#4A2246"/></linearGradient><linearGradient id="rug1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3A62"/><stop offset="0.55" stop-color="#C25558"/><stop offset="1" stop-color="#F09A5C"/></linearGradient><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2350"/><stop offset="0.45" stop-color="#8E3F5C"/><stop offset="0.72" stop-color="#E2734A"/><stop offset="1" stop-color="#FFC56B"/></linearGradient>
+<clipPath id="arch1"><path d="M60 164V90C60 64 85 56 100 36C115 56 140 64 140 90V164Z"/></clipPath></defs>
+<rect width="200" height="200" fill="url(#bg1)"/>
+<path d="M55.0 21v-4q0 -4 -3.2 -9M55.0 17v-10M55.0 17q0 -4 3.2 -9M55.0 179v4q0 4 -3.2 9M55.0 183v10M55.0 183q0 4 3.2 9M66.25 21v-4q0 -4 -3.2 -9M66.25 17v-10M66.25 17q0 -4 3.2 -9M66.25 179v4q0 4 -3.2 9M66.25 183v10M66.25 183q0 4 3.2 9M77.5 21v-4q0 -4 -3.2 -9M77.5 17v-10M77.5 17q0 -4 3.2 -9M77.5 179v4q0 4 -3.2 9M77.5 183v10M77.5 183q0 4 3.2 9M88.75 21v-4q0 -4 -3.2 -9M88.75 17v-10M88.75 17q0 -4 3.2 -9M88.75 179v4q0 4 -3.2 9M88.75 183v10M88.75 183q0 4 3.2 9M100.0 21v-4q0 -4 -3.2 -9M100.0 17v-10M100.0 17q0 -4 3.2 -9M100.0 179v4q0 4 -3.2 9M100.0 183v10M100.0 183q0 4 3.2 9M111.25 21v-4q0 -4 -3.2 -9M111.25 17v-10M111.25 17q0 -4 3.2 -9M111.25 179v4q0 4 -3.2 9M111.25 183v10M111.25 183q0 4 3.2 9M122.5 21v-4q0 -4 -3.2 -9M122.5 17v-10M122.5 17q0 -4 3.2 -9M122.5 179v4q0 4 -3.2 9M122.5 183v10M122.5 183q0 4 3.2 9M133.75 21v-4q0 -4 -3.2 -9M133.75 17v-10M133.75 17q0 -4 3.2 -9M133.75 179v4q0 4 -3.2 9M133.75 183v10M133.75 183q0 4 3.2 9M145.0 21v-4q0 -4 -3.2 -9M145.0 17v-10M145.0 17q0 -4 3.2 -9M145.0 179v4q0 4 -3.2 9M145.0 183v10M145.0 183q0 4 3.2 9" fill="none" stroke="#F6B57A" stroke-width="1.3" stroke-linecap="round"/><path d="M55.0 17.5h0M55.0 182.5h0M66.25 17.5h0M66.25 182.5h0M77.5 17.5h0M77.5 182.5h0M88.75 17.5h0M88.75 182.5h0M100.0 17.5h0M100.0 182.5h0M111.25 17.5h0M111.25 182.5h0M122.5 17.5h0M122.5 182.5h0M133.75 17.5h0M133.75 182.5h0M145.0 17.5h0M145.0 182.5h0" stroke="#FFD9A0" stroke-width="4.6" stroke-linecap="round"/>
+<rect x="46" y="21" width="108" height="158" rx="9" fill="url(#rug1)"/>
+<rect x="53" y="28" width="94" height="144" rx="5" fill="none" stroke="#FFD9A0" stroke-opacity="0.55" stroke-width="2"/>
+<g clip-path="url(#arch1)">
+<rect x="60" y="30" width="80" height="140" fill="url(#sky1)"/>
+<circle cx="100" cy="128" r="23" fill="#FFE6AE"/>
+<path d="M58 132C76 122 92 128 106 135C120 141 132 134 142 129V170H58Z" fill="#8C3B3A"/>
+<path d="M58 152C74 156 88 139 108 141C124 143 134 153 142 151V170H58Z" fill="#4C2138"/>
+<circle cx="100" cy="66" r="3" fill="#FFF3D6"/>
+</g>
+<path d="M60 164V90C60 64 85 56 100 36C115 56 140 64 140 90V164Z" fill="none" stroke="#FFD9A0" stroke-width="3" stroke-linejoin="round"/>
+</svg>
