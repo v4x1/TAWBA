@@ -7,7 +7,12 @@ plugins {
 
 android {
     namespace = "com.v4x1.tawba"
-    compileSdk = 37
+    // Android 17 with its minor SDK release, which the current AndroidX libraries require.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.v4x1.tawba"
