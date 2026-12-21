@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tawba</string>
+    <string name="wordmark" translatable="false">توبة</string>
+
+    <string name="tab_prayer">Prayer</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_tasbih">Tasbih</string>
+    <string name="tab_adhkar">Adhkar</string>
+    <string name="tab_calendar">Calendar</string>
+
+    <string name="qibla_title" translatable="false">القبلة</string>
+    <string name="qibla_subtitle">Qibla direction</string>
+    <string name="tasbih_title" translatable="false">التسبيح</string>
+    <string name="tasbih_subtitle">Tasbih counter</string>
+    <string name="adhkar_title" translatable="false">الأذكار</string>
+    <string name="adhkar_subtitle">Remembrance</string>
+    <string name="calendar_title" translatable="false">التقويم</string>
+    <string name="calendar_subtitle">Calendar</string>
+    <string name="settings_title" translatable="false">الإعدادات</string>
+    <string name="settings_subtitle">Settings</string>
+
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="coming_soon">This screen is being built.</string>
+
+    <string name="section_app">App</string>
+    <string name="setting_language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_ar" translatable="false">العربية</string>
+</resources>

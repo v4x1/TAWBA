@@ -1,0 +1,111 @@
+package com.v4x1.tawba.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import com.v4x1.tawba.R
+
+val Night = Color(0xFF17122E)
+val Plum = Color(0xFF4A2246)
+val Rose = Color(0xFFC25558)
+val Ember = Color(0xFFF09A5C)
+val Gold = Color(0xFFFFD9A0)
+val Cream = Color(0xFFF4EAD5)
+val Surface = Color(0xFF221638)
+
+/** Everything a seasonal theme may change. Screens read these values and never hard-code them. */
+@Immutable
+data class SeasonPalette(
+    /** Sky gradient stops of the header, top to bottom. */
+    val sky: List<Pair<Float, Color>>,
+    val duneBack: Color,
+    val duneFront: Color,
+    val sun: Color,
+    val backgroundTop: Color,
+    val backgroundBottom: Color,
+    val surface: Color,
+)
+
+val DefaultPalette = SeasonPalette(
+    sky = listOf(
+        0f to Color(0xFF2F2350),
+        0.32f to Color(0xFF603257),
+        0.63f to Color(0xFF94435B),
+        1f to Color(0xFFD9724C),
+    ),
+    duneBack = Color(0xFF8C3B3A),
+    duneFront = Color(0xFF4C2138),
+    sun = Color(0xFFFFE6AE),
+    backgroundTop = Night,
+    backgroundBottom = Color(0xFF35214F),
+    surface = Surface,
+)
+
+val LocalSeason = staticCompositionLocalOf { DefaultPalette }
+
+val ArefRuqaa = FontFamily(
+    Font(R.font.aref_ruqaa, FontWeight.Normal),
+    Font(R.font.aref_ruqaa_bold, FontWeight.Bold),
+)
+val ReemKufi = FontFamily(
+    Font(R.font.reem_kufi, FontWeight.Normal),
+    Font(R.font.reem_kufi_medium, FontWeight.Medium),
+)
+val Amiri = FontFamily(Font(R.font.amiri))
+
+private fun Typography.withFamily(family: FontFamily): Typography {
+    fun TextStyle.f() = copy(fontFamily = family)
+    return Typography(
+        displayLarge = displayLarge.f(),
+        displayMedium = displayMedium.f(),
+        displaySmall = displaySmall.f(),
+        headlineLarge = headlineLarge.f(),
+        headlineMedium = headlineMedium.f(),
+        headlineSmall = headlineSmall.f(),
+        titleLarge = titleLarge.f(),
+        titleMedium = titleMedium.f(),
+        titleSmall = titleSmall.f(),
+        bodyLarge = bodyLarge.f(),
+        bodyMedium = bodyMedium.f(),
+        bodySmall = bodySmall.f(),
+        labelLarge = labelLarge.f(),
+        labelMedium = labelMedium.f(),
+        labelSmall = labelSmall.f(),
+    )
+}
+
+private val Colors = darkColorScheme(
+    primary = Gold,
+    onPrimary = Night,
+    secondary = Ember,
+    onSecondary = Night,
+    tertiary = Rose,
+    background = Night,
+    onBackground = Cream,
+    surface = Surface,
+    onSurface = Cream,
+    surfaceContainer = Surface,
+    surfaceContainerHigh = Color(0xFF2B1D44),
+    onSurfaceVariant = Cream,
+    outline = Gold.copy(alpha = 0.3f),
+)
+
+@Composable
+fun TawbaTheme(palette: SeasonPalette = DefaultPalette, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalSeason provides palette) {
+        MaterialTheme(
+            colorScheme = Colors,
+            typography = Typography().withFamily(ReemKufi),
+            content = content,
+        )
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">توبة</string>
+
+    <string name="tab_prayer">الصلاة</string>
+    <string name="tab_qibla">القبلة</string>
+    <string name="tab_tasbih">التسبيح</string>
+    <string name="tab_adhkar">الأذكار</string>
+    <string name="tab_calendar">التقويم</string>
+
+    <string name="qibla_subtitle">اتجاه القبلة</string>
+    <string name="tasbih_subtitle">عدّاد التسبيح</string>
+    <string name="adhkar_subtitle">ذكر الله</string>
+    <string name="calendar_subtitle">الهجري والميلادي</string>
+    <string name="settings_subtitle">خيارات التطبيق</string>
+
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_back">رجوع</string>
+    <string name="coming_soon">هذه الشاشة قيد الإنجاز.</string>
+
+    <string name="section_app">التطبيق</string>
+    <string name="setting_language">اللغة</string>
+    <string name="language_system">لغة الهاتف</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tawba</string>
+
+    <string name="tab_prayer">Prière</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_tasbih">Tasbih</string>
+    <string name="tab_adhkar">Adhkar</string>
+    <string name="tab_calendar">Calendrier</string>
+
+    <string name="qibla_subtitle">Direction de la Qibla</string>
+    <string name="tasbih_subtitle">Compteur de tasbih</string>
+    <string name="adhkar_subtitle">Invocations</string>
+    <string name="calendar_subtitle">Calendrier</string>
+    <string name="settings_subtitle">Réglages</string>
+
+    <string name="action_settings">Réglages</string>
+    <string name="action_back">Retour</string>
+    <string name="coming_soon">Cet écran est en cours de création.</string>
+
+    <string name="section_app">Application</string>
+    <string name="setting_language">Langue</string>
+    <string name="language_system">Langue du téléphone</string>
+</resources>
