@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # only used to publish screenshots and error logs to the ci-results branch
+  contents: write # publishes test results and the beta APK release
 
 jobs:
   build:
@@ -50,6 +50,20 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash .github/scripts/screens.sh
+
+      - name: Publish beta APK
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view beta-latest >/dev/null 2>&1; then
+            gh release create beta-latest \
+              --title "Tawba Beta" \
+              --notes "Latest automatically built Android beta for testing. This is a prerelease, not a production release." \
+              --prerelease \
+              --target "$GITHUB_SHA"
+          fi
+          gh release upload beta-latest app/build/outputs/apk/debug/app-debug.apk --clobber
 
       - name: Publish results
         if: always()
