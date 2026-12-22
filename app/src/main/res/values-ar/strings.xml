@@ -21,4 +21,85 @@
     <string name="section_app">التطبيق</string>
     <string name="setting_language">اللغة</string>
     <string name="language_system">لغة الهاتف</string>
+
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="prayer_jumuah">الجمعة</string>
+    <string name="next_prayer">الصلاة القادمة · %1$s</string>
+    <string name="date_line">%1$s · %2$s</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="times_unavailable">لا يمكن حساب مواقيت الصلاة هنا اليوم.</string>
+    <string name="no_place_title">أين أنت؟</string>
+    <string name="no_place_text">اختر موقعك لعرض مواقيت الصلاة. يبقى الموقع على هاتفك.</string>
+    <string name="action_choose_location">اختيار الموقع</string>
+    <string name="action_change_location">تغيير الموقع</string>
+    <string name="method_change_title">تغيير طريقة الحساب؟</string>
+    <string name="method_change_text">أنت الآن في بلد آخر. هل تريد استعمال طريقة %1$s؟</string>
+    <string name="method_change_accept">استعمالها</string>
+    <string name="method_change_keep">الإبقاء على طريقتي</string>
+    <string name="location_title">الموقع</string>
+    <string name="location_subtitle">مكان صلاتك</string>
+    <string name="action_use_gps">استعمال موقعي</string>
+    <string name="location_why">يكفي موقع تقريبي، ولا يغادر هاتفك أبدا.</string>
+    <string name="gps_denied">الإذن بالوصول إلى الموقع مرفوض. يمكنك السماح به من إعدادات الهاتف أو البحث عن مدينتك.</string>
+    <string name="gps_disabled">خدمة الموقع في الهاتف متوقفة. شغّلها أو ابحث عن مدينتك.</string>
+    <string name="gps_failed">تعذّر تحديد موقعك. أعد المحاولة قرب نافذة أو ابحث عن مدينتك.</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="search_city">ابحث عن مدينة</string>
+    <string name="no_results">لم يتم العثور على مدينة.</string>
+    <string name="saved_places">الأماكن المحفوظة</string>
+    <string name="from_gps">من موقعك</string>
+    <string name="action_delete">حذف</string>
+    <string name="geonames_credit">بيانات المدن: GeoNames (geonames.org)، رخصة CC BY 4.0</string>
+    <string name="section_prayer">مواقيت الصلاة</string>
+    <string name="section_calendar">التقويم</string>
+    <string name="setting_location">الموقع</string>
+    <string name="not_set">غير محدد</string>
+    <string name="setting_method">طريقة الحساب</string>
+    <string name="method_tunisia">تونس (18° / 18°)</string>
+    <string name="method_algeria">الجزائر (18° / 17°)</string>
+    <string name="method_morocco">المغرب (19° / 17°)</string>
+    <string name="method_egypt">مصر (19.5° / 17.5°)</string>
+    <string name="method_umm_al_qura">أم القرى</string>
+    <string name="method_mwl">رابطة العالم الإسلامي (18° / 17°)</string>
+    <string name="method_custom">زوايا مخصصة</string>
+    <string name="setting_fajr_angle">زاوية الفجر</string>
+    <string name="setting_isha_angle">زاوية العشاء</string>
+    <string name="setting_asr">العصر</string>
+    <string name="asr_standard">الجمهور (مالكي، شافعي، حنبلي)</string>
+    <string name="asr_hanafi">حنفي</string>
+    <string name="setting_high_latitude">المناطق القطبية</string>
+    <string name="latitude_automatic">تلقائي</string>
+    <string name="latitude_middle">منتصف الليل</string>
+    <string name="latitude_seventh">سُبع الليل</string>
+    <string name="latitude_angle">حسب الزاوية</string>
+    <string name="setting_adjust">تعديل الدقائق</string>
+    <string name="adjusted">معدَّل</string>
+    <string name="setting_hijri">تعديل التاريخ الهجري</string>
+    <string name="setting_clock">الساعة</string>
+    <string name="clock_system">حسب الهاتف</string>
+    <string name="clock_24">24 ساعة</string>
+    <string name="clock_12">12 ساعة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_done">تم</string>
+    <string name="action_increase">زيادة %1$s</string>
+    <string name="action_decrease">إنقاص %1$s</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
 </resources>

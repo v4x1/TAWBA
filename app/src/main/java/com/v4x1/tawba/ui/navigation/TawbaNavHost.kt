@@ -17,6 +17,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.v4x1.tawba.R
 import com.v4x1.tawba.ui.components.BottomBar
+import com.v4x1.tawba.ui.screens.LocationScreen
 import com.v4x1.tawba.ui.screens.PlaceholderScreen
 import com.v4x1.tawba.ui.screens.PrayerScreen
 import com.v4x1.tawba.ui.screens.SettingsScreen
@@ -30,20 +31,23 @@ enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val ic
 }
 
 private const val SETTINGS = "settings"
+private const val LOCATION = "location"
 
 @Composable
 fun TawbaNavHost(startTab: String? = null) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
-    val start = startTab?.takeIf { s -> s == SETTINGS || Tab.entries.any { it.route == s } }
+    val start = startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || Tab.entries.any { it.route == s } }
         ?: Tab.Prayer.route
+
+    val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
     Scaffold(
         // Each screen handles the status bar itself, so the header art can sit behind it.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (route != SETTINGS) {
+            if (route != SETTINGS && route != LOCATION) {
                 BottomBar(
                     current = Tab.entries.find { it.route == route },
                     onSelect = { tab ->
@@ -65,7 +69,10 @@ fun TawbaNavHost(startTab: String? = null) {
             exitTransition = { fadeOut() },
         ) {
             composable(Tab.Prayer.route) {
-                PrayerScreen(onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } })
+                PrayerScreen(
+                    onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
+                    onOpenLocation = openLocation,
+                )
             }
             composable(Tab.Qibla.route) { PlaceholderScreen(R.string.qibla_title, R.string.qibla_subtitle) }
             composable(Tab.Tasbih.route) { PlaceholderScreen(R.string.tasbih_title, R.string.tasbih_subtitle) }
@@ -73,7 +80,10 @@ fun TawbaNavHost(startTab: String? = null) {
             composable(Tab.Calendar.route) {
                 PlaceholderScreen(R.string.calendar_title, R.string.calendar_subtitle)
             }
-            composable(SETTINGS) { SettingsScreen(onBack = { navController.popBackStack() }) }
+            composable(SETTINGS) {
+                SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation)
+            }
+            composable(LOCATION) { LocationScreen(onDone = { navController.popBackStack() }) }
         }
     }
 }

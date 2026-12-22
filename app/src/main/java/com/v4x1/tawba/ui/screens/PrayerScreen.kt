@@ -1,60 +1,288 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
+import com.v4x1.tawba.domain.Prayer
+import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.arabicPrayerName
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
+import com.v4x1.tawba.ui.countdown
+import com.v4x1.tawba.ui.displayName
+import com.v4x1.tawba.ui.hijriText
+import com.v4x1.tawba.ui.methodName
+import com.v4x1.tawba.ui.prayerName
+import com.v4x1.tawba.ui.rememberTimeFormatter
 import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Cream
+import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
+import com.v4x1.tawba.ui.theme.LocalSeason
+import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.Surface
+import com.v4x1.tawba.ui.time
+import java.time.DayOfWeek
+import java.time.format.DateTimeFormatter
 
 @Composable
-fun PrayerScreen(onOpenSettings: () -> Unit) {
+fun PrayerScreen(
+    onOpenSettings: () -> Unit,
+    onOpenLocation: () -> Unit,
+    viewModel: PrayerViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val ready = state as? PrayerUiState.Ready
+
     ScreenScaffold(
         header = {
-            SunsetHeader(minHeight = 270.dp) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.wordmark), fontFamily = ArefRuqaa, fontSize = 26.sp, color = Cream)
-                    FilledIconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.size(48.dp),
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = Surface.copy(alpha = 0.65f),
-                            contentColor = Gold,
-                        ),
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_settings),
-                            contentDescription = stringResource(R.string.action_settings),
-                        )
-                    }
+            SunsetHeader(minHeight = 290.dp) {
+                Column(Modifier.fillMaxWidth()) {
+                    TopRow(onOpenSettings)
+                    if (ready != null) HeaderInfo(ready, onOpenLocation)
                 }
             }
         },
     ) {
-        Text(stringResource(R.string.coming_soon), textAlign = TextAlign.Center)
+        when (val current = state) {
+            PrayerUiState.Loading -> Unit
+            PrayerUiState.NoPlace -> NoPlaceCard(onOpenLocation)
+            is PrayerUiState.Ready -> {
+                if (current.day == null) {
+                    Text(stringResource(R.string.times_unavailable), textAlign = TextAlign.Center)
+                } else {
+                    PrayerList(current)
+                }
+            }
+        }
+    }
+
+    ready?.suggestion?.let { suggestion ->
+        val name = stringResource(methodName(suggestion.method))
+        AlertDialog(
+            onDismissRequest = { viewModel.answer(suggestion, accept = false) },
+            title = { Text(stringResource(R.string.method_change_title)) },
+            text = { Text(stringResource(R.string.method_change_text, name)) },
+            confirmButton = {
+                TextButton(onClick = { viewModel.answer(suggestion, accept = true) }) {
+                    Text(stringResource(R.string.method_change_accept))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.answer(suggestion, accept = false) }) {
+                    Text(stringResource(R.string.method_change_keep))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun TopRow(onOpenSettings: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.wordmark), fontFamily = ArefRuqaa, fontSize = 26.sp, color = Cream)
+        FilledIconButton(
+            onClick = onOpenSettings,
+            modifier = Modifier.size(48.dp),
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = Surface.copy(alpha = 0.65f),
+                contentColor = Gold,
+            ),
+        ) {
+            Icon(painterResource(R.drawable.ic_settings), contentDescription = stringResource(R.string.action_settings))
+        }
+    }
+}
+
+@Composable
+private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val friday = state.date.dayOfWeek == DayOfWeek.FRIDAY
+    // In Tunisia, Algeria and Morocco the Arabic month names differ, so keep the place's region.
+    val dateLocale = if (locale.language == "ar") java.util.Locale("ar", state.place.country) else locale
+    val gregorian = DateTimeFormatter.ofPattern("EEEE d MMMM", dateLocale).format(state.date)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 24.dp, end = 24.dp, bottom = 62.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        val moment = state.moment
+        if (moment != null) {
+            val nextFriday = moment.nextAt.atZone(state.zone).dayOfWeek == DayOfWeek.FRIDAY
+            Text(
+                stringResource(R.string.next_prayer, stringResource(prayerName(moment.next, nextFriday))),
+                fontSize = 17.sp,
+                textAlign = TextAlign.Center,
+            )
+            val (main, seconds) = countdown(state.now, moment.nextAt)
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row {
+                    Text(main, fontSize = 68.sp, color = Color.White, modifier = Modifier.alignByBaseline())
+                    Text(seconds, fontSize = 24.sp, color = Cream, modifier = Modifier.alignByBaseline())
+                }
+            }
+        }
+        Text(
+            stringResource(R.string.date_line, hijriText(state.hijri), gregorian),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            state.place.displayName(appLanguage()) + if (friday) " · " + stringResource(R.string.arabic_jumuah) else "",
+            color = Gold,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClickLabel = stringResource(R.string.action_change_location), onClick = onOpenLocation)
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        )
+    }
+}
+
+@Composable
+private fun NoPlaceCard(onOpenLocation: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(LocalSeason.current.surface)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            stringResource(R.string.no_place_title),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.no_place_text),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+        )
+        Button(onClick = onOpenLocation) { Text(stringResource(R.string.action_choose_location)) }
+    }
+}
+
+/**
+ * The prayer list is never mirrored: in Arabic the name stays on the left and the time on the right,
+ * as the design requires.
+ */
+@Composable
+private fun PrayerList(state: PrayerUiState.Ready) {
+    val day = state.day ?: return
+    val arabic = appLanguage() == "ar"
+    val friday = state.date.dayOfWeek == DayOfWeek.FRIDAY
+    val formatter = rememberTimeFormatter(state.clockFormat)
+    val shape = RoundedCornerShape(18.dp)
+
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(LocalSeason.current.surface)
+                .border(1.dp, Gold.copy(alpha = 0.25f), shape)
+                .padding(6.dp),
+        ) {
+            Prayer.entries.forEach { prayer ->
+                val current = state.moment?.current == prayer
+                val textColor = if (current) Night else Cream
+                val arabicColor = if (current) Night else Gold
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .then(
+                            if (current) {
+                                Modifier.background(Brush.horizontalGradient(listOf(Gold, Ember)))
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .semantics(mergeDescendants = true) { selected = current }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (arabic) {
+                        Text(
+                            stringResource(arabicPrayerName(prayer, friday)),
+                            fontSize = 19.sp,
+                            color = textColor,
+                            modifier = Modifier.weight(1f),
+                        )
+                    } else {
+                        Text(
+                            stringResource(prayerName(prayer, friday)),
+                            fontSize = 16.sp,
+                            color = textColor,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            stringResource(arabicPrayerName(prayer, friday)),
+                            fontSize = 19.sp,
+                            color = arabicColor,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Text(
+                        formatter.time(day.at(prayer), state.zone),
+                        fontSize = 20.sp,
+                        color = textColor,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
     }
 }

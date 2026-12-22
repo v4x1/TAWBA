@@ -21,4 +21,85 @@
     <string name="section_app">Application</string>
     <string name="setting_language">Langue</string>
     <string name="language_system">Langue du téléphone</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Chourouk</string>
+    <string name="prayer_dhuhr">Dhohr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghreb</string>
+    <string name="prayer_isha">Icha</string>
+    <string name="prayer_jumuah">Joumoua</string>
+    <string name="next_prayer">Prochaine prière · %1$s</string>
+    <string name="date_line">%1$s · %2$s</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="times_unavailable">Les horaires ne peuvent pas être calculés ici aujourd’hui.</string>
+    <string name="no_place_title">Où êtes-vous ?</string>
+    <string name="no_place_text">Choisissez votre lieu pour voir vos horaires de prière. Il reste sur votre téléphone.</string>
+    <string name="action_choose_location">Choisir le lieu</string>
+    <string name="action_change_location">Changer de lieu</string>
+    <string name="method_change_title">Changer de méthode de calcul ?</string>
+    <string name="method_change_text">Vous êtes dans un autre pays. Utiliser la méthode %1$s ?</string>
+    <string name="method_change_accept">L’utiliser</string>
+    <string name="method_change_keep">Garder la mienne</string>
+    <string name="location_title">Lieu</string>
+    <string name="location_subtitle">Où vous priez</string>
+    <string name="action_use_gps">Utiliser ma position</string>
+    <string name="location_why">Une position approximative suffit. Elle ne quitte jamais votre téléphone.</string>
+    <string name="gps_denied">L’accès à la position est refusé. Autorisez-le dans les réglages ou cherchez votre ville.</string>
+    <string name="gps_disabled">La localisation du téléphone est désactivée. Activez-la ou cherchez votre ville.</string>
+    <string name="gps_failed">Position introuvable. Réessayez près d’une fenêtre ou cherchez votre ville.</string>
+    <string name="action_open_settings">Ouvrir les réglages</string>
+    <string name="search_city">Chercher une ville</string>
+    <string name="no_results">Aucune ville trouvée.</string>
+    <string name="saved_places">Lieux enregistrés</string>
+    <string name="from_gps">Depuis votre position</string>
+    <string name="action_delete">Retirer</string>
+    <string name="geonames_credit">Données des villes : GeoNames (geonames.org), CC BY 4.0</string>
+    <string name="section_prayer">Horaires de prière</string>
+    <string name="section_calendar">Calendrier</string>
+    <string name="setting_location">Lieu</string>
+    <string name="not_set">Non défini</string>
+    <string name="setting_method">Méthode de calcul</string>
+    <string name="method_tunisia">Tunisie (18° / 18°)</string>
+    <string name="method_algeria">Algérie (18° / 17°)</string>
+    <string name="method_morocco">Maroc (19° / 17°)</string>
+    <string name="method_egypt">Égypte (19,5° / 17,5°)</string>
+    <string name="method_umm_al_qura">Oumm al-Qura</string>
+    <string name="method_mwl">Ligue islamique mondiale (18° / 17°)</string>
+    <string name="method_custom">Angles personnalisés</string>
+    <string name="setting_fajr_angle">Angle du Fajr</string>
+    <string name="setting_isha_angle">Angle de l’Icha</string>
+    <string name="setting_asr">Asr</string>
+    <string name="asr_standard">Standard (malikite, chafiite, hanbalite)</string>
+    <string name="asr_hanafi">Hanafite</string>
+    <string name="setting_high_latitude">Hautes latitudes</string>
+    <string name="latitude_automatic">Automatique</string>
+    <string name="latitude_middle">Milieu de la nuit</string>
+    <string name="latitude_seventh">Septième de la nuit</string>
+    <string name="latitude_angle">Selon l’angle</string>
+    <string name="setting_adjust">Ajuster les minutes</string>
+    <string name="adjusted">Ajusté</string>
+    <string name="setting_hijri">Ajustement de la date hégirienne</string>
+    <string name="setting_clock">Horloge</string>
+    <string name="clock_system">Réglage du téléphone</string>
+    <string name="clock_24">24 heures</string>
+    <string name="clock_12">12 heures</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_increase">Augmenter %1$s</string>
+    <string name="action_decrease">Diminuer %1$s</string>
+    <string-array name="hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabia al-Awwal</item>
+        <item>Rabia al-Thani</item>
+        <item>Joumada al-Oula</item>
+        <item>Joumada al-Thania</item>
+        <item>Rajab</item>
+        <item>Chaabane</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhou al-Qida</item>
+        <item>Dhou al-Hijja</item>
+    </string-array>
 </resources>

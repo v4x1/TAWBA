@@ -70,6 +70,11 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.hilt.viewmodel.compose)
     ksp(libs.hilt.compiler)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.datastore)
+    implementation(libs.adhan)
 
     testImplementation(libs.junit)
 }
