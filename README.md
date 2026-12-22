@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" width="100%" alt="Tawba — توبة: prayer times, Qibla, Tasbih and Adhkar">
+  <img src="docs/banner.webp" width="100%" alt="Tawba — توبة: prayer times, Qibla, Tasbih and Adhkar">
 </p>
 
 <p align="center">
