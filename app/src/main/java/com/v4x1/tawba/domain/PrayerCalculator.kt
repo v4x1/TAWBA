@@ -58,9 +58,9 @@ object PrayerCalculator {
             prayerAdjustments = PrayerAdjustments(
                 fajr = minutes(Prayer.FAJR),
                 sunrise = minutes(Prayer.SUNRISE),
-                dhuhr = minutes(Prayer.DHUHR),
+                dhuhr = minutes(Prayer.DHUHR) + settings.method.dhuhrOffset,
                 asr = minutes(Prayer.ASR),
-                maghrib = minutes(Prayer.MAGHRIB),
+                maghrib = minutes(Prayer.MAGHRIB) + settings.method.maghribOffset,
                 isha = minutes(Prayer.ISHA),
             ),
         )

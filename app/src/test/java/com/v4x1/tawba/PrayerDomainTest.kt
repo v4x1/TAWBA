@@ -38,13 +38,29 @@ class PrayerDomainTest {
         }
     }
 
-    // Reference values from the Adhan JavaScript library (18° / 18°), by the same authors.
-    // Still to be compared with the official Tunisian timetable.
+    // Adhan JavaScript library (18° / 18°) plus the Tunisian offsets on Dhuhr (+7) and Maghrib (+3),
+    // which match the timetable of the National Institute of Meteorology (meteo.tn).
     @Test
-    fun tunisWinter() = assertTimes(LocalDate.of(2026, 12, 21), "05:55", "07:28", "12:17", "14:49", "17:07", "18:40")
+    fun tunisWinter() = assertTimes(LocalDate.of(2026, 12, 21), "05:55", "07:28", "12:24", "14:49", "17:10", "18:40")
 
     @Test
-    fun tunisSummer() = assertTimes(LocalDate.of(2026, 6, 21), "03:08", "05:01", "12:21", "16:13", "19:42", "21:34")
+    fun tunisSummer() = assertTimes(LocalDate.of(2026, 6, 21), "03:08", "05:01", "12:28", "16:13", "19:45", "21:34")
+
+    /** The official times published for Tunis on 22 December 2026 (Sunrise is not listed). */
+    @Test
+    fun matchesTheOfficialTunisianTimetable() {
+        val date = LocalDate.of(2026, 12, 22)
+        val official = mapOf(
+            Prayer.FAJR to "05:55", Prayer.DHUHR to "12:25", Prayer.ASR to "14:49",
+            Prayer.MAGHRIB to "17:10", Prayer.ISHA to "18:41",
+        )
+        official.forEach { (prayer, text) ->
+            val (hour, minute) = text.split(':').map(String::toInt)
+            val wanted = ZonedDateTime.of(date.atTime(hour, minute), zone).toInstant()
+            val difference = abs(Duration.between(wanted, times(date).at(prayer)).toMinutes())
+            assertTrue("$prayer is off by $difference minutes", difference <= 1)
+        }
+    }
 
     @Test
     fun minuteAdjustmentsMoveOnlyThatPrayer() {

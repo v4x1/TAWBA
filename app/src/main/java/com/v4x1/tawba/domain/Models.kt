@@ -17,8 +17,14 @@ data class Place(
     val fromGps: Boolean = false,
 )
 
-enum class Method(val fajr: Double, val isha: Double) {
-    TUNISIA(18.0, 18.0),
+enum class Method(
+    val fajr: Double,
+    val isha: Double,
+    /** Minutes the official timetable adds to the astronomical time. */
+    val dhuhrOffset: Int = 0,
+    val maghribOffset: Int = 0,
+) {
+    TUNISIA(18.0, 18.0, dhuhrOffset = 7, maghribOffset = 3),
     ALGERIA(18.0, 17.0),
     MOROCCO(19.0, 17.0),
     EGYPT(19.5, 17.5),
