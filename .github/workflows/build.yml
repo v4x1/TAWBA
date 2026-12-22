@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # only used to publish screenshots and error logs to the ci-results branch
+  contents: write # publishes test results and the beta APK release
 
 jobs:
   build:
@@ -46,6 +46,22 @@ jobs:
           name: tawba-release-test-signed
           path: app/build/outputs/apk/release/app-release.apk
 
+      # Publish immediately after compilation and unit tests so the beta is
+      # available without waiting for the slower emulator screenshots.
+      - name: Publish beta APK
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view beta-latest >/dev/null 2>&1; then
+            gh release create beta-latest \
+              --title "Tawba Beta" \
+              --notes "Latest automatically built Android beta for testing. This is a prerelease, not a production release." \
+              --prerelease \
+              --target "$GITHUB_SHA"
+          fi
+          gh release upload beta-latest app/build/outputs/apk/debug/app-debug.apk --clobber
+
       - name: Enable KVM for the virtual phone
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -76,7 +92,7 @@ jobs:
           path: app/build/outputs/apk/release/app-release.apk
 
       - name: Publish results
-        if: always()
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           STATUS: ${{ job.status }}

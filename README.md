@@ -1,19 +1,99 @@
-# Tawba (توبة)
+<p align="center">
+  <img src="docs/banner.png" width="100%" alt="Tawba — توبة: prayer times, Qibla, Tasbih and Adhkar">
+</p>
 
-An ad-free Muslim daily companion for Android. No accounts, no ads, no tracking, no internet permission.
+<p align="center">
+  <a href="https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk">
+    <img src="docs/download.webp" width="320" alt="Download the beta — Android APK, free">
+  </a>
+</p>
 
-## Get the app on your phone
+<p align="center">
+  <strong>Android 8.0+</strong> · Version <strong>0.2.0 beta</strong> · Free
+</p>
 
-1. Open this repository on GitHub and tap **Actions**.
-2. Open the newest **Build** run that has a green check mark.
-3. Under **Artifacts**, download one of these (you must be signed in to GitHub):
-   - **tawba-release-apk** – signed with your own key (appears once the key is set up, see below).
-   - **tawba-release-test-signed** – the same small, fast app, signed with the public test key.
-   - **tawba-test-apk** – the larger developer build.
-4. Unzip it, open the `.apk` on your phone and allow installing from that source.
+<p align="center">
+  <a href="#screens">Screens</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#versions">Versions</a> ·
+  <a href="#install">Install</a> ·
+  <a href="https://github.com/v4x1/TAWBA/issues">Report a problem</a>
+</p>
 
-Android only updates an app with an APK signed by the same key. If you move from a test-signed APK to
-your own key, uninstall the old app first.
+<p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
+
+An ad-free Muslim daily companion for Android. No accounts, no ads, no tracking, and no internet permission. Tawba is designed to work offline.
+
+## Screens
+
+The screenshots below are captured from the Android app in the project's automated emulator tests.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Prayer times</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-prayer.png" width="100%" alt="Tawba prayer times screen">
+    </td>
+    <td width="50%" align="center">
+      <strong>Qibla compass</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-qibla.png" width="100%" alt="Tawba Qibla compass screen">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Tasbih counter</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-tasbih.png" width="100%" alt="Tawba Tasbih counter screen">
+    </td>
+    <td width="50%" align="center">
+      <strong>Settings</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-settings.png" width="100%" alt="Tawba settings screen">
+    </td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
+
+## Features
+
+| Feature | What is available in this beta |
+|---|---|
+| 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
+| 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
+| 🧭 **Qibla** | A live compass that points toward the Kaaba |
+| 📿 **Tasbih** | Tap or swipe the beads; choose 33, 99, 100 or a custom target |
+| 📖 **Adhkar** | Categories, search, favourites, repeat counter and your own adhkar |
+| 🗓️ **Calendar** | Gregorian and Hijri month view with Islamic events |
+| 🌙 **Seasons** | Special looks for Ramadan, Eid al-Fitr and Eid al-Adha |
+| 📍 **Location** | Search for a city, or use the device’s location |
+| 🌍 **Languages** | العربية · English · Français |
+| 🔒 **Private by design** | No accounts, no ads, no tracking, no internet permission; works offline |
+
+**Still needed:** the adhkar and tasbih texts are obvious placeholders, and no adhan recording is included.
+See [Your files](#your-files).
+
+<p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
+
+## Versions
+
+| Version | Version code | Release date | Android | Download |
+|---|---:|---|---|---|
+| **0.2.0 beta** | 2 | 2026-12-22 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/beta-latest) |
+
+The beta download link above stays the same. It is updated when a newer successful beta build is published.
+
+## Install
+
+1. On an Android phone, tap the **Download the beta** image at the top of this page, or use the APK link in the Versions table.
+2. Open the downloaded `app-debug.apk`.
+3. If Android asks, allow your browser or file manager to **install unknown apps**.
+4. Tap **Install**, then open Tawba.
+5. Allow notifications if you want to test prayer alerts. Grant location access only if you want Tawba to use your device's location; you can also search for a city manually.
+
+Tawba requires Android 8.0 (API 26) or newer.
+
+## This is a beta
+
+Some parts of the app are still being developed. Please compare prayer times with a trusted local source while testing and report bugs or suggestions through [GitHub Issues](https://github.com/v4x1/TAWBA/issues).
 
 ## Your files
 
@@ -41,20 +121,28 @@ Never upload the key file itself to the repository: it is public.
 
 ## Build on your own computer
 
-You need Android Studio (or the Android SDK with JDK 17 or newer).
+You need Android Studio (or the Android SDK) and JDK 17 or newer.
 
 ```bash
-./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest
+./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-`app/debug.keystore` is a throwaway key for test builds only.
+The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Folders
+## Keys
+
+`app/debug.keystore` is a throwaway key for test builds only. The key that signs a real release must be created by the owner, backed up, and **never** committed: this repository is public.
+
+## Project folders
 
 | Folder | What is inside |
 |---|---|
-| `tawba-kit/` | The brief and the designs |
+| `tawba-kit/` | The brief, designs and original visual assets |
 | `app/src/main/java/com/v4x1/tawba/ui` | Screens, theme and navigation |
-| `.github/` | The automatic build and screenshots |
-| `licenses/` | Licences of the bundled fonts (Aref Ruqaa, Reem Kufi, Amiri, Tajawal) |
+| `.github/` | Automated builds and emulator screenshots |
+| `docs/` | README artwork |
+| `licenses/` | Licences for the bundled fonts (Aref Ruqaa, Reem Kufi, Amiri and Tajawal) |
+
+<p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
+
+<p align="center"><strong>توبة · Tawba</strong></p>
