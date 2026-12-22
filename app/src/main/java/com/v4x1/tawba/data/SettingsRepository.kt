@@ -36,6 +36,11 @@ private val Context.settingsStore: DataStore<Preferences> by preferencesDataStor
 
 enum class ClockFormat { SYSTEM, H12, H24 }
 
+enum class ArabicTextSize(val sp: Int) { SMALL(22), MEDIUM(26), LARGE(30), EXTRA_LARGE(36) }
+
+/** [count] is the total since the last reset; a new round starts after each [target]. */
+data class TasbihState(val count: Int = 0, val target: Int = 33, val dhikrId: String = "")
+
 data class AppSettings(
     val calculation: CalculationSettings = CalculationSettings(),
     val activePlaceId: Long = 0,
@@ -44,9 +49,22 @@ data class AppSettings(
     val hijriAdjustment: Int = 0,
     val clockFormat: ClockFormat = ClockFormat.SYSTEM,
     val reminders: ReminderSettings = ReminderSettings(),
+    val vibration: Boolean = true,
+    val soundEffects: Boolean = true,
+    val arabicTextSize: ArabicTextSize = ArabicTextSize.LARGE,
+    val seasonalThemes: Boolean = true,
+    val tasbih: TasbihState = TasbihState(),
 )
 
 private object Keys {
+    val vibration = booleanPreferencesKey("vibration")
+    val sounds = booleanPreferencesKey("sound_effects")
+    val arabicSize = stringPreferencesKey("arabic_text_size")
+    val seasonal = booleanPreferencesKey("seasonal_themes")
+    val onboarded = booleanPreferencesKey("onboarded")
+    val tasbihCount = intPreferencesKey("tasbih_count")
+    val tasbihTarget = intPreferencesKey("tasbih_target")
+    val tasbihDhikr = stringPreferencesKey("tasbih_dhikr")
     val method = stringPreferencesKey("method")
     val methodCountry = stringPreferencesKey("method_country")
     val customFajr = doublePreferencesKey("custom_fajr")
@@ -93,6 +111,15 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         methodCountry = p[Keys.methodCountry],
         hijriAdjustment = p[Keys.hijri] ?: 0,
         clockFormat = p[Keys.clock].toEnum(ClockFormat.SYSTEM),
+        vibration = p[Keys.vibration] ?: true,
+        soundEffects = p[Keys.sounds] ?: true,
+        arabicTextSize = p[Keys.arabicSize].toEnum(ArabicTextSize.LARGE),
+        seasonalThemes = p[Keys.seasonal] ?: true,
+        tasbih = TasbihState(
+            count = p[Keys.tasbihCount] ?: 0,
+            target = (p[Keys.tasbihTarget] ?: 33).coerceIn(1, 10_000),
+            dhikrId = p[Keys.tasbihDhikr].orEmpty(),
+        ),
         reminders = ReminderSettings(
             enabled = p[Keys.notifications] ?: true,
             alerts = Prayer.entries.associateWith {
@@ -158,4 +185,38 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setMondayThursday(on: Boolean) = edit { it[Keys.mondayThursday] = on }
 
     suspend fun setShawwalSix(on: Boolean) = edit { it[Keys.shawwal] = on }
+
+    suspend fun setVibration(on: Boolean) = edit { it[Keys.vibration] = on }
+
+    suspend fun setSoundEffects(on: Boolean) = edit { it[Keys.sounds] = on }
+
+    suspend fun setArabicTextSize(size: ArabicTextSize) = edit { it[Keys.arabicSize] = size.name }
+
+    suspend fun setSeasonalThemes(on: Boolean) = edit { it[Keys.seasonal] = on }
+
+    val onboarded: Flow<Boolean> get() = context.settingsStore.data.map { it[Keys.onboarded] ?: false }
+
+    suspend fun setOnboarded() = edit { it[Keys.onboarded] = true }
+
+    suspend fun countBead() = edit { it[Keys.tasbihCount] = (it[Keys.tasbihCount] ?: 0) + 1 }
+
+    suspend fun setTasbihCount(count: Int) = edit { it[Keys.tasbihCount] = count.coerceAtLeast(0) }
+
+    suspend fun setTasbihTarget(target: Int) = edit {
+        it[Keys.tasbihTarget] = target.coerceIn(1, 10_000)
+        it[Keys.tasbihCount] = 0
+    }
+
+    suspend fun setTasbihDhikr(id: String) = edit {
+        it[Keys.tasbihDhikr] = id
+        it[Keys.tasbihCount] = 0
+    }
+
+    /** Back to the defaults. Saved places and your own adhkar are kept. */
+    suspend fun reset() = edit { preferences ->
+        val keep = preferences[Keys.activePlace]
+        preferences.clear()
+        keep?.let { preferences[Keys.activePlace] = it }
+        preferences[Keys.onboarded] = true
+    }
 }

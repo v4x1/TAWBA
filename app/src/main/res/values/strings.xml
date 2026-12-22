@@ -171,4 +171,19 @@
     <string name="event_eid_adha">Eid al-Adha</string>
     <string name="event_tashriq">the days of Tashriq</string>
     <string name="arabic_location" translatable="false">الموقع</string>
+    <string name="qibla_turn">Turn until the needle points up.</string>
+    <string name="qibla_aligned">You are facing the Qibla.</string>
+    <string name="qibla_calibrate">Move your phone in a figure eight to calibrate the compass.</string>
+    <string name="qibla_no_compass">This phone has no compass. The Qibla is at this angle from north, clockwise.</string>
+    <string name="qibla_bearing">Qibla at %1$s from north</string>
+    <string name="counter_reset">Counter reset</string>
+    <string name="action_undo">Undo</string>
+    <string name="tasbih_count_description">%1$s of %2$s</string>
+    <string name="action_count">Count one</string>
+    <string name="of_target">of %1$s</string>
+    <string name="rounds_done">Rounds completed: %1$s</string>
+    <string name="tap_beads">Tap or swipe the beads to count</string>
+    <string name="target_custom">Custom</string>
+    <string name="action_reset">Reset</string>
+    <string name="choose_dhikr">Choose the dhikr</string>
 </resources>

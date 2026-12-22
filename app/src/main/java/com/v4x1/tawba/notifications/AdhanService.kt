@@ -87,6 +87,7 @@ class AdhanService : Service() {
 
         val media = MediaPlayer()
         player = media
+        playing = true
         try {
             val file = adhanAsset(this) ?: return stopSelf()
             assets.openFd(file).use { media.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
@@ -108,6 +109,7 @@ class AdhanService : Service() {
     }
 
     private fun release() {
+        playing = false
         player?.release()
         player = null
         focus?.let { getSystemService(AudioManager::class.java)?.abandonAudioFocusRequest(it) }
@@ -120,6 +122,11 @@ class AdhanService : Service() {
     }
 
     companion object {
+        /** True while the adhan is audible, so that no sound effect plays over it. */
+        @Volatile
+        var playing = false
+            private set
+
         /** The adhan recording, if one has been added to the app's assets. */
         fun adhanAsset(context: Context): String? =
             listOf("adhan.mp3", "adhan.ogg", "adhan.m4a", "adhan.wav")

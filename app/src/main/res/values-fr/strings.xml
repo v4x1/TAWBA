@@ -154,4 +154,19 @@
     <string name="event_arafah">le jour d’Arafat</string>
     <string name="event_eid_adha">l’Aïd al-Adha</string>
     <string name="event_tashriq">les jours de Tachriq</string>
+    <string name="qibla_turn">Tournez jusqu’à ce que l’aiguille pointe vers le haut.</string>
+    <string name="qibla_aligned">Vous êtes face à la Qibla.</string>
+    <string name="qibla_calibrate">Décrivez un huit avec le téléphone pour étalonner la boussole.</string>
+    <string name="qibla_no_compass">Ce téléphone n’a pas de boussole. La Qibla est à cet angle du nord, dans le sens horaire.</string>
+    <string name="qibla_bearing">Qibla à %1$s du nord</string>
+    <string name="counter_reset">Compteur remis à zéro</string>
+    <string name="action_undo">Annuler</string>
+    <string name="tasbih_count_description">%1$s sur %2$s</string>
+    <string name="action_count">Compter</string>
+    <string name="of_target">sur %1$s</string>
+    <string name="rounds_done">Tours terminés : %1$s</string>
+    <string name="tap_beads">Touchez ou faites glisser les perles</string>
+    <string name="target_custom">Personnalisé</string>
+    <string name="action_reset">Réinitialiser</string>
+    <string name="choose_dhikr">Choisir le dhikr</string>
 </resources>

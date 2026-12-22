@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -20,7 +21,9 @@ import com.v4x1.tawba.ui.components.BottomBar
 import com.v4x1.tawba.ui.screens.LocationScreen
 import com.v4x1.tawba.ui.screens.PlaceholderScreen
 import com.v4x1.tawba.ui.screens.PrayerScreen
+import com.v4x1.tawba.ui.screens.QiblaScreen
 import com.v4x1.tawba.ui.screens.SettingsScreen
+import com.v4x1.tawba.ui.screens.TasbihScreen
 
 enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
     Prayer("prayer", R.string.tab_prayer, R.drawable.ic_prayer),
@@ -41,13 +44,15 @@ fun TawbaNavHost(startTab: String? = null) {
     val start = startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || Tab.entries.any { it.route == s } }
         ?: Tab.Prayer.route
 
+    val hasBottomBar = route != SETTINGS && route != LOCATION
+
     val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
     Scaffold(
         // Each screen handles the status bar itself, so the header art can sit behind it.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (route != SETTINGS && route != LOCATION) {
+            if (hasBottomBar) {
                 BottomBar(
                     current = Tab.entries.find { it.route == route },
                     onSelect = { tab ->
@@ -64,7 +69,10 @@ fun TawbaNavHost(startTab: String? = null) {
         NavHost(
             navController = navController,
             startDestination = start,
-            modifier = Modifier.padding(padding),
+            // Without the bottom bar, content must still stay above the phone's own buttons.
+            modifier = Modifier
+                .padding(padding)
+                .then(if (hasBottomBar) Modifier else Modifier.navigationBarsPadding()),
             enterTransition = { fadeIn() },
             exitTransition = { fadeOut() },
         ) {
@@ -74,8 +82,8 @@ fun TawbaNavHost(startTab: String? = null) {
                     onOpenLocation = openLocation,
                 )
             }
-            composable(Tab.Qibla.route) { PlaceholderScreen(R.string.qibla_title, R.string.qibla_subtitle) }
-            composable(Tab.Tasbih.route) { PlaceholderScreen(R.string.tasbih_title, R.string.tasbih_subtitle) }
+            composable(Tab.Qibla.route) { QiblaScreen(onOpenLocation = openLocation) }
+            composable(Tab.Tasbih.route) { TasbihScreen() }
             composable(Tab.Adhkar.route) { PlaceholderScreen(R.string.adhkar_title, R.string.adhkar_subtitle) }
             composable(Tab.Calendar.route) {
                 PlaceholderScreen(R.string.calendar_title, R.string.calendar_subtitle)

@@ -154,4 +154,19 @@
     <string name="event_arafah">يوم عرفة</string>
     <string name="event_eid_adha">عيد الأضحى</string>
     <string name="event_tashriq">أيام التشريق</string>
+    <string name="qibla_turn">أدر الهاتف حتى يشير العقرب إلى الأعلى.</string>
+    <string name="qibla_aligned">أنت الآن باتجاه القبلة.</string>
+    <string name="qibla_calibrate">حرّك الهاتف على شكل رقم 8 لمعايرة البوصلة.</string>
+    <string name="qibla_no_compass">لا توجد بوصلة في هذا الهاتف. القبلة على هذه الزاوية من الشمال مع عقارب الساعة.</string>
+    <string name="qibla_bearing">القبلة على %1$s من الشمال</string>
+    <string name="counter_reset">تم تصفير العداد</string>
+    <string name="action_undo">تراجع</string>
+    <string name="tasbih_count_description">%1$s من %2$s</string>
+    <string name="action_count">تسبيحة</string>
+    <string name="of_target">من %1$s</string>
+    <string name="rounds_done">الدورات المكتملة: %1$s</string>
+    <string name="tap_beads">المس الخرز أو اسحبه للعد</string>
+    <string name="target_custom">مخصص</string>
+    <string name="action_reset">تصفير</string>
+    <string name="choose_dhikr">اختيار الذكر</string>
 </resources>

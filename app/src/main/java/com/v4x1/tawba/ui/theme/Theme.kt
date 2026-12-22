@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -62,6 +63,12 @@ val ReemKufi = FontFamily(
 )
 val Amiri = FontFamily(Font(R.font.amiri))
 
+/** Reem Kufi's Arabic letters are decorative and hard to read at small sizes, so Arabic uses Tajawal. */
+val ArabicUi = FontFamily(
+    Font(R.font.tajawal, FontWeight.Normal),
+    Font(R.font.tajawal_medium, FontWeight.Medium),
+)
+
 private fun Typography.withFamily(family: FontFamily): Typography {
     fun TextStyle.f() = copy(fontFamily = family)
     return Typography(
@@ -101,10 +108,11 @@ private val Colors = darkColorScheme(
 
 @Composable
 fun TawbaTheme(palette: SeasonPalette = DefaultPalette, content: @Composable () -> Unit) {
+    val arabic = LocalConfiguration.current.locales[0].language == "ar"
     CompositionLocalProvider(LocalSeason provides palette) {
         MaterialTheme(
             colorScheme = Colors,
-            typography = Typography().withFamily(ReemKufi),
+            typography = Typography().withFamily(if (arabic) ArabicUi else ReemKufi),
             content = content,
         )
     }

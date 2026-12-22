@@ -51,6 +51,7 @@ import com.v4x1.tawba.ui.hijriText
 import com.v4x1.tawba.ui.methodName
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.rememberTimeFormatter
+import com.v4x1.tawba.ui.theme.ArabicUi
 import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
@@ -276,7 +277,8 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                     if (arabic) {
                         Text(
                             stringResource(arabicPrayerName(prayer, friday)),
-                            fontSize = 19.sp,
+                            fontSize = 20.sp,
+                            fontFamily = ArabicUi,
                             color = textColor,
                             modifier = Modifier.weight(1f),
                         )
@@ -289,7 +291,8 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                         )
                         Text(
                             stringResource(arabicPrayerName(prayer, friday)),
-                            fontSize = 19.sp,
+                            fontSize = 20.sp,
+                            fontFamily = ArabicUi,
                             color = arabicColor,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.weight(1f),

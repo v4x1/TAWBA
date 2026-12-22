@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
+import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.domain.Alert
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.notifications.Channels
@@ -32,6 +33,7 @@ import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.SwitchRow
 import com.v4x1.tawba.ui.prayerName
+import com.v4x1.tawba.ui.rememberTimeFormatter
 
 fun Context.openNotificationSettings() {
     startActivity(
@@ -95,13 +97,15 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
             viewModel.update { setEventsDayBefore(on) }
         }
         val time = reminders.eventTime
-        SettingsRow(stringResource(R.string.reminder_time), time.toString()) {
+        val formatter = rememberTimeFormatter(settings.clockFormat)
+        SettingsRow(stringResource(R.string.reminder_time), formatter.format(time)) {
             TimePickerDialog(
                 context,
                 { _, hour, minute -> viewModel.update { setEventTime(hour * 60 + minute) } },
                 time.hour,
                 time.minute,
-                DateFormat.is24HourFormat(context),
+                settings.clockFormat == ClockFormat.H24 ||
+                    settings.clockFormat == ClockFormat.SYSTEM && DateFormat.is24HourFormat(context),
             ).show()
         }
         SwitchRow(stringResource(R.string.reminder_on_day), reminders.eventsOnTheDay) { on ->
