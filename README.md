@@ -2,12 +2,18 @@
 
 An ad-free Muslim daily companion for Android. No accounts, no ads, no tracking, no internet permission.
 
-## Get the test app on your phone
+## 📱 Try the beta
 
-1. Open this repository on GitHub and tap **Actions**.
-2. Open the newest **Build** run that has a green check mark.
-3. Under **Artifacts**, download **tawba-test-apk** (you must be signed in to GitHub).
-4. Unzip it, open `app-debug.apk` on your phone and allow installing from that source.
+**[⬇️ Download Tawba Beta (Android APK)](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk)**
+
+Install it on an Android phone running Android 8.0 or newer:
+
+1. Download the APK using the link above.
+2. Open `app-debug.apk` on your phone.
+3. If Android asks, allow your browser or file manager to install unknown apps.
+4. Tap **Install**, then open Tawba.
+
+This is a beta testing build and may contain bugs. You can share the download link with friends who want to help test it. The link stays the same; it is updated automatically after a successful build.
 
 ## Build on your own computer
 
