@@ -9,21 +9,27 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.v4x1.tawba.R
 import com.v4x1.tawba.ui.components.BottomBar
+import com.v4x1.tawba.ui.screens.AdhkarScreen
+import com.v4x1.tawba.ui.screens.CalendarScreen
 import com.v4x1.tawba.ui.screens.LocationScreen
-import com.v4x1.tawba.ui.screens.PlaceholderScreen
 import com.v4x1.tawba.ui.screens.PrayerScreen
 import com.v4x1.tawba.ui.screens.QiblaScreen
+import com.v4x1.tawba.ui.screens.ReaderScreen
 import com.v4x1.tawba.ui.screens.SettingsScreen
 import com.v4x1.tawba.ui.screens.TasbihScreen
+import com.v4x1.tawba.ui.screens.WelcomeScreen
 
 enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
     Prayer("prayer", R.string.tab_prayer, R.drawable.ic_prayer),
@@ -35,16 +41,21 @@ enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val ic
 
 private const val SETTINGS = "settings"
 private const val LOCATION = "location"
+private const val READER = "reader"
+private const val WELCOME = "welcome"
 
 @Composable
-fun TawbaNavHost(startTab: String? = null) {
+fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
-    val start = startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || Tab.entries.any { it.route == s } }
-        ?: Tab.Prayer.route
+    // Decided once: finishing the welcome steps must not rebuild the screens.
+    val start = remember {
+        startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || Tab.entries.any { it.route == s } }
+            ?: if (needsWelcome) WELCOME else Tab.Prayer.route
+    }
 
-    val hasBottomBar = route != SETTINGS && route != LOCATION
+    val hasBottomBar = route == null || Tab.entries.any { it.route == route }
 
     val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
@@ -57,7 +68,7 @@ fun TawbaNavHost(startTab: String? = null) {
                     current = Tab.entries.find { it.route == route },
                     onSelect = { tab ->
                         navController.navigate(tab.route) {
-                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            popUpTo(Tab.Prayer.route) { saveState = true }
                             launchSingleTop = true
                             restoreState = true
                         }
@@ -76,6 +87,14 @@ fun TawbaNavHost(startTab: String? = null) {
             enterTransition = { fadeIn() },
             exitTransition = { fadeOut() },
         ) {
+            composable(WELCOME) {
+                WelcomeScreen(
+                    onOpenLocation = openLocation,
+                    onDone = {
+                        navController.navigate(Tab.Prayer.route) { popUpTo(WELCOME) { inclusive = true } }
+                    },
+                )
+            }
             composable(Tab.Prayer.route) {
                 PrayerScreen(
                     onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
@@ -84,14 +103,36 @@ fun TawbaNavHost(startTab: String? = null) {
             }
             composable(Tab.Qibla.route) { QiblaScreen(onOpenLocation = openLocation) }
             composable(Tab.Tasbih.route) { TasbihScreen() }
-            composable(Tab.Adhkar.route) { PlaceholderScreen(R.string.adhkar_title, R.string.adhkar_subtitle) }
-            composable(Tab.Calendar.route) {
-                PlaceholderScreen(R.string.calendar_title, R.string.calendar_subtitle)
+            composable(Tab.Adhkar.route) {
+                AdhkarScreen(
+                    onOpen = { category, id ->
+                        navController.navigate("$READER/$category?id=${id.orEmpty()}") { launchSingleTop = true }
+                    },
+                )
             }
+            composable(
+                route = "$READER/{category}?id={id}",
+                arguments = listOf(
+                    navArgument("category") { type = NavType.StringType },
+                    navArgument("id") { defaultValue = "" },
+                ),
+            ) { backStack ->
+                ReaderScreen(
+                    category = backStack.arguments?.getString("category").orEmpty(),
+                    startId = backStack.arguments?.getString("id"),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Tab.Calendar.route) { CalendarScreen() }
             composable(SETTINGS) {
                 SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation)
             }
             composable(LOCATION) { LocationScreen(onDone = { navController.popBackStack() }) }
+        }
+        // Screenshot tests of debug builds may ask to open the reader directly. This runs after
+        // NavHost, which has to set up the routes first.
+        LaunchedEffect(Unit) {
+            if (startTab?.startsWith("$READER/") == true) navController.navigate(startTab)
         }
     }
 }

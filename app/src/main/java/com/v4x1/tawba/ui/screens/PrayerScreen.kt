@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -41,6 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Prayer
+import com.v4x1.tawba.domain.Season
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.arabicPrayerName
 import com.v4x1.tawba.ui.components.ScreenScaffold
@@ -153,15 +155,60 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
             .padding(start = 24.dp, end = 24.dp, bottom = 62.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val season = LocalSeason.current.season
         val moment = state.moment
-        if (moment != null) {
-            val nextFriday = moment.nextAt.atZone(state.zone).dayOfWeek == DayOfWeek.FRIDAY
+        val formatter = rememberTimeFormatter(state.clockFormat)
+        val day = state.day
+        val hijriText = hijriText(state.hijri)
+
+        // In Ramadan the big number counts down to the meal that breaks the fast.
+        val fasting = season == Season.RAMADAN && day != null &&
+            state.now >= day.at(Prayer.FAJR) && state.now < day.at(Prayer.MAGHRIB)
+        val eid = season == Season.EID_FITR || season == Season.EID_ADHA
+
+        if (eid) {
+            val fitr = season == Season.EID_FITR
+            val name = stringResource(if (fitr) R.string.event_eid_fitr else R.string.event_eid_adha)
+            Text("$name · $hijriText", fontSize = 16.sp, textAlign = TextAlign.Center)
             Text(
-                stringResource(R.string.next_prayer, stringResource(prayerName(moment.next, nextFriday))),
+                stringResource(if (fitr) R.string.arabic_greeting_fitr else R.string.arabic_greeting_adha),
+                fontFamily = ArefRuqaa,
+                fontSize = 40.sp,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+            )
+            if (!fitr || state.hijri.day == 1) {
+                Text(
+                    stringResource(if (fitr) R.string.zakat_note else R.string.takbir_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            if (moment != null) {
+                val nextFriday = moment.nextAt.atZone(state.zone).dayOfWeek == DayOfWeek.FRIDAY
+                val (main, seconds) = countdown(state.now, moment.nextAt)
+                Text(
+                    stringResource(R.string.next_prayer, stringResource(prayerName(moment.next, nextFriday))) +
+                        "  \u2066$main$seconds\u2069",
+                    fontSize = 17.sp,
+                    color = Gold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+        } else if (moment != null) {
+            val nextFriday = moment.nextAt.atZone(state.zone).dayOfWeek == DayOfWeek.FRIDAY
+            val target = if (fasting && day != null) day.at(Prayer.MAGHRIB) else moment.nextAt
+            Text(
+                if (fasting) {
+                    stringResource(R.string.iftar_in)
+                } else {
+                    stringResource(R.string.next_prayer, stringResource(prayerName(moment.next, nextFriday)))
+                },
                 fontSize = 17.sp,
                 textAlign = TextAlign.Center,
             )
-            val (main, seconds) = countdown(state.now, moment.nextAt)
+            val (main, seconds) = countdown(state.now, target)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row {
                     Text(main, fontSize = 68.sp, color = Color.White, modifier = Modifier.alignByBaseline())
@@ -169,8 +216,20 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
                 }
             }
         }
+
+        if (season == Season.RAMADAN && day != null) {
+            // Suhoor ends when the next Fajr begins.
+            val fajr = if (state.now < day.at(Prayer.FAJR)) day.at(Prayer.FAJR) else state.tomorrow?.at(Prayer.FAJR)
+            if (fajr != null) {
+                Text(
+                    stringResource(R.string.suhoor_ends, formatter.time(fajr, state.zone)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
         Text(
-            stringResource(R.string.date_line, hijriText(state.hijri), gregorian),
+            if (eid) gregorian else stringResource(R.string.date_line, hijriText, gregorian),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
@@ -280,7 +339,9 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                             fontSize = 20.sp,
                             fontFamily = ArabicUi,
                             color = textColor,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("name-${prayer.name}"),
                         )
                     } else {
                         Text(
@@ -303,7 +364,9 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                         fontSize = 20.sp,
                         color = textColor,
                         textAlign = TextAlign.End,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("time-${prayer.name}"),
                     )
                 }
             }

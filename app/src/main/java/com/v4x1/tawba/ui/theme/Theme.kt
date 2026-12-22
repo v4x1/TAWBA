@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.v4x1.tawba.R
+import com.v4x1.tawba.domain.Season
 
 val Night = Color(0xFF17122E)
 val Plum = Color(0xFF4A2246)
@@ -34,6 +35,8 @@ data class SeasonPalette(
     val backgroundTop: Color,
     val backgroundBottom: Color,
     val surface: Color,
+    /** Decides the art of the header and the greeting on the home screen. */
+    val season: Season = Season.NONE,
 )
 
 val DefaultPalette = SeasonPalette(
@@ -50,6 +53,46 @@ val DefaultPalette = SeasonPalette(
     backgroundBottom = Color(0xFF35214F),
     surface = Surface,
 )
+
+private val RamadanPalette = SeasonPalette(
+    sky = listOf(0f to Color(0xFF071A33), 0.55f to Color(0xFF113C65), 1f to Color(0xFF2A7A8C)),
+    duneBack = Color(0xFF15455C),
+    duneFront = Color(0xFF0C2A44),
+    sun = Color(0xFFFFE6AE),
+    backgroundTop = Color(0xFF081428),
+    backgroundBottom = Color(0xFF132642),
+    surface = Color(0xFF12223E),
+    season = Season.RAMADAN,
+)
+
+private val FitrPalette = SeasonPalette(
+    sky = listOf(0f to Color(0xFF0E3B3A), 0.55f to Color(0xFF1D695F), 1f to Color(0xFFC8953C)),
+    duneBack = Color(0xFF2F6B52),
+    duneFront = Color(0xFF16443A),
+    sun = Color(0xFFFFE6AE),
+    backgroundTop = Color(0xFF0B2321),
+    backgroundBottom = Color(0xFF14372F),
+    surface = Color(0xFF12302C),
+    season = Season.EID_FITR,
+)
+
+private val AdhaPalette = SeasonPalette(
+    sky = listOf(0f to Color(0xFF1F2A1C), 0.5f to Color(0xFF576437), 1f to Color(0xFFD8A760)),
+    duneBack = Color(0xFF7C6A3A),
+    duneFront = Color(0xFF3F3A22),
+    sun = Color(0xFFF2DBA8),
+    backgroundTop = Color(0xFF181810),
+    backgroundBottom = Color(0xFF2B2718),
+    surface = Color(0xFF262418),
+    season = Season.EID_ADHA,
+)
+
+fun paletteFor(season: Season): SeasonPalette = when (season) {
+    Season.NONE -> DefaultPalette
+    Season.RAMADAN -> RamadanPalette
+    Season.EID_FITR -> FitrPalette
+    Season.EID_ADHA -> AdhaPalette
+}
 
 val LocalSeason = staticCompositionLocalOf { DefaultPalette }
 
@@ -111,7 +154,12 @@ fun TawbaTheme(palette: SeasonPalette = DefaultPalette, content: @Composable () 
     val arabic = LocalConfiguration.current.locales[0].language == "ar"
     CompositionLocalProvider(LocalSeason provides palette) {
         MaterialTheme(
-            colorScheme = Colors,
+            colorScheme = Colors.copy(
+                background = palette.backgroundTop,
+                surface = palette.surface,
+                surfaceContainer = palette.surface,
+                surfaceContainerHigh = palette.surface,
+            ),
             typography = Typography().withFamily(if (arabic) ArabicUi else ReemKufi),
             content = content,
         )

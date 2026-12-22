@@ -15,7 +15,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      # Set these two repository secrets to get an APK signed with your own key (see README).
+      KEY_BASE64: ${{ secrets.TAWBA_KEYSTORE_BASE64 }}
+      KEY_PASSWORD: ${{ secrets.TAWBA_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
 
@@ -29,12 +33,18 @@ jobs:
       - name: Unit tests and test APK
         run: |
           set -o pipefail
-          ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace 2>&1 | tee build.log
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease \
+            -PsignWithTestKey --stacktrace 2>&1 | tee build.log
 
       - uses: actions/upload-artifact@v5
         with:
           name: tawba-test-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: tawba-release-test-signed
+          path: app/build/outputs/apk/release/app-release.apk
 
       - name: Enable KVM for the virtual phone
         run: |
@@ -49,7 +59,21 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash .github/scripts/screens.sh
+          script: bash .github/scripts/emulator.sh
+
+      - name: Release APK signed with your key
+        if: env.KEY_BASE64 != ''
+        run: |
+          echo "$KEY_BASE64" | base64 -d > "$RUNNER_TEMP/tawba-release.p12"
+          TAWBA_KEYSTORE_FILE="$RUNNER_TEMP/tawba-release.p12" TAWBA_KEYSTORE_PASSWORD="$KEY_PASSWORD" \
+            ./gradlew :app:assembleRelease
+          rm "$RUNNER_TEMP/tawba-release.p12"
+
+      - uses: actions/upload-artifact@v5
+        if: env.KEY_BASE64 != ''
+        with:
+          name: tawba-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
 
       - name: Publish results
         if: always()

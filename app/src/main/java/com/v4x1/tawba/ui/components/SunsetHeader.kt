@@ -12,12 +12,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.v4x1.tawba.domain.Season
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
@@ -57,6 +62,7 @@ private fun DrawScope.drawSunset(palette: SeasonPalette) {
     drawRect(Brush.verticalGradient(colorStops = palette.sky.toTypedArray()))
 
     Stars.forEach { (x, y) -> drawCircle(Cream, radius = 1.5.dp.toPx(), center = Offset(w * x, h * y)) }
+    if (palette.season == Season.EID_FITR) drawSparkles()
 
     // Mihrab arch.
     val half = minOf(w * 0.31f, 130.dp.toPx())
@@ -78,7 +84,11 @@ private fun DrawScope.drawSunset(palette: SeasonPalette) {
     fun y(f: Float) = top + duneHeight * f
     fun x(f: Float) = w * f
 
-    drawCircle(palette.sun, radius = duneHeight * 0.47f, center = Offset(x(0.77f), y(0.17f)))
+    when (palette.season) {
+        Season.RAMADAN -> drawCrescent(Offset(x(0.77f), y(-0.1f)), duneHeight * 0.55f, palette.sun)
+        Season.EID_ADHA -> drawMosque(Offset(x(0.72f), y(0.3f)), minOf(1f, h / 300.dp.toPx()), palette.sun)
+        else -> drawCircle(palette.sun, radius = duneHeight * 0.47f, center = Offset(x(0.77f), y(0.17f)))
+    }
 
     val back = Path().apply {
         moveTo(0f, y(0.02f))
@@ -110,4 +120,69 @@ private fun DrawScope.drawSunset(palette: SeasonPalette) {
         close()
     }
     drawPath(ground, palette.backgroundTop)
+
+    if (palette.season == Season.RAMADAN) {
+        drawLantern(Offset(w * 0.25f, 62.dp.toPx()))
+        drawLantern(Offset(w * 0.75f, 82.dp.toPx()))
+    }
+}
+
+private fun DrawScope.drawCrescent(center: Offset, radius: Float, color: Color) {
+    val moon = Path().apply { addOval(Rect(center, radius)) }
+    val shade = Path().apply { addOval(Rect(center + Offset(radius * 0.55f, -radius * 0.3f), radius * 0.85f)) }
+    drawPath(Path.combine(PathOperation.Difference, moon, shade), color)
+}
+
+/** A lantern hanging from the top of the screen; [top] is where its cord ends. */
+private fun DrawScope.drawLantern(top: Offset) {
+    fun p(x: Float, y: Float) = Offset(top.x + x.dp.toPx(), top.y + y.dp.toPx())
+    drawLine(Gold, Offset(top.x, 0f), top, strokeWidth = 1.5.dp.toPx())
+    val body = Path().apply {
+        moveTo(p(0f, 0f).x, p(0f, 0f).y)
+        listOf(p(9f, 8f), p(13f, 30f), p(6f, 42f), p(-6f, 42f), p(-13f, 30f), p(-9f, 8f))
+            .forEach { lineTo(it.x, it.y) }
+        close()
+    }
+    drawPath(body, Color(0xFFF2B84C))
+    drawPath(body, Gold, style = Stroke(2.dp.toPx()))
+    drawLine(Color(0xFF8A5A24), p(0f, 8f), p(0f, 42f), strokeWidth = 1.5.dp.toPx())
+}
+
+/** Four-pointed stars for Eid al-Fitr, kept towards the sides so that they stay clear of the text. */
+private fun DrawScope.drawSparkles() {
+    listOf(
+        Triple(0.11f, 0.30f, 10f), Triple(0.91f, 0.27f, 9f), Triple(0.16f, 0.52f, 6f),
+        Triple(0.90f, 0.56f, 6f), Triple(0.09f, 0.68f, 5f), Triple(0.80f, 0.70f, 7f),
+    ).forEach { (fx, fy, r) ->
+        val c = Offset(size.width * fx, size.height * fy)
+        val s = r.dp.toPx()
+        val star = Path().apply {
+            moveTo(c.x, c.y - s)
+            quadraticTo(c.x, c.y, c.x + s, c.y)
+            quadraticTo(c.x, c.y, c.x, c.y + s)
+            quadraticTo(c.x, c.y, c.x - s, c.y)
+            quadraticTo(c.x, c.y, c.x, c.y - s)
+            close()
+        }
+        drawPath(star, Gold)
+    }
+}
+
+/** A mosque skyline against the sun; [base] is the middle of its ground line. */
+private fun DrawScope.drawMosque(base: Offset, scale: Float, sun: Color) {
+    fun d(value: Float) = value.dp.toPx() * scale
+    val dark = Color(0xFF14130C)
+    drawCircle(sun, d(34f), Offset(base.x, base.y - d(64f)))
+    drawRect(dark, Offset(base.x - d(40f), base.y - d(30f)), Size(d(80f), d(42f)))
+    val dome = Path().apply {
+        moveTo(base.x - d(30f), base.y - d(30f))
+        cubicTo(base.x - d(32f), base.y - d(54f), base.x - d(6f), base.y - d(54f), base.x, base.y - d(68f))
+        cubicTo(base.x + d(6f), base.y - d(54f), base.x + d(32f), base.y - d(54f), base.x + d(30f), base.y - d(30f))
+        close()
+    }
+    drawPath(dome, dark)
+    listOf(-52f, 46f).forEach { x ->
+        drawRect(dark, Offset(base.x + d(x), base.y - d(78f)), Size(d(7f), d(90f)))
+        drawOval(dark, Offset(base.x + d(x), base.y - d(86f)), Size(d(7f), d(14f)))
+    }
 }
