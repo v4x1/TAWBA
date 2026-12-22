@@ -1,0 +1,210 @@
+package com.v4x1.tawba.ui.screens
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.v4x1.tawba.R
+import com.v4x1.tawba.ui.components.ScreenScaffold
+import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.theme.Cream
+import com.v4x1.tawba.ui.theme.Ember
+import com.v4x1.tawba.ui.theme.Gold
+import com.v4x1.tawba.ui.theme.LocalSeason
+import com.v4x1.tawba.ui.theme.Night
+import com.v4x1.tawba.ui.theme.ReemKufi
+import com.v4x1.tawba.ui.theme.Rose
+import java.util.Locale
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+@Composable
+fun QiblaScreen(onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    ScreenScaffold(
+        header = { TitleHeader(stringResource(R.string.qibla_title), stringResource(R.string.qibla_subtitle)) },
+    ) {
+        if (state.loading) return@ScreenScaffold
+        if (state.place == null) {
+            Text(stringResource(R.string.no_place_text), textAlign = TextAlign.Center)
+            Button(onClick = onOpenLocation) { Text(stringResource(R.string.action_choose_location)) }
+            return@ScreenScaffold
+        }
+
+        val degrees = String.format(Locale.ROOT, "%d°", state.bearing.roundToInt())
+        val hint = stringResource(
+            when {
+                !state.hasCompass -> R.string.qibla_no_compass
+                state.needsCalibration -> R.string.qibla_calibrate
+                state.aligned -> R.string.qibla_aligned
+                else -> R.string.qibla_turn
+            },
+        )
+        val description = stringResource(R.string.qibla_bearing, degrees)
+
+        Dial(
+            bearing = state.bearing,
+            heading = state.heading ?: 0.0,
+            aligned = state.aligned,
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .widthIn(max = 320.dp)
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .semantics { contentDescription = description },
+        )
+
+        Column(
+            modifier = Modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(LocalSeason.current.surface)
+                .padding(horizontal = 24.dp, vertical = 12.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(degrees, fontSize = 34.sp, color = Gold)
+            Text(hint, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+/**
+ * The compass. The dial turns with the phone and the needle points to the Qibla, so the direction
+ * is found when the needle points up. It is never mirrored.
+ */
+@Composable
+private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: Modifier) {
+    val measurer = rememberTextMeasurer()
+    Canvas(modifier) {
+        val radius = size.minDimension / 2 - 14.dp.toPx()
+
+        drawCircle(Night, radius, center)
+        drawCircle(
+            Brush.radialGradient(listOf(Color(0xFF4A2246), Color.Transparent), center, radius),
+            radius,
+            center,
+        )
+        drawCircle(
+            Brush.sweepGradient(
+                listOf(Color(0xFF9A6A3C), Gold, Color(0xFF9A6A3C), Gold, Color(0xFF9A6A3C)),
+                center,
+            ),
+            radius,
+            center,
+            style = Stroke(if (aligned) 10.dp.toPx() else 6.dp.toPx()),
+        )
+
+        rotate(-heading.toFloat()) {
+            for (tick in 0 until 72) {
+                val major = tick % 6 == 0
+                rotate(tick * 5f) {
+                    drawLine(
+                        Gold.copy(alpha = if (major) 0.9f else 0.35f),
+                        Offset(center.x, center.y - radius + 6.dp.toPx()),
+                        Offset(center.x, center.y - radius + (if (major) 16 else 11).dp.toPx()),
+                        strokeWidth = (if (major) 2 else 1).dp.toPx(),
+                    )
+                }
+            }
+            drawStar(radius * 0.62f, 0f)
+            drawStar(radius * 0.4f, 45f)
+        }
+
+        // Letters stay upright while they travel around the dial.
+        listOf("N" to 0.0, "E" to 90.0, "S" to 180.0, "W" to 270.0).forEach { (letter, angle) ->
+            drawLetter(measurer, letter, point(angle - heading, radius - 30.dp.toPx()))
+        }
+
+        rotate((bearing - heading).toFloat()) {
+            needle(radius * 0.72f, Brush.verticalGradient(listOf(Rose, Ember)))
+            rotate(180f) { needle(radius * 0.5f, Brush.verticalGradient(listOf(Cream.copy(alpha = 0.5f), Cream.copy(alpha = 0.3f)))) }
+        }
+        drawCircle(Gold, 9.dp.toPx(), center)
+        drawCircle(Night, 3.5.dp.toPx(), center)
+
+        drawKaaba(point(bearing - heading, radius))
+    }
+}
+
+private fun DrawScope.point(degrees: Double, distance: Float): Offset {
+    val angle = Math.toRadians(degrees)
+    return Offset(center.x + distance * sin(angle).toFloat(), center.y - distance * cos(angle).toFloat())
+}
+
+private fun DrawScope.drawStar(length: Float, turn: Float) {
+    val width = 7.dp.toPx()
+    rotate(turn) {
+        for (quarter in 0 until 4) {
+            rotate(quarter * 90f) {
+                val path = Path().apply {
+                    moveTo(center.x, center.y - length)
+                    lineTo(center.x + width, center.y)
+                    lineTo(center.x - width, center.y)
+                    close()
+                }
+                drawPath(path, Gold.copy(alpha = 0.16f))
+                drawPath(path, Gold.copy(alpha = 0.4f), style = Stroke(1.dp.toPx()))
+            }
+        }
+    }
+}
+
+private fun DrawScope.needle(length: Float, brush: Brush) {
+    val path = Path().apply {
+        moveTo(center.x, center.y - length)
+        lineTo(center.x + 8.dp.toPx(), center.y)
+        lineTo(center.x - 8.dp.toPx(), center.y)
+        close()
+    }
+    drawPath(path, brush)
+}
+
+private fun DrawScope.drawLetter(measurer: TextMeasurer, letter: String, at: Offset) {
+    val layout = measurer.measure(letter, TextStyle(color = Cream, fontSize = 16.sp, fontFamily = ReemKufi))
+    drawText(layout, topLeft = at - Offset(layout.size.width / 2f, layout.size.height / 2f))
+}
+
+private fun DrawScope.drawKaaba(at: Offset) {
+    val half = 9.dp.toPx()
+    drawCircle(Night, 18.dp.toPx(), at)
+    drawCircle(Gold, 18.dp.toPx(), at, style = Stroke(2.dp.toPx()))
+    drawRect(Color.Black, at - Offset(half, half), Size(half * 2, half * 2))
+    drawRect(Gold, at - Offset(half, half * 0.55f), Size(half * 2, half * 0.3f))
+    drawRect(Gold, at + Offset(half * 0.1f, half * 0.2f), Size(half * 0.45f, half * 0.8f))
+}

@@ -1,0 +1,15 @@
+[
+  {"id": "new_year", "month": 1, "day": 1},
+  {"id": "tasua", "month": 1, "day": 9},
+  {"id": "ashura", "month": 1, "day": 10},
+  {"id": "mawlid", "month": 3, "day": 12},
+  {"id": "isra", "month": 7, "day": 27},
+  {"id": "mid_shaban", "month": 8, "day": 15},
+  {"id": "ramadan", "month": 9, "day": 1},
+  {"id": "qadr", "month": 9, "day": 27},
+  {"id": "eid_fitr", "month": 10, "day": 1},
+  {"id": "dhul_hijjah", "month": 12, "day": 1},
+  {"id": "arafah", "month": 12, "day": 9},
+  {"id": "eid_adha", "month": 12, "day": 10},
+  {"id": "tashriq", "month": 12, "day": 11, "lastDay": 13}
+]

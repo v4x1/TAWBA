@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">توبة</string>
+
+    <string name="tab_prayer">الصلاة</string>
+    <string name="tab_qibla">القبلة</string>
+    <string name="tab_tasbih">التسبيح</string>
+    <string name="tab_adhkar">الأذكار</string>
+    <string name="tab_calendar">التقويم</string>
+
+    <string name="qibla_subtitle">اتجاه القبلة</string>
+    <string name="tasbih_subtitle">عدّاد التسبيح</string>
+    <string name="adhkar_subtitle">ذكر الله</string>
+    <string name="calendar_subtitle">الهجري والميلادي</string>
+    <string name="settings_subtitle">خيارات التطبيق</string>
+
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_back">رجوع</string>
+    <string name="coming_soon">هذه الشاشة قيد الإنجاز.</string>
+
+    <string name="section_app">التطبيق</string>
+    <string name="setting_language">اللغة</string>
+    <string name="language_system">لغة الهاتف</string>
+
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="prayer_jumuah">الجمعة</string>
+    <string name="next_prayer">الصلاة القادمة · %1$s</string>
+    <string name="date_line">%1$s · %2$s</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="times_unavailable">لا يمكن حساب مواقيت الصلاة هنا اليوم.</string>
+    <string name="no_place_title">أين أنت؟</string>
+    <string name="no_place_text">اختر موقعك لعرض مواقيت الصلاة. يبقى الموقع على هاتفك.</string>
+    <string name="action_choose_location">اختيار الموقع</string>
+    <string name="action_change_location">تغيير الموقع</string>
+    <string name="method_change_title">تغيير طريقة الحساب؟</string>
+    <string name="method_change_text">أنت الآن في بلد آخر. هل تريد استعمال طريقة %1$s؟</string>
+    <string name="method_change_accept">استعمالها</string>
+    <string name="method_change_keep">الإبقاء على طريقتي</string>
+    <string name="location_title">الموقع</string>
+    <string name="location_subtitle">مكان صلاتك</string>
+    <string name="action_use_gps">استعمال موقعي</string>
+    <string name="location_why">يكفي موقع تقريبي، ولا يغادر هاتفك أبدا.</string>
+    <string name="gps_denied">الإذن بالوصول إلى الموقع مرفوض. يمكنك السماح به من إعدادات الهاتف أو البحث عن مدينتك.</string>
+    <string name="gps_disabled">خدمة الموقع في الهاتف متوقفة. شغّلها أو ابحث عن مدينتك.</string>
+    <string name="gps_failed">تعذّر تحديد موقعك. أعد المحاولة قرب نافذة أو ابحث عن مدينتك.</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="search_city">ابحث عن مدينة</string>
+    <string name="no_results">لم يتم العثور على مدينة.</string>
+    <string name="saved_places">الأماكن المحفوظة</string>
+    <string name="from_gps">من موقعك</string>
+    <string name="action_delete">حذف</string>
+    <string name="geonames_credit">بيانات المدن: GeoNames (geonames.org)، رخصة CC BY 4.0</string>
+    <string name="section_prayer">مواقيت الصلاة</string>
+    <string name="section_calendar">التقويم</string>
+    <string name="setting_location">الموقع</string>
+    <string name="not_set">غير محدد</string>
+    <string name="setting_method">طريقة الحساب</string>
+    <string name="method_tunisia">تونس (18° / 18°)</string>
+    <string name="method_algeria">الجزائر (18° / 17°)</string>
+    <string name="method_morocco">المغرب (19° / 17°)</string>
+    <string name="method_egypt">مصر (19.5° / 17.5°)</string>
+    <string name="method_umm_al_qura">أم القرى</string>
+    <string name="method_mwl">رابطة العالم الإسلامي (18° / 17°)</string>
+    <string name="method_custom">زوايا مخصصة</string>
+    <string name="setting_fajr_angle">زاوية الفجر</string>
+    <string name="setting_isha_angle">زاوية العشاء</string>
+    <string name="setting_asr">العصر</string>
+    <string name="asr_standard">الجمهور (مالكي، شافعي، حنبلي)</string>
+    <string name="asr_hanafi">حنفي</string>
+    <string name="setting_high_latitude">المناطق القطبية</string>
+    <string name="latitude_automatic">تلقائي</string>
+    <string name="latitude_middle">منتصف الليل</string>
+    <string name="latitude_seventh">سُبع الليل</string>
+    <string name="latitude_angle">حسب الزاوية</string>
+    <string name="setting_adjust">تعديل الدقائق</string>
+    <string name="adjusted">معدَّل</string>
+    <string name="setting_hijri">تعديل التاريخ الهجري</string>
+    <string name="setting_clock">الساعة</string>
+    <string name="clock_system">حسب الهاتف</string>
+    <string name="clock_24">24 ساعة</string>
+    <string name="clock_12">12 ساعة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_done">تم</string>
+    <string name="action_increase">زيادة %1$s</string>
+    <string name="action_decrease">إنقاص %1$s</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string name="channel_adhan">الأذان</string>
+    <string name="channel_beep">تنبيه الصلاة بصوت</string>
+    <string name="channel_silent">تنبيه الصلاة الصامت</string>
+    <string name="channel_events">المناسبات الإسلامية والتذكيرات</string>
+    <string name="notify_prayer_title">%1$s · %2$s</string>
+    <string name="notify_prayer_text">حان وقت صلاة %1$s.</string>
+    <string name="notify_sunrise_text">انتهى وقت صلاة الفجر.</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="notify_tomorrow">غدا %1$s</string>
+    <string name="notify_today">اليوم %1$s</string>
+    <string name="notify_expected">تاريخ متوقع، وتثبت الأشهر برؤية الهلال.</string>
+    <string name="notify_jumuah">جمعة مباركة. استعد لصلاة الجمعة.</string>
+    <string name="notify_adhkar">حان وقت أذكارك.</string>
+    <string name="notify_fast">غدا يوم يستحب صيامه إن شئت.</string>
+    <string name="notify_shawwal">يستحب صيام ستة أيام من شوال، وليس واجبا.</string>
+    <string name="zakat_title">زكاة الفطر</string>
+    <string name="zakat_text">تذكّر إخراج زكاة الفطر قبل صلاة العيد.</string>
+    <string name="takbir_title">التكبير</string>
+    <string name="takbir_text">التكبير بعد الصلوات من ظهر اليوم 10 إلى فجر اليوم 13.</string>
+    <string name="category_morning">أذكار الصباح</string>
+    <string name="category_evening">أذكار المساء</string>
+    <string name="reminder_monday_thursday">صيام الإثنين والخميس</string>
+    <string name="reminder_shawwal">ستة أيام من شوال</string>
+    <string name="section_notifications">الإشعارات</string>
+    <string name="notifications_blocked">إشعارات توبة معطلة.</string>
+    <string name="action_allow">السماح</string>
+    <string name="setting_all_notifications">كل الإشعارات</string>
+    <string name="alert_adhan">الأذان</string>
+    <string name="alert_beep">صوت الإشعار</string>
+    <string name="alert_silent">صامت</string>
+    <string name="alert_off">معطل</string>
+    <string name="reminder_day_before">تذكير بالمناسبات قبل يوم</string>
+    <string name="reminder_on_day">تذكير بالمناسبات في يومها</string>
+    <string name="reminder_time">وقت تذكير اليوم السابق</string>
+    <string name="reminder_jumuah">تذكير الجمعة</string>
+    <string name="reminder_morning">تذكير أذكار الصباح</string>
+    <string name="reminder_evening">تذكير أذكار المساء</string>
+    <string name="test_notification">تجربة إشعار</string>
+    <string name="test_notification_text">الإشعارات تعمل.</string>
+    <string name="event_new_year">رأس السنة الهجرية</string>
+    <string name="event_tasua">تاسوعاء</string>
+    <string name="event_ashura">عاشوراء</string>
+    <string name="event_mawlid">المولد النبوي</string>
+    <string name="event_isra">الإسراء والمعراج</string>
+    <string name="event_mid_shaban">النصف من شعبان</string>
+    <string name="event_ramadan">أول رمضان</string>
+    <string name="event_qadr">ليلة القدر (ليلة 27)</string>
+    <string name="event_eid_fitr">عيد الفطر</string>
+    <string name="event_dhul_hijjah">أول ذي الحجة</string>
+    <string name="event_arafah">يوم عرفة</string>
+    <string name="event_eid_adha">عيد الأضحى</string>
+    <string name="event_tashriq">أيام التشريق</string>
+    <string name="qibla_turn">أدر الهاتف حتى يشير العقرب إلى الأعلى.</string>
+    <string name="qibla_aligned">أنت الآن باتجاه القبلة.</string>
+    <string name="qibla_calibrate">حرّك الهاتف على شكل رقم 8 لمعايرة البوصلة.</string>
+    <string name="qibla_no_compass">لا توجد بوصلة في هذا الهاتف. القبلة على هذه الزاوية من الشمال مع عقارب الساعة.</string>
+    <string name="qibla_bearing">القبلة على %1$s من الشمال</string>
+    <string name="counter_reset">تم تصفير العداد</string>
+    <string name="action_undo">تراجع</string>
+    <string name="tasbih_count_description">%1$s من %2$s</string>
+    <string name="action_count">تسبيحة</string>
+    <string name="of_target">من %1$s</string>
+    <string name="rounds_done">الدورات المكتملة: %1$s</string>
+    <string name="tap_beads">المس الخرز أو اسحبه للعد</string>
+    <string name="target_custom">مخصص</string>
+    <string name="action_reset">تصفير</string>
+    <string name="choose_dhikr">اختيار الذكر</string>
+</resources>
