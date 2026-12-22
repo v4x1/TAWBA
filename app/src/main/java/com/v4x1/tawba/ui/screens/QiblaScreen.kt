@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -84,7 +85,7 @@ fun QiblaScreen(onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltView
             aligned = state.aligned,
             modifier = Modifier
                 .padding(top = 8.dp)
-                .widthIn(max = 320.dp)
+                .widthIn(max = minOf(320, LocalConfiguration.current.screenHeightDp * 2 / 5).dp)
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .semantics { contentDescription = description },
@@ -202,9 +203,9 @@ private fun DrawScope.drawLetter(measurer: TextMeasurer, letter: String, at: Off
 
 private fun DrawScope.drawKaaba(at: Offset) {
     val half = 9.dp.toPx()
-    drawCircle(Night, 18.dp.toPx(), at)
-    drawCircle(Gold, 18.dp.toPx(), at, style = Stroke(2.dp.toPx()))
-    drawRect(Color.Black, at - Offset(half, half), Size(half * 2, half * 2))
-    drawRect(Gold, at - Offset(half, half * 0.55f), Size(half * 2, half * 0.3f))
-    drawRect(Gold, at + Offset(half * 0.1f, half * 0.2f), Size(half * 0.45f, half * 0.8f))
+    drawCircle(Gold, 18.dp.toPx(), at)
+    drawCircle(Night, 18.dp.toPx(), at, style = Stroke(1.5.dp.toPx()))
+    drawRect(Color(0xFF14100F), at - Offset(half, half), Size(half * 2, half * 2))
+    drawRect(Color(0xFFF2B84C), at - Offset(half, half * 0.5f), Size(half * 2, half * 0.22f))
+    drawRect(Color(0xFFF2B84C), at + Offset(half * 0.15f, half * 0.15f), Size(half * 0.42f, half * 0.85f))
 }

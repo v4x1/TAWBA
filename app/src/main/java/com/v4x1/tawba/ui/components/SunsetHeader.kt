@@ -85,8 +85,9 @@ private fun DrawScope.drawSunset(palette: SeasonPalette) {
     fun x(f: Float) = w * f
 
     when (palette.season) {
-        Season.RAMADAN -> drawCrescent(Offset(x(0.77f), y(-0.1f)), duneHeight * 0.55f, palette.sun)
-        Season.EID_ADHA -> drawMosque(Offset(x(0.72f), y(0.3f)), minOf(1f, h / 300.dp.toPx()), palette.sun)
+        Season.RAMADAN ->
+            drawCrescent(Offset(x(if (h < 260.dp.toPx()) 0.89f else 0.77f), y(-0.1f)), duneHeight * 0.5f, palette.sun)
+        Season.EID_ADHA -> drawMosque(Offset(x(0.85f), y(0.3f)), 0.65f * minOf(1f, h / 260.dp.toPx()), palette.sun)
         else -> drawCircle(palette.sun, radius = duneHeight * 0.47f, center = Offset(x(0.77f), y(0.17f)))
     }
 
@@ -122,8 +123,9 @@ private fun DrawScope.drawSunset(palette: SeasonPalette) {
     drawPath(ground, palette.backgroundTop)
 
     if (palette.season == Season.RAMADAN) {
-        drawLantern(Offset(w * 0.25f, 62.dp.toPx()))
-        drawLantern(Offset(w * 0.75f, 82.dp.toPx()))
+        val short = h < 260.dp.toPx()
+        drawLantern(Offset(w * if (short) 0.10f else 0.25f, (if (short) 48 else 62).dp.toPx()))
+        drawLantern(Offset(w * if (short) 0.90f else 0.75f, (if (short) 62 else 82).dp.toPx()))
     }
 }
 

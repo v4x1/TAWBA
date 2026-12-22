@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -147,8 +148,9 @@ fun AdhkarScreen(
 
         suggested?.let { SuggestedCard(it) { onOpen(it.suggestion.category, null) } }
 
-        Categories.chunked(2).forEach { row -> TileRow(row, onOpen) }
-        TileRow(ExtraCategories, onOpen)
+        val perRow = if (LocalDensity.current.fontScale > 1.2f) 1 else 2
+        Categories.chunked(perRow).forEach { row -> TileRow(row, onOpen) }
+        ExtraCategories.chunked(perRow).forEach { row -> TileRow(row, onOpen) }
 
         Button(onClick = { adding = true }, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.add_dhikr))

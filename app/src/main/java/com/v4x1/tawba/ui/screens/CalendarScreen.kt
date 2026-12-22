@@ -116,7 +116,8 @@ private fun MonthHeader(state: CalendarState, locale: Locale, viewModel: Calenda
                 )
             }
             Text(
-                DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month),
+                DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month)
+                    .replaceFirstChar { it.titlecase(locale) },
                 fontSize = 30.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -270,7 +271,8 @@ private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
-            DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", locale).format(date),
+            DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", locale).format(date)
+                .replaceFirstChar { it.titlecase(locale) },
             style = MaterialTheme.typography.titleMedium,
         )
         Text(hijriText(hijri), color = Gold)

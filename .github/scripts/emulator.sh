@@ -24,10 +24,11 @@ if grep -q "$PKG" "$OUT/crash-release.txt"; then echo "The release build crashed
 adb uninstall $PKG >/dev/null
 
 ./gradlew :app:connectedDebugAndroidTest -PsignWithTestKey 2>&1 | tee "$OUT/ui-tests.log"
-if [ "${PIPESTATUS[0]}" != 0 ]; then
-  FAILED=1
-  cp app/build/outputs/androidTest-results/connected/debug/*.xml "$OUT/" 2>/dev/null
-fi
+[ "${PIPESTATUS[0]}" = 0 ] || FAILED=1
+find app/build/outputs/androidTest-results -name '*.xml' -exec cp {} "$OUT/" \;
+RAN=$(cat "$OUT"/TEST-*.xml 2>/dev/null | grep -c '<testcase ')
+echo "Screen tests run: $RAN" | tee "$OUT/ui-tests-count.txt"
+[ "$RAN" -ge 3 ] || FAILED=1
 
 if command -v mogrify >/dev/null; then mogrify -resize 67% "$OUT"/*.png; fi
 exit $FAILED

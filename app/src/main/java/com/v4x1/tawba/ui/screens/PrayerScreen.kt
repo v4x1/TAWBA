@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -28,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -182,6 +184,7 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
                     stringResource(if (fitr) R.string.zakat_note else R.string.takbir_note),
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
             if (moment != null) {
@@ -302,6 +305,8 @@ private fun PrayerList(state: PrayerUiState.Ready) {
     val friday = state.date.dayOfWeek == DayOfWeek.FRIDAY
     val formatter = rememberTimeFormatter(state.clockFormat)
     val shape = RoundedCornerShape(18.dp)
+    val largeText = LocalDensity.current.fontScale > 1.2f
+    val timeWidth = with(LocalDensity.current) { 92.sp.toDp() }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column(
@@ -333,22 +338,36 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    val nameModifier = Modifier.testTag("name-${prayer.name}")
                     if (arabic) {
                         Text(
                             stringResource(arabicPrayerName(prayer, friday)),
                             fontSize = 20.sp,
                             fontFamily = ArabicUi,
                             color = textColor,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("name-${prayer.name}"),
+                            modifier = nameModifier.weight(1f),
                         )
+                    } else if (largeText) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                stringResource(prayerName(prayer, friday)),
+                                fontSize = 16.sp,
+                                color = textColor,
+                                modifier = nameModifier,
+                            )
+                            Text(
+                                stringResource(arabicPrayerName(prayer, friday)),
+                                fontSize = 18.sp,
+                                fontFamily = ArabicUi,
+                                color = arabicColor,
+                            )
+                        }
                     } else {
                         Text(
                             stringResource(prayerName(prayer, friday)),
                             fontSize = 16.sp,
                             color = textColor,
-                            modifier = Modifier.weight(1f),
+                            modifier = nameModifier.weight(1f),
                         )
                         Text(
                             stringResource(arabicPrayerName(prayer, friday)),
@@ -364,8 +383,11 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                         fontSize = 20.sp,
                         color = textColor,
                         textAlign = TextAlign.End,
+                        maxLines = 1,
+                        softWrap = false,
+                        // The same width on every row, so that the other columns stay aligned.
                         modifier = Modifier
-                            .weight(1f)
+                            .widthIn(min = timeWidth)
                             .testTag("time-${prayer.name}"),
                     )
                 }

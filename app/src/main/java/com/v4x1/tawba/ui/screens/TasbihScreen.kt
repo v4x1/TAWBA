@@ -126,19 +126,19 @@ fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
                     if (tasbih.target in Targets) stringResource(R.string.target_custom) else tasbih.target.toString(),
                     tasbih.target !in Targets,
                 ) { custom = true }
-                OutlinedButton(
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    onClick = {
-                        val before = tasbih.count
-                        if (before == 0) return@OutlinedButton
-                        viewModel.reset()
-                        scope.launch {
-                            val result = snackbar.showSnackbar(resetText, undo, duration = SnackbarDuration.Long)
-                            if (result == SnackbarResult.ActionPerformed) viewModel.restore(before)
-                        }
-                    },
-                ) { Text(stringResource(R.string.action_reset)) }
             }
+            TextButton(
+                modifier = Modifier.heightIn(min = 48.dp),
+                onClick = {
+                    val before = tasbih.count
+                    if (before == 0) return@TextButton
+                    viewModel.reset()
+                    scope.launch {
+                        val result = snackbar.showSnackbar(resetText, undo, duration = SnackbarDuration.Long)
+                        if (result == SnackbarResult.ActionPerformed) viewModel.restore(before)
+                    }
+                },
+            ) { Text(stringResource(R.string.action_reset)) }
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }

@@ -20,7 +20,7 @@ shot() {
 }
 skip=(--ez skip_welcome true)
 
-shot en prayer en-welcome
+shot en welcome en-welcome
 shot en prayer en-no-place "${skip[@]}"
 shot en location en-location "${skip[@]}"
 # The first launch with a city saves it; the later screens then use it.
