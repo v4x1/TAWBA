@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,8 +21,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.v4x1.tawba.BuildConfig
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
+import com.v4x1.tawba.data.ArabicTextSize
 import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.domain.HighLatitude
 import com.v4x1.tawba.domain.Method
@@ -31,6 +35,7 @@ import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.Stepper
+import com.v4x1.tawba.ui.components.SwitchRow
 import com.v4x1.tawba.ui.components.TitleHeader
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.methodName
@@ -86,14 +91,40 @@ fun SettingsScreen(
                 selected = settings.clockFormat,
                 onSelect = { format -> viewModel.update { setClockFormat(format) } },
             )
+            ChoiceRow(
+                label = stringResource(R.string.setting_text_size),
+                options = listOf(
+                    ArabicTextSize.SMALL to stringResource(R.string.size_small),
+                    ArabicTextSize.MEDIUM to stringResource(R.string.size_medium),
+                    ArabicTextSize.LARGE to stringResource(R.string.size_large),
+                    ArabicTextSize.EXTRA_LARGE to stringResource(R.string.size_extra_large),
+                ),
+                selected = settings.arabicTextSize,
+                onSelect = { size -> viewModel.update { setArabicTextSize(size) } },
+            )
+            SwitchRow(stringResource(R.string.setting_seasonal), settings.seasonalThemes) { on ->
+                viewModel.update { setSeasonalThemes(on) }
+            }
         }
+
+        SettingsSection(R.string.section_sound) {
+            SwitchRow(stringResource(R.string.setting_vibration), settings.vibration) { on ->
+                viewModel.update { setVibration(on) }
+            }
+            SwitchRow(stringResource(R.string.setting_sounds), settings.soundEffects) { on ->
+                viewModel.update { setSoundEffects(on) }
+            }
+        }
+
+        AboutSection()
+        ResetButton(viewModel)
 
         TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
     }
 }
 
 @Composable
-private fun CalculationRows(settings: AppSettings, country: String?, viewModel: SettingsViewModel) {
+fun CalculationRows(settings: AppSettings, country: String?, viewModel: SettingsViewModel) {
     val calculation = settings.calculation
     ChoiceRow(
         label = stringResource(R.string.setting_method),
@@ -172,7 +203,7 @@ private fun AdjustMinutesRow(settings: AppSettings, viewModel: SettingsViewModel
 }
 
 @Composable
-private fun LanguageRow() {
+fun LanguageRow() {
     // An empty tag means "follow the phone language".
     val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
     ChoiceRow(
@@ -185,5 +216,42 @@ private fun LanguageRow() {
         ),
         selected = current,
         onSelect = { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(it)) },
+    )
+}
+
+@Composable
+private fun AboutSection() {
+    SettingsSection(R.string.section_about) {
+        val lines = listOf(
+            stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
+            stringResource(R.string.about_times),
+            stringResource(R.string.about_cities),
+            stringResource(R.string.about_fonts),
+        )
+        lines.forEach {
+            Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(16.dp, 4.dp))
+        }
+    }
+}
+
+@Composable
+private fun ResetButton(viewModel: SettingsViewModel) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onClick = { asking = true }) { Text(stringResource(R.string.setting_reset)) }
+    if (!asking) return
+    AlertDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.setting_reset)) },
+        text = { Text(stringResource(R.string.reset_text)) },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    asking = false
+                    viewModel.update { reset() }
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                },
+            ) { Text(stringResource(R.string.action_reset)) }
+        },
+        dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

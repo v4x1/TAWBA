@@ -18,8 +18,9 @@ android {
         applicationId = "com.v4x1.tawba"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -31,12 +32,24 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The release key stays with the owner. It is read from the environment when present.
+        System.getenv("TAWBA_KEYSTORE_FILE")?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storePassword = System.getenv("TAWBA_KEYSTORE_PASSWORD")
+                keyAlias = "tawba"
+                keyPassword = System.getenv("TAWBA_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // -PsignWithTestKey makes an installable release for testing when there is no release key.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug").takeIf { project.hasProperty("signWithTestKey") }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -77,4 +90,9 @@ dependencies {
     implementation(libs.adhan)
 
     testImplementation(libs.junit)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

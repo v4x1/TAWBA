@@ -44,6 +44,7 @@ sealed interface PrayerUiState {
         /** Null where the times cannot be computed, near the poles. */
         val day: DayTimes?,
         val moment: Moment?,
+        val tomorrow: DayTimes?,
         val clockFormat: ClockFormat,
         val suggestion: MethodSuggestion?,
     ) : PrayerUiState
@@ -99,6 +100,7 @@ class PrayerViewModel @Inject constructor(
             hijri = Hijri.of(date, settings.hijriAdjustment),
             day = today,
             moment = if (today != null && tomorrow != null) Schedule.momentAt(now, today, tomorrow) else null,
+            tomorrow = tomorrow,
             clockFormat = settings.clockFormat,
             suggestion = suggestion,
         )

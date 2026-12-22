@@ -6,31 +6,55 @@ OUT=ci-out
 mkdir -p "$OUT"
 
 adb install -r app/build/outputs/apk/debug/app-debug.apk || exit 1
-adb shell settings put global hide_error_dialogs 1
 adb logcat -c
 
-shot() { # language, tab, file name, [city to select], [seconds to wait]
+# language, screen, file name, then any extra options for the app
+shot() {
+  local lang=$1 tab=$2 name=$3
+  shift 3
   adb shell am force-stop $PKG
-  adb shell cmd locale set-app-locales $PKG --locales "$1"
-  adb shell am start -W -n $PKG/.MainActivity --es tab "$2" ${4:+--es city "$4"} >/dev/null
-  sleep ${5:-4}
-  adb exec-out screencap -p > "$OUT/$3.png"
+  adb shell cmd locale set-app-locales $PKG --locales "$lang"
+  adb shell am start -W -n $PKG/.MainActivity --es tab "$tab" "$@" >/dev/null
+  sleep 4
+  adb exec-out screencap -p > "$OUT/$name.png"
 }
+skip=(--ez skip_welcome true)
 
+shot en welcome en-welcome
+shot en prayer en-no-place "${skip[@]}"
+shot en location en-location "${skip[@]}"
 # The first launch with a city saves it; the later screens then use it.
-shot en prayer en-first-run
-shot en location en-location
-shot en prayer en-prayer Tunis 7
+shot en prayer en-prayer "${skip[@]}" --es city Tunis
+sleep 3
+adb exec-out screencap -p > "$OUT/en-prayer.png"
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 
 for lang in en ar fr; do
-  shot $lang prayer "$lang-prayer"
-  shot $lang settings "$lang-settings"
+  for tab in prayer adhkar calendar settings; do
+    shot $lang $tab "$lang-$tab" "${skip[@]}"
+  done
 done
-for tab in qibla tasbih adhkar calendar; do
-  shot en $tab "en-$tab"
+for tab in qibla tasbih; do
+  shot en $tab "en-$tab" "${skip[@]}"
+  shot ar $tab "ar-$tab" "${skip[@]}"
 done
+shot en reader/morning en-reader "${skip[@]}"
+for season in RAMADAN EID_FITR EID_ADHA; do
+  shot en prayer "season-$season" "${skip[@]}" --es season $season
+done
+shot en tasbih season-tasbih "${skip[@]}" --es season RAMADAN
 
-if command -v mogrify >/dev/null; then mogrify -resize 67% "$OUT"/*.png; fi
+# A small phone with very large text: nothing may be cut off.
+adb shell wm size 720x1280
+adb shell wm density 320
+adb shell settings put system font_scale 1.5
+for tab in prayer adhkar calendar tasbih qibla; do
+  shot en $tab "small-$tab" "${skip[@]}"
+done
+adb shell wm size reset
+adb shell wm density reset
+adb shell settings put system font_scale 1.0
+adb shell cmd locale set-app-locales $PKG --locales en
 
 adb logcat -d -b crash > "$OUT/crash.txt"
 # Fail the build if the app crashed.

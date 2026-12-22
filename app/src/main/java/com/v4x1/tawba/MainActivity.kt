@@ -5,6 +5,12 @@ import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.v4x1.tawba.domain.Season
+import com.v4x1.tawba.ui.AppViewModel
+import com.v4x1.tawba.ui.theme.paletteFor
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
@@ -21,9 +27,20 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var cities: CityRepository
     @Inject lateinit var places: PlaceRepository
 
+    private val app: AppViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        // The splash stays until the saved settings are read, so no wrong screen flashes by.
+        splash.setKeepOnScreenCondition { app.state.value == null }
+        // Lets the screenshot tests of debug builds skip the welcome steps or show a season.
+        val skipWelcome = BuildConfig.DEBUG && intent.getBooleanExtra("skip_welcome", false)
+        val forcedSeason = if (BuildConfig.DEBUG) {
+            Season.entries.firstOrNull { it.name == intent.getStringExtra("season") }
+        } else {
+            null
+        }
         // The app is always dark, so the system bar icons are always light.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
@@ -37,8 +54,10 @@ class MainActivity : AppCompatActivity() {
             lifecycleScope.launch { cities.search(demoCity).firstOrNull()?.let { places.select(it) } }
         }
         setContent {
-            TawbaTheme {
-                TawbaNavHost(startTab)
+            val state by app.state.collectAsStateWithLifecycle()
+            val ready = state ?: return@setContent
+            TawbaTheme(paletteFor(forcedSeason ?: ready.season)) {
+                TawbaNavHost(startTab, needsWelcome = !ready.onboarded && !skipWelcome)
             }
         }
     }

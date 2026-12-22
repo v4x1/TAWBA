@@ -1,0 +1,200 @@
+[
+  {
+    "id": "morning-1",
+    "category": "morning",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "morning-2",
+    "category": "morning",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "evening-1",
+    "category": "evening",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "evening-2",
+    "category": "evening",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "after_prayer-1",
+    "category": "after_prayer",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "after_prayer-2",
+    "category": "after_prayer",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "sleep-1",
+    "category": "sleep",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "sleep-2",
+    "category": "sleep",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "waking-1",
+    "category": "waking",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "waking-2",
+    "category": "waking",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "mosque-1",
+    "category": "mosque",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "mosque-2",
+    "category": "mosque",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "home-1",
+    "category": "home",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "home-2",
+    "category": "home",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "food-1",
+    "category": "food",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "food-2",
+    "category": "food",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  },
+  {
+    "id": "travel-1",
+    "category": "travel",
+    "arabic": "نص تجريبي رقم 1 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 1. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 1. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 1,
+    "source": "placeholder"
+  },
+  {
+    "id": "travel-2",
+    "category": "travel",
+    "arabic": "نص تجريبي رقم 2 — ليس ذكرًا",
+    "translation": {
+      "en": "Placeholder 2. This is not a dhikr. Replace adhkar.json with your own file.",
+      "fr": "Texte provisoire 2. Ce n’est pas un dhikr. Remplacez adhkar.json par votre fichier."
+    },
+    "repeat": 3,
+    "source": "placeholder"
+  }
+]

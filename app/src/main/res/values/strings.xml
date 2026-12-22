@@ -22,7 +22,6 @@
 
     <string name="action_settings">Settings</string>
     <string name="action_back">Back</string>
-    <string name="coming_soon">This screen is being built.</string>
 
     <string name="section_app">App</string>
     <string name="setting_language">Language</string>
@@ -186,4 +185,118 @@
     <string name="target_custom">Custom</string>
     <string name="action_reset">Reset</string>
     <string name="choose_dhikr">Choose the dhikr</string>
+    <string name="suggested_after_fajr">Suggested after Fajr</string>
+    <string name="suggested_after_asr">Suggested after Asr</string>
+    <string name="suggested_after_isha">Suggested after Isha</string>
+    <string name="suggested_now">Suggested now</string>
+    <string name="category_after_prayer">After prayer</string>
+    <string name="category_sleep">Sleep</string>
+    <string name="category_waking">Waking</string>
+    <string name="category_mosque">Mosque</string>
+    <string name="category_home">Home</string>
+    <string name="category_food">Food</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_favourites">Favourites</string>
+    <string name="category_mine">My adhkar</string>
+    <string name="search_adhkar">Search adhkar</string>
+    <string name="search_none">Nothing found.</string>
+    <string name="favourites_empty">Tap the heart on a dhikr to keep it here.</string>
+    <string name="mine_empty">You have not added any dhikr yet.</string>
+    <string name="add_dhikr">Add your own dhikr</string>
+    <string name="edit_dhikr">Edit dhikr</string>
+    <string name="delete_dhikr">Delete dhikr</string>
+    <string name="delete_dhikr_text">Delete this dhikr? This cannot be undone.</string>
+    <string name="field_arabic">Arabic text</string>
+    <string name="field_translation">Translation or note (optional)</string>
+    <string name="field_source">Source (optional)</string>
+    <string name="field_repeat">Times to repeat</string>
+    <string name="action_save">Save</string>
+    <string name="action_next">Next</string>
+    <string name="action_previous">Previous</string>
+    <string name="favourite_add">Add to favourites</string>
+    <string name="favourite_remove">Remove from favourites</string>
+    <string name="text_smaller">Smaller text</string>
+    <string name="text_larger">Larger text</string>
+    <string name="dhikr_position">%1$s of %2$s</string>
+    <string name="repeat_left">Tap to count · %1$s left</string>
+    <string name="repeat_done">Done</string>
+    <string name="dhikr_source">Source: %1$s</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_previous">Previous month</string>
+    <string name="calendar_next">Next month</string>
+    <string name="calendar_events_month">This month</string>
+    <string name="calendar_no_events">No events this month.</string>
+    <string name="calendar_today_is">Today is %1$s</string>
+    <string name="calendar_tomorrow_is">Tomorrow is %1$s</string>
+    <string name="calendar_expected">Expected date. The month begins when the crescent is sighted.</string>
+    <string name="calendar_friday">Jumu’ah</string>
+    <string name="calendar_day_events">On this day</string>
+    <string name="event_jumuah_note">The weekly Friday prayer</string>
+    <string name="fast_optional">Optional fast (not obligatory)</string>
+    <string name="arabic_category_morning" translatable="false">أذكار الصباح</string>
+    <string name="arabic_category_evening" translatable="false">أذكار المساء</string>
+    <string name="arabic_category_after_prayer" translatable="false">بعد الصلاة</string>
+    <string name="arabic_category_sleep" translatable="false">أذكار النوم</string>
+    <string name="arabic_category_waking" translatable="false">الاستيقاظ</string>
+    <string name="arabic_category_mosque" translatable="false">المسجد</string>
+    <string name="arabic_category_home" translatable="false">المنزل</string>
+    <string name="arabic_category_food" translatable="false">الطعام</string>
+    <string name="arabic_category_travel" translatable="false">السفر</string>
+    <string name="arabic_category_favourites" translatable="false">المفضلة</string>
+    <string name="arabic_category_mine" translatable="false">أذكاري</string>
+    <string name="arabic_event_new_year" translatable="false">رأس السنة الهجرية</string>
+    <string name="arabic_event_tasua" translatable="false">تاسوعاء</string>
+    <string name="arabic_event_ashura" translatable="false">عاشوراء</string>
+    <string name="arabic_event_mawlid" translatable="false">المولد النبوي</string>
+    <string name="arabic_event_isra" translatable="false">الإسراء والمعراج</string>
+    <string name="arabic_event_mid_shaban" translatable="false">النصف من شعبان</string>
+    <string name="arabic_event_ramadan" translatable="false">أول رمضان</string>
+    <string name="arabic_event_qadr" translatable="false">ليلة القدر</string>
+    <string name="arabic_event_eid_fitr" translatable="false">عيد الفطر</string>
+    <string name="arabic_event_dhul_hijjah" translatable="false">أول ذي الحجة</string>
+    <string name="arabic_event_arafah" translatable="false">يوم عرفة</string>
+    <string name="arabic_event_eid_adha" translatable="false">عيد الأضحى</string>
+    <string name="arabic_event_tashriq" translatable="false">أيام التشريق</string>
+    <string name="arabic_today_is" translatable="false">اليوم %1$s</string>
+    <string name="arabic_tomorrow_is" translatable="false">غدًا %1$s</string>
+    <string name="category_morning_short">Morning</string>
+    <string name="category_evening_short">Evening</string>
+    <string name="iftar_in">Iftar in</string>
+    <string name="suhoor_ends">Suhoor ends %1$s</string>
+    <string name="zakat_note">Give Zakat al-Fitr before the Eid prayer</string>
+    <string name="takbir_note">Takbir after prayers: Dhuhr 10th to Fajr 13th</string>
+    <string name="section_sound">Sound and vibration</string>
+    <string name="setting_vibration">Vibration</string>
+    <string name="setting_sounds">Sound effects</string>
+    <string name="setting_text_size">Arabic text size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="size_extra_large">Extra large</string>
+    <string name="setting_seasonal">Seasonal themes (Ramadan, Eid)</string>
+    <string name="setting_reset">Reset all settings</string>
+    <string name="reset_text">All settings go back to their first values. Your saved places and your own adhkar are kept.</string>
+    <string name="section_about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_cities">City names: GeoNames (geonames.org), CC BY 4.0.</string>
+    <string name="about_times">Prayer times: Adhan library by Batoul Apps.</string>
+    <string name="about_fonts">Fonts: Aref Ruqaa, Reem Kufi, Amiri and Tajawal, SIL Open Font License.</string>
+    <string name="welcome_title">Welcome to Tawba</string>
+    <string name="welcome_language">Choose your language</string>
+    <string name="welcome_location">Where are you?</string>
+    <string name="welcome_location_text">Prayer times are calculated on your phone, without internet.</string>
+    <string name="welcome_method">Calculation method</string>
+    <string name="welcome_method_text">Check that the method matches your mosque. You can change it later.</string>
+    <string name="welcome_notifications">Notifications</string>
+    <string name="welcome_notifications_text">Allow notifications to hear the adhan and get reminders.</string>
+    <string name="welcome_allow_alarms">Allow exact alarms</string>
+    <string name="welcome_allowed">Allowed</string>
+    <string name="welcome_battery">Battery</string>
+    <string name="welcome_battery_text">Some phones stop apps to save battery, which can silence the adhan. Set Tawba to “Unrestricted” or “Don’t optimise”.</string>
+    <string name="welcome_battery_button">Open battery settings</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_finish">Start</string>
+    <string name="welcome_step">Step %1$s of %2$s</string>
+    <string name="arabic_greeting_fitr" translatable="false">عيد فطر مبارك</string>
+    <string name="arabic_greeting_adha" translatable="false">عيد أضحى مبارك</string>
 </resources>

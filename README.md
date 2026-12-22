@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.1.0 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.2.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -57,21 +57,27 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Feature | What is available in this beta |
 |---|---|
-| 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer for the selected city |
+| 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
+| 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that points toward the Kaaba |
 | 📿 **Tasbih** | Tap or swipe the beads; choose 33, 99, 100 or a custom target |
-| 📍 **Location** | Search for a city or choose to use the device's location |
-| 🔔 **Prayer notifications** | Notification and Adhan options in Settings |
+| 📖 **Adhkar** | Categories, search, favourites, repeat counter and your own adhkar |
+| 🗓️ **Calendar** | Gregorian and Hijri month view with Islamic events |
+| 🌙 **Seasons** | Special looks for Ramadan, Eid al-Fitr and Eid al-Adha |
+| 📍 **Location** | Search for a city, or use the device’s location |
 | 🌍 **Languages** | العربية · English · Français |
 | 🔒 **Private by design** | No accounts, no ads, no tracking, no internet permission; works offline |
 
-**Coming soon:** The Adhkar and Calendar tabs are present in the navigation, but currently show a “Coming soon” placeholder. They are not included as working features in this beta.
+**Still needed:** the adhkar and tasbih texts are obvious placeholders, and no adhan recording is included.
+See [Your files](#your-files).
+
+<p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
 
 ## Versions
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.1.0 beta** | 1 | 2026-12-22 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/beta-latest) |
+| **0.2.0 beta** | 2 | 2026-12-22 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/beta-latest) |
 
 The beta download link above stays the same. It is updated when a newer successful beta build is published.
 
@@ -88,6 +94,30 @@ Tawba requires Android 8.0 (API 26) or newer.
 ## This is a beta
 
 Some parts of the app are still being developed. Please compare prayer times with a trusted local source while testing and report bugs or suggestions through [GitHub Issues](https://github.com/v4x1/TAWBA/issues).
+
+## Your files
+
+The app never writes Qur’an, hadith or dhikr text itself. It shows obvious placeholders until you
+replace these files in `app/src/main/assets/`:
+
+| File | Content |
+|---|---|
+| `adhkar.json` | A list of `{"id", "category", "arabic", "translation", "repeat", "source"}`. `category` is one of `morning`, `evening`, `after_prayer`, `sleep`, `waking`, `mosque`, `home`, `food`, `travel`. `translation` is a text, or `{"en": "…", "fr": "…"}`. |
+| `tasbih.json` | A list of `{"id", "arabic"}` for the tasbih counter. |
+| `adhan.mp3` | The adhan sound (not included; `.ogg`, `.m4a` and `.wav` also work). Without it, prayers use the phone’s notification sound. |
+| `events.json` | The Islamic dates, by Hijri month and day. |
+
+## Sign with your own key
+
+Keep the key file and its password in two safe places. If they are lost, you cannot publish updates.
+
+1. Create the key once (needs Java): `keytool -genkeypair -keystore tawba-release.p12 -storetype PKCS12 -alias tawba -keyalg RSA -keysize 4096 -validity 10000 -dname CN=Tawba`
+2. Turn it into text: `base64 -w0 tawba-release.p12` (on macOS: `base64 -i tawba-release.p12`).
+3. On GitHub open **Settings → Secrets and variables → Actions → New repository secret** and add
+   `TAWBA_KEYSTORE_BASE64` (that text) and `TAWBA_KEYSTORE_PASSWORD` (the password).
+4. Run **Actions → Build** again. The signed app is the **tawba-release-apk** artifact.
+
+Never upload the key file itself to the repository: it is public.
 
 ## Build on your own computer
 
@@ -111,7 +141,7 @@ The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 | `app/src/main/java/com/v4x1/tawba/ui` | Screens, theme and navigation |
 | `.github/` | Automated builds and emulator screenshots |
 | `docs/` | README artwork |
-| `licenses/` | Licences for the bundled fonts (Aref Ruqaa, Reem Kufi and Amiri) |
+| `licenses/` | Licences for the bundled fonts (Aref Ruqaa, Reem Kufi, Amiri and Tajawal) |
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
 
