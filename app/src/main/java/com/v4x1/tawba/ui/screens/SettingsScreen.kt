@@ -53,6 +53,8 @@ fun SettingsScreen(
             TitleHeader(stringResource(R.string.settings_title), stringResource(R.string.settings_subtitle))
         },
     ) {
+        NotificationSettings(settings, viewModel)
+
         SettingsSection(R.string.section_prayer) {
             SettingsRow(
                 stringResource(R.string.setting_location),

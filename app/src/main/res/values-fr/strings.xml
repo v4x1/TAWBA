@@ -102,4 +102,56 @@
         <item>Dhou al-Qida</item>
         <item>Dhou al-Hijja</item>
     </string-array>
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_beep">Alerte de prière sonore</string>
+    <string name="channel_silent">Alerte de prière silencieuse</string>
+    <string name="channel_events">Dates islamiques et rappels</string>
+    <string name="notify_prayer_title">%1$s · %2$s</string>
+    <string name="notify_prayer_text">C’est l’heure de la prière : %1$s.</string>
+    <string name="notify_sunrise_text">Le temps du Fajr est terminé.</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="notify_tomorrow">Demain : %1$s</string>
+    <string name="notify_today">Aujourd’hui : %1$s</string>
+    <string name="notify_expected">Date prévue. Les mois sont confirmés par l’observation de la lune.</string>
+    <string name="notify_jumuah">Bon vendredi. Préparez-vous pour la prière de Joumoua.</string>
+    <string name="notify_adhkar">C’est le moment de vos adhkar.</string>
+    <string name="notify_fast">Demain est un jour de jeûne surérogatoire, si vous le souhaitez.</string>
+    <string name="notify_shawwal">Vous pouvez jeûner six jours de Chawwal. C’est recommandé, pas obligatoire.</string>
+    <string name="zakat_title">Zakat al-Fitr</string>
+    <string name="zakat_text">Pensez à donner la Zakat al-Fitr avant la prière de l’Aïd.</string>
+    <string name="takbir_title">Takbir</string>
+    <string name="takbir_text">Takbir après chaque prière, du Dhohr du 10 au Fajr du 13.</string>
+    <string name="category_morning">Adhkar du matin</string>
+    <string name="category_evening">Adhkar du soir</string>
+    <string name="reminder_monday_thursday">Jeûne du lundi et du jeudi</string>
+    <string name="reminder_shawwal">Six jours de Chawwal</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="notifications_blocked">Les notifications de Tawba sont désactivées.</string>
+    <string name="action_allow">Autoriser</string>
+    <string name="setting_all_notifications">Toutes les notifications</string>
+    <string name="alert_adhan">Adhan</string>
+    <string name="alert_beep">Son de notification</string>
+    <string name="alert_silent">Silencieux</string>
+    <string name="alert_off">Désactivé</string>
+    <string name="reminder_day_before">Rappel des événements, la veille</string>
+    <string name="reminder_on_day">Rappel des événements, le jour même</string>
+    <string name="reminder_time">Heure du rappel de la veille</string>
+    <string name="reminder_jumuah">Rappel de Joumoua</string>
+    <string name="reminder_morning">Rappel des adhkar du matin</string>
+    <string name="reminder_evening">Rappel des adhkar du soir</string>
+    <string name="test_notification">Tester une notification</string>
+    <string name="test_notification_text">Les notifications fonctionnent.</string>
+    <string name="event_new_year">Nouvel an hégirien</string>
+    <string name="event_tasua">Tasou’a</string>
+    <string name="event_ashura">Achoura</string>
+    <string name="event_mawlid">Mawlid an-Nabawi</string>
+    <string name="event_isra">Isra et Mi’raj</string>
+    <string name="event_mid_shaban">Mi-Chaabane</string>
+    <string name="event_ramadan">le premier jour de Ramadan</string>
+    <string name="event_qadr">Laylat al-Qadr (27e nuit)</string>
+    <string name="event_eid_fitr">l’Aïd al-Fitr</string>
+    <string name="event_dhul_hijjah">le premier de Dhou al-Hijja</string>
+    <string name="event_arafah">le jour d’Arafat</string>
+    <string name="event_eid_adha">l’Aïd al-Adha</string>
+    <string name="event_tashriq">les jours de Tachriq</string>
 </resources>

@@ -90,3 +90,21 @@ fun Place.displayName(language: String): String = if (language == "ar" && nameAr
 /** Country name in the app language. Jerusalem is shown without one. */
 fun Place.countryName(language: String): String =
     if (name.endsWith("Jerusalem")) "" else Locale(language, country).getDisplayCountry(Locale(language))
+
+/** The translated name of an event from events.json, or null for an unknown id. */
+fun eventName(id: String): Int? = when (id) {
+    "new_year" -> R.string.event_new_year
+    "tasua" -> R.string.event_tasua
+    "ashura" -> R.string.event_ashura
+    "mawlid" -> R.string.event_mawlid
+    "isra" -> R.string.event_isra
+    "mid_shaban" -> R.string.event_mid_shaban
+    "ramadan" -> R.string.event_ramadan
+    "qadr" -> R.string.event_qadr
+    "eid_fitr" -> R.string.event_eid_fitr
+    "dhul_hijjah" -> R.string.event_dhul_hijjah
+    "arafah" -> R.string.event_arafah
+    "eid_adha" -> R.string.event_eid_adha
+    "tashriq" -> R.string.event_tashriq
+    else -> null
+}

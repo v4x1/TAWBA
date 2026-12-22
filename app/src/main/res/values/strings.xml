@@ -118,4 +118,57 @@
     <string name="arabic_maghrib" translatable="false">المغرب</string>
     <string name="arabic_isha" translatable="false">العشاء</string>
     <string name="arabic_jumuah" translatable="false">الجمعة</string>
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_beep">Prayer alert with sound</string>
+    <string name="channel_silent">Silent prayer alert</string>
+    <string name="channel_events">Islamic dates and reminders</string>
+    <string name="notify_prayer_title">%1$s · %2$s</string>
+    <string name="notify_prayer_text">It is time for %1$s.</string>
+    <string name="notify_sunrise_text">The time of Fajr has ended.</string>
+    <string name="action_stop">Stop</string>
+    <string name="notify_tomorrow">Tomorrow is %1$s</string>
+    <string name="notify_today">Today is %1$s</string>
+    <string name="notify_expected">Expected date. Months are confirmed by moon sighting.</string>
+    <string name="notify_jumuah">A blessed Friday. Get ready for the Jumu’ah prayer.</string>
+    <string name="notify_adhkar">Time for your adhkar.</string>
+    <string name="notify_fast">Tomorrow is a day of voluntary fasting, if you wish.</string>
+    <string name="notify_shawwal">You may fast six days of Shawwal. It is recommended, not required.</string>
+    <string name="zakat_title">Zakat al-Fitr</string>
+    <string name="zakat_text">Remember to give Zakat al-Fitr before the Eid prayer.</string>
+    <string name="takbir_title">Takbir</string>
+    <string name="takbir_text">Takbir after each prayer, from Dhuhr of the 10th to Fajr of the 13th.</string>
+    <string name="category_morning">Morning adhkar</string>
+    <string name="category_evening">Evening adhkar</string>
+    <string name="reminder_monday_thursday">Monday and Thursday fasts</string>
+    <string name="reminder_shawwal">Six days of Shawwal</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="notifications_blocked">Notifications are off for Tawba.</string>
+    <string name="action_allow">Allow</string>
+    <string name="setting_all_notifications">All notifications</string>
+    <string name="alert_adhan">Adhan</string>
+    <string name="alert_beep">Notification sound</string>
+    <string name="alert_silent">Silent</string>
+    <string name="alert_off">Off</string>
+    <string name="reminder_day_before">Event reminder, the day before</string>
+    <string name="reminder_on_day">Event reminder, on the day</string>
+    <string name="reminder_time">Time of the day-before reminder</string>
+    <string name="reminder_jumuah">Jumu’ah reminder</string>
+    <string name="reminder_morning">Morning adhkar reminder</string>
+    <string name="reminder_evening">Evening adhkar reminder</string>
+    <string name="test_notification">Test notification</string>
+    <string name="test_notification_text">Notifications are working.</string>
+    <string name="event_new_year">Islamic New Year</string>
+    <string name="event_tasua">Tasu’a</string>
+    <string name="event_ashura">Ashura</string>
+    <string name="event_mawlid">Mawlid an-Nabawi</string>
+    <string name="event_isra">Isra and Mi’raj</string>
+    <string name="event_mid_shaban">Mid-Sha’ban</string>
+    <string name="event_ramadan">the first day of Ramadan</string>
+    <string name="event_qadr">Laylat al-Qadr (27th)</string>
+    <string name="event_eid_fitr">Eid al-Fitr</string>
+    <string name="event_dhul_hijjah">the first of Dhul Hijjah</string>
+    <string name="event_arafah">the Day of Arafah</string>
+    <string name="event_eid_adha">Eid al-Adha</string>
+    <string name="event_tashriq">the days of Tashriq</string>
+    <string name="arabic_location" translatable="false">الموقع</string>
 </resources>

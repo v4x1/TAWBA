@@ -59,7 +59,7 @@ fun LocationScreen(onDone: () -> Unit, viewModel: LocationViewModel = hiltViewMo
 
     ScreenScaffold(
         header = {
-            TitleHeader(stringResource(R.string.location_title), stringResource(R.string.location_subtitle))
+            TitleHeader(stringResource(R.string.arabic_location), stringResource(R.string.location_subtitle))
         },
     ) {
         Button(

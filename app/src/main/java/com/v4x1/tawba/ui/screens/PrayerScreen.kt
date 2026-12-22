@@ -88,6 +88,7 @@ fun PrayerScreen(
                 if (current.day == null) {
                     Text(stringResource(R.string.times_unavailable), textAlign = TextAlign.Center)
                 } else {
+                    NotificationBanner()
                     PrayerList(current)
                 }
             }
@@ -182,6 +183,26 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         )
+    }
+}
+
+@Composable
+private fun NotificationBanner() {
+    val fix = rememberNotificationFix() ?: return
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(LocalSeason.current.surface)
+            .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.notifications_blocked),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(onClick = fix) { Text(stringResource(R.string.action_allow)) }
     }
 }
 

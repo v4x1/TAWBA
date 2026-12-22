@@ -102,4 +102,56 @@
         <item>ذو القعدة</item>
         <item>ذو الحجة</item>
     </string-array>
+    <string name="channel_adhan">الأذان</string>
+    <string name="channel_beep">تنبيه الصلاة بصوت</string>
+    <string name="channel_silent">تنبيه الصلاة الصامت</string>
+    <string name="channel_events">المناسبات الإسلامية والتذكيرات</string>
+    <string name="notify_prayer_title">%1$s · %2$s</string>
+    <string name="notify_prayer_text">حان وقت صلاة %1$s.</string>
+    <string name="notify_sunrise_text">انتهى وقت صلاة الفجر.</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="notify_tomorrow">غدا %1$s</string>
+    <string name="notify_today">اليوم %1$s</string>
+    <string name="notify_expected">تاريخ متوقع، وتثبت الأشهر برؤية الهلال.</string>
+    <string name="notify_jumuah">جمعة مباركة. استعد لصلاة الجمعة.</string>
+    <string name="notify_adhkar">حان وقت أذكارك.</string>
+    <string name="notify_fast">غدا يوم يستحب صيامه إن شئت.</string>
+    <string name="notify_shawwal">يستحب صيام ستة أيام من شوال، وليس واجبا.</string>
+    <string name="zakat_title">زكاة الفطر</string>
+    <string name="zakat_text">تذكّر إخراج زكاة الفطر قبل صلاة العيد.</string>
+    <string name="takbir_title">التكبير</string>
+    <string name="takbir_text">التكبير بعد الصلوات من ظهر اليوم 10 إلى فجر اليوم 13.</string>
+    <string name="category_morning">أذكار الصباح</string>
+    <string name="category_evening">أذكار المساء</string>
+    <string name="reminder_monday_thursday">صيام الإثنين والخميس</string>
+    <string name="reminder_shawwal">ستة أيام من شوال</string>
+    <string name="section_notifications">الإشعارات</string>
+    <string name="notifications_blocked">إشعارات توبة معطلة.</string>
+    <string name="action_allow">السماح</string>
+    <string name="setting_all_notifications">كل الإشعارات</string>
+    <string name="alert_adhan">الأذان</string>
+    <string name="alert_beep">صوت الإشعار</string>
+    <string name="alert_silent">صامت</string>
+    <string name="alert_off">معطل</string>
+    <string name="reminder_day_before">تذكير بالمناسبات قبل يوم</string>
+    <string name="reminder_on_day">تذكير بالمناسبات في يومها</string>
+    <string name="reminder_time">وقت تذكير اليوم السابق</string>
+    <string name="reminder_jumuah">تذكير الجمعة</string>
+    <string name="reminder_morning">تذكير أذكار الصباح</string>
+    <string name="reminder_evening">تذكير أذكار المساء</string>
+    <string name="test_notification">تجربة إشعار</string>
+    <string name="test_notification_text">الإشعارات تعمل.</string>
+    <string name="event_new_year">رأس السنة الهجرية</string>
+    <string name="event_tasua">تاسوعاء</string>
+    <string name="event_ashura">عاشوراء</string>
+    <string name="event_mawlid">المولد النبوي</string>
+    <string name="event_isra">الإسراء والمعراج</string>
+    <string name="event_mid_shaban">النصف من شعبان</string>
+    <string name="event_ramadan">أول رمضان</string>
+    <string name="event_qadr">ليلة القدر (ليلة 27)</string>
+    <string name="event_eid_fitr">عيد الفطر</string>
+    <string name="event_dhul_hijjah">أول ذي الحجة</string>
+    <string name="event_arafah">يوم عرفة</string>
+    <string name="event_eid_adha">عيد الأضحى</string>
+    <string name="event_tashriq">أيام التشريق</string>
 </resources>

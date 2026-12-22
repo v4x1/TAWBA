@@ -14,11 +14,14 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.v4x1.tawba.domain.Alert
 import com.v4x1.tawba.domain.CalculationSettings
 import com.v4x1.tawba.domain.HighLatitude
 import com.v4x1.tawba.domain.Method
 import com.v4x1.tawba.domain.Prayer
+import com.v4x1.tawba.domain.ReminderSettings
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -40,6 +43,7 @@ data class AppSettings(
     val methodCountry: String? = null,
     val hijriAdjustment: Int = 0,
     val clockFormat: ClockFormat = ClockFormat.SYSTEM,
+    val reminders: ReminderSettings = ReminderSettings(),
 )
 
 private object Keys {
@@ -52,6 +56,16 @@ private object Keys {
     val activePlace = longPreferencesKey("active_place")
     val hijri = intPreferencesKey("hijri_adjustment")
     val clock = stringPreferencesKey("clock_format")
+    val notifications = booleanPreferencesKey("notifications")
+    val eventsBefore = booleanPreferencesKey("events_day_before")
+    val eventsToday = booleanPreferencesKey("events_on_day")
+    val eventMinute = intPreferencesKey("event_minute_of_day")
+    val jumuah = booleanPreferencesKey("jumuah_reminder")
+    val morningAdhkar = booleanPreferencesKey("morning_adhkar")
+    val eveningAdhkar = booleanPreferencesKey("evening_adhkar")
+    val mondayThursday = booleanPreferencesKey("monday_thursday")
+    val shawwal = booleanPreferencesKey("shawwal_six")
+    fun alert(prayer: Prayer) = stringPreferencesKey("alert_${prayer.name.lowercase()}")
     fun adjustment(prayer: Prayer) = intPreferencesKey("adjust_${prayer.name.lowercase()}")
 }
 
@@ -79,6 +93,20 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         methodCountry = p[Keys.methodCountry],
         hijriAdjustment = p[Keys.hijri] ?: 0,
         clockFormat = p[Keys.clock].toEnum(ClockFormat.SYSTEM),
+        reminders = ReminderSettings(
+            enabled = p[Keys.notifications] ?: true,
+            alerts = Prayer.entries.associateWith {
+                p[Keys.alert(it)].toEnum(ReminderSettings.defaultAlert(it))
+            },
+            eventsDayBefore = p[Keys.eventsBefore] ?: true,
+            eventsOnTheDay = p[Keys.eventsToday] ?: true,
+            eventTime = LocalTime.ofSecondOfDay((p[Keys.eventMinute] ?: (20 * 60)).coerceIn(0, 1439) * 60L),
+            jumuah = p[Keys.jumuah] ?: true,
+            morningAdhkar = p[Keys.morningAdhkar] ?: false,
+            eveningAdhkar = p[Keys.eveningAdhkar] ?: false,
+            mondayThursday = p[Keys.mondayThursday] ?: false,
+            shawwalSix = p[Keys.shawwal] ?: false,
+        ),
     )
 
     private suspend fun edit(block: (MutablePreferences) -> Unit) {
@@ -110,4 +138,24 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setHijriAdjustment(days: Int) = edit { it[Keys.hijri] = days.coerceIn(-2, 2) }
 
     suspend fun setClockFormat(format: ClockFormat) = edit { it[Keys.clock] = format.name }
+
+    suspend fun setNotifications(on: Boolean) = edit { it[Keys.notifications] = on }
+
+    suspend fun setAlert(prayer: Prayer, alert: Alert) = edit { it[Keys.alert(prayer)] = alert.name }
+
+    suspend fun setEventsDayBefore(on: Boolean) = edit { it[Keys.eventsBefore] = on }
+
+    suspend fun setEventsOnTheDay(on: Boolean) = edit { it[Keys.eventsToday] = on }
+
+    suspend fun setEventTime(minuteOfDay: Int) = edit { it[Keys.eventMinute] = minuteOfDay.coerceIn(0, 1439) }
+
+    suspend fun setJumuahReminder(on: Boolean) = edit { it[Keys.jumuah] = on }
+
+    suspend fun setMorningAdhkar(on: Boolean) = edit { it[Keys.morningAdhkar] = on }
+
+    suspend fun setEveningAdhkar(on: Boolean) = edit { it[Keys.eveningAdhkar] = on }
+
+    suspend fun setMondayThursday(on: Boolean) = edit { it[Keys.mondayThursday] = on }
+
+    suspend fun setShawwalSix(on: Boolean) = edit { it[Keys.shawwal] = on }
 }
