@@ -26,7 +26,14 @@ import kotlin.math.roundToInt
  * The "now" widget (2×2): the current prayer in English and Arabic, a live countdown to the next
  * prayer, a thin progress bar through the current prayer, and the next prayer's time.
  */
-fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: Instant): Widget {
+fun buildNowWidget(
+    context: Context,
+    place: Place?,
+    settings: AppSettings,
+    now: Instant,
+    widthDp: Float = 180f,
+    heightDp: Float = 180f,
+): Widget {
     val views = RemoteViews(context.packageName, R.layout.widget_now)
     views.setInt(R.id.widget_root, "setLayoutDirection", context.resources.configuration.layoutDirection)
     views.setOnClickPendingIntent(R.id.widget_root, context.openAppIntent())
@@ -46,14 +53,22 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
     }
 
     val density = context.resources.displayMetrics.density
-    val card = (180 * density).roundToInt()
+    // Render at the launcher's size instead of stretching a fixed bitmap when the widget resizes.
+    val cardWidth = (widthDp * density).roundToInt().coerceAtLeast(1)
+    val cardHeight = (heightDp * density).roundToInt().coerceAtLeast(1)
     if (place == null || zone == null || today == null || tomorrow == null) {
         views.setViewVisibility(R.id.widget_now_content, View.GONE)
         views.setViewVisibility(R.id.widget_now_empty, View.VISIBLE)
         views.setTextViewText(R.id.widget_now_empty, context.getString(R.string.widget_no_place))
         views.setImageViewBitmap(
             R.id.widget_now_bg,
-            roundedGradient(card, card, 0xFF17122E.toInt(), 0xFF2A2150.toInt(), 28f * density),
+            roundedGradient(
+                cardWidth,
+                cardHeight,
+                0xFF17122E.toInt(),
+                0xFF2A2150.toInt(),
+                28f * density,
+            ),
         )
         return Widget(views, null)
     }
@@ -65,7 +80,7 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
 
     views.setImageViewBitmap(
         R.id.widget_now_bg,
-        roundedGradient(card, card, palette.top, palette.bottom, 28f * density),
+        roundedGradient(cardWidth, cardHeight, palette.top, palette.bottom, 28f * density),
     )
 
     val currentPrayer = widgetCurrentPrayer(moment)
@@ -98,8 +113,9 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
     val span = Duration.between(currentStart, moment.nextAt).seconds.toFloat().coerceAtLeast(1f)
     val elapsed = Duration.between(currentStart, now).seconds.toFloat().coerceIn(0f, span)
     val progress = progressBar(
-        (144 * density).roundToInt(),
-        (3 * density).roundToInt(),
+        // The XML view has 18 dp margins on both sides and fills the remaining width.
+        ((widthDp - 36f) * density).roundToInt().coerceAtLeast(1),
+        (3 * density).roundToInt().coerceAtLeast(1),
         elapsed / span,
         palette.text,
         rtl,
