@@ -89,9 +89,18 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.3.0 beta** | 3 | 2026-12-22 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/beta-latest) |
+| **0.3.0 beta** (latest) | 3 | 2026-12-23 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.3.0/Tawba-0.3.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.3.0) |
+| 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
-The beta download link above stays the same. It is updated when a newer successful beta build is published.
+The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.3.0
+
+- Home screen widget with the next prayer, a countdown and the day’s times
+- A table of the prayer times for any month
+- Shortcuts to Qibla, Tasbih and Adhkar when you hold the app icon
+- Tunisian times fixed: Dhuhr was 7 minutes early and Maghrib 3 minutes early
+- Settings and your own adhkar are included in the phone’s backup
 
 ## Install
 

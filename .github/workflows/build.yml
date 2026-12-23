@@ -61,6 +61,17 @@ jobs:
               --target "$GITHUB_SHA"
           fi
           gh release upload beta-latest app/build/outputs/apk/debug/app-debug.apk --clobber
+          # A release for each version number too, so that older versions stay downloadable.
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Tawba-$VERSION.apk"
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release create "v$VERSION" \
+              --title "Tawba $VERSION beta" \
+              --notes "Android beta for testing. See the README for what is new." \
+              --prerelease \
+              --target "$GITHUB_SHA"
+          fi
+          gh release upload "v$VERSION" "$RUNNER_TEMP/Tawba-$VERSION.apk" --clobber
 
       - name: Enable KVM for the virtual phone
         run: |
