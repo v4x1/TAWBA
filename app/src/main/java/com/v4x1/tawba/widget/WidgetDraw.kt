@@ -10,7 +10,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.text.Layout
 import android.text.StaticLayout
-import android.text.TextDirectionHeuristic
+import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.util.TypedValue
 import com.v4x1.tawba.R
@@ -77,8 +77,8 @@ fun arabicTextBitmap(context: Context, text: String, color: Int, textSizeSp: Flo
     val padding = ceil(2 * metrics.density).toInt()
     val textWidth = max(1, ceil(Layout.getDesiredWidth(text, paint)).toInt() + 2)
     val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, textWidth)
-        .setAlignment(Layout.Alignment.ALIGN_RIGHT)
-        .setTextDirection(TextDirectionHeuristic.RTL)
+        .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+        .setTextDirection(TextDirectionHeuristics.RTL)
         .setIncludePad(false)
         .build()
     val bitmap = Bitmap.createBitmap(
