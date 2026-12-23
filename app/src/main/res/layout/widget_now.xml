@@ -11,73 +11,84 @@
         android:background="@android:color/transparent"
         android:scaleType="fitXY" />
 
-    <LinearLayout
+    <RelativeLayout
         android:id="@+id/widget_now_content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="match_parent">
 
         <TextView
             android:id="@+id/widget_now_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="18dp"
+            android:layout_marginTop="24dp"
             android:fontFamily="@font/reem_kufi_medium"
             android:includeFontPadding="false"
             android:text="Dhuhr"
-            android:textSize="30sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_now_name_ar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-4dp"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="20.7dp"
+            android:layout_marginRight="18dp"
             android:fontFamily="@font/aref_ruqaa"
+            android:gravity="right"
             android:includeFontPadding="false"
             android:text="الظهر"
-            android:textSize="26sp" />
+            android:textSize="17.3sp" />
 
-        <TextView
+        <Chronometer
             android:id="@+id/widget_now_countdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/tajawal_medium"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="17.3dp"
+            android:layout_marginTop="61.3dp"
+            android:fontFamily="@font/reem_kufi_medium"
             android:fontFeatureSettings="tnum"
             android:includeFontPadding="false"
             android:textColor="@android:color/white"
             android:textDirection="ltr"
-            android:textSize="40sp"
+            android:textSize="45.3sp"
             android:textStyle="bold" />
-
-        <ImageView
-            android:id="@+id/widget_now_progress"
-            android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginTop="10dp"
-            android:background="@android:color/transparent"
-            android:scaleType="fitXY" />
 
         <TextView
             android:id="@+id/widget_now_next"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="18dp"
+            android:layout_marginTop="131.3dp"
             android:ellipsize="end"
-            android:fontFamily="@font/reem_kufi"
+            android:fontFamily="@font/reem_kufi_medium"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textSize="13sp" />
-    </LinearLayout>
+            android:textSize="10.7sp" />
+
+        <ImageView
+            android:id="@+id/widget_now_progress"
+            android:layout_width="144dp"
+            android:layout_height="3dp"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="18dp"
+            android:layout_marginTop="158dp"
+            android:background="@android:color/transparent"
+            android:scaleType="fitXY" />
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/widget_now_empty"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:padding="16dp"
+        android:padding="18dp"
         android:textColor="@android:color/white"
         android:textSize="14sp"
         android:visibility="gone" />
