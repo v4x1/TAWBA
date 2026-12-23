@@ -39,7 +39,7 @@ fun progressBar(width: Int, height: Int, fraction: Float, color: Int, rtl: Boole
     val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val r = height / 2f
-    val track = Paint().apply { this.color = 0x40FFFFFF.toInt() }
+    val track = Paint().apply { this.color = 0xFF7B8496.toInt() }
     canvas.drawRoundRect(RectF(0f, 0f, width.toFloat(), height.toFloat()), r, r, track)
     val fillW = (width * fraction.coerceIn(0f, 1f))
     if (fillW > 1f) {

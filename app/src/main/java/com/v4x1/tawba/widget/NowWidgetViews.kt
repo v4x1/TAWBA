@@ -46,13 +46,14 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
     }
 
     val density = context.resources.displayMetrics.density
+    val card = (180 * density).roundToInt()
     if (place == null || zone == null || today == null || tomorrow == null) {
         views.setViewVisibility(R.id.widget_now_content, View.GONE)
         views.setViewVisibility(R.id.widget_now_empty, View.VISIBLE)
         views.setTextViewText(R.id.widget_now_empty, context.getString(R.string.widget_no_place))
         views.setImageViewBitmap(
             R.id.widget_now_bg,
-            roundedGradient((160 * density).roundToInt(), (160 * density).roundToInt(), 0xFF17122E.toInt(), 0xFF2A2150.toInt(), 28f * density),
+            roundedGradient(card, card, 0xFF17122E.toInt(), 0xFF2A2150.toInt(), 28f * density),
         )
         return Widget(views, null)
     }
@@ -64,7 +65,7 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
 
     views.setImageViewBitmap(
         R.id.widget_now_bg,
-        roundedGradient((160 * density).roundToInt(), (160 * density).roundToInt(), palette.top, palette.bottom, 28f * density),
+        roundedGradient(card, card, palette.top, palette.bottom, 28f * density),
     )
 
     val currentName = context.getString(prayerName(moment.current, friday))
@@ -78,6 +79,7 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
     views.setTextColor(R.id.widget_now_name, palette.text)
     views.setTextColor(R.id.widget_now_name_ar, palette.text)
     views.setTextColor(R.id.widget_now_next, palette.text)
+    views.setTextColor(R.id.widget_now_countdown, palette.text)
 
     val base = SystemClock.elapsedRealtime() + moment.nextAt.toEpochMilli() - now.toEpochMilli()
     views.setChronometerCountDown(R.id.widget_now_countdown, true)
@@ -92,8 +94,8 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
     val span = Duration.between(currentStart, moment.nextAt).seconds.toFloat().coerceAtLeast(1f)
     val elapsed = Duration.between(currentStart, now).seconds.toFloat().coerceIn(0f, span)
     val progress = progressBar(
-        (160 * density).roundToInt(),
-        (6 * density).roundToInt(),
+        (144 * density).roundToInt(),
+        (3 * density).roundToInt(),
         elapsed / span,
         palette.text,
         rtl,
