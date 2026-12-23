@@ -39,7 +39,7 @@
             android:text="الظهر"
             android:textSize="26sp" />
 
-        <TextView
+        <Chronometer
             android:id="@+id/widget_now_countdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
