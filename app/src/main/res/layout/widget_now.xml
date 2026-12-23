@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.widget.FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ImageView
+    <android.widget.ImageView
         android:id="@+id/widget_now_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@android:color/transparent"
         android:scaleType="fitXY" />
 
-    <RelativeLayout
+    <android.widget.RelativeLayout
         android:id="@+id/widget_now_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <TextView
+        <android.widget.TextView
             android:id="@+id/widget_now_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -30,7 +30,7 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
-        <TextView
+        <android.widget.TextView
             android:id="@+id/widget_now_name_ar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -44,7 +44,7 @@
             android:text="الظهر"
             android:textSize="17.3sp" />
 
-        <Chronometer
+        <android.widget.Chronometer
             android:id="@+id/widget_now_countdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -59,7 +59,7 @@
             android:textSize="45.3sp"
             android:textStyle="bold" />
 
-        <TextView
+        <android.widget.TextView
             android:id="@+id/widget_now_next"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -72,7 +72,7 @@
             android:maxLines="1"
             android:textSize="10.7sp" />
 
-        <ImageView
+        <android.widget.ImageView
             android:id="@+id/widget_now_progress"
             android:layout_width="144dp"
             android:layout_height="3dp"
@@ -81,9 +81,9 @@
             android:layout_marginTop="158dp"
             android:background="@android:color/transparent"
             android:scaleType="fitXY" />
-    </RelativeLayout>
+    </android.widget.RelativeLayout>
 
-    <TextView
+    <android.widget.TextView
         android:id="@+id/widget_now_empty"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -92,4 +92,4 @@
         android:textColor="@android:color/white"
         android:textSize="14sp"
         android:visibility="gone" />
-</FrameLayout>
+</android.widget.FrameLayout>
