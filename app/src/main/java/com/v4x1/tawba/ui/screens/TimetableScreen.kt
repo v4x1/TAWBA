@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -124,6 +126,14 @@ private fun Table(state: TimetableState) {
     // The columns grow with the font size; the table then scrolls sideways.
     val dayWidth = with(LocalDensity.current) { 34.sp.toDp() }
     val timeWidth = with(LocalDensity.current) { 47.sp.toDp() }
+    // A column is as wide as its heading where that is longer than a time, so no name is cut off.
+    val measurer = rememberTextMeasurer()
+    val headingStyle = LocalTextStyle.current.copy(fontSize = 10.sp)
+    val headings = Prayer.entries.map { stringResource(prayerName(it, friday = false)) }
+    val widths = headings.map { name ->
+        val text = with(LocalDensity.current) { measurer.measure(name, headingStyle).size.width.toDp() }
+        maxOf(timeWidth, text + 6.dp)
+    }
     val scroll = rememberScrollState()
 
     Column(
@@ -135,9 +145,7 @@ private fun Table(state: TimetableState) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Cell(stringResource(R.string.timetable_day), dayWidth, Gold, 10)
-            Prayer.entries.forEach { prayer ->
-                Cell(stringResource(prayerName(prayer, friday = false)), timeWidth, Gold, 10)
-            }
+            headings.forEachIndexed { column, name -> Cell(name, widths[column], Gold, 10) }
         }
         state.days.forEach { day ->
             val today = day.date == state.today
@@ -155,7 +163,7 @@ private fun Table(state: TimetableState) {
                 // Fridays are marked in the day column.
                 Cell(day.date.dayOfMonth.toString(), dayWidth, if (friday && !today) Ember else color, 13)
                 Prayer.entries.forEach { prayer ->
-                    Cell(formatter.format(day.at(prayer).atZone(state.zone)), timeWidth, color, 13)
+                    Cell(formatter.format(day.at(prayer).atZone(state.zone)), widths[prayer.ordinal], color, 13)
                 }
             }
         }

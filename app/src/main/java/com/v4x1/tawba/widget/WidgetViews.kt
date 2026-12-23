@@ -1,7 +1,9 @@
 package com.v4x1.tawba.widget
 
+import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Resources
+import android.os.Build
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
@@ -21,6 +23,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** The widget as it looks now, and when it has to be drawn again. */
 class Widget(val views: RemoteViews, val changesAt: Instant?)
@@ -34,6 +37,15 @@ private val cells = listOf(
     Cell(Prayer.MAGHRIB, R.id.widget_cell_maghrib, R.id.widget_name_maghrib, R.id.widget_time_maghrib),
     Cell(Prayer.ISHA, R.id.widget_cell_isha, R.id.widget_name_isha, R.id.widget_time_isha),
 )
+
+/** The language of the phone itself, which the home screen uses, whatever language the app has. */
+private fun phoneLocale(context: Context): Locale {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val locales = context.getSystemService(LocaleManager::class.java)?.systemLocales
+        if (locales != null && !locales.isEmpty) return locales[0]
+    }
+    return Resources.getSystem().configuration.locales[0]
+}
 
 /** [context] must already use the app language. */
 fun buildWidget(context: Context, place: Place?, settings: AppSettings, now: Instant): Widget {
@@ -83,7 +95,7 @@ fun buildWidget(context: Context, place: Place?, settings: AppSettings, now: Ins
 
     // The home screen draws the running countdown with the digits of the phone language. Where
     // those are not 0-9 it is left out; the time of the next prayer is still shown.
-    val latinDigits = DecimalFormatSymbols.getInstance(Resources.getSystem().configuration.locales[0]).zeroDigit == '0'
+    val latinDigits = DecimalFormatSymbols.getInstance(phoneLocale(context)).zeroDigit == '0'
     views.setViewVisibility(R.id.widget_countdown, if (latinDigits) View.VISIBLE else View.GONE)
     val base = SystemClock.elapsedRealtime() + moment.nextAt.toEpochMilli() - now.toEpochMilli()
     views.setChronometerCountDown(R.id.widget_countdown, true)
