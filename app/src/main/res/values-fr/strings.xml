@@ -254,4 +254,10 @@
     <string name="welcome_skip">Passer</string>
     <string name="welcome_finish">Commencer</string>
     <string name="welcome_step">Étape %1$s sur %2$s</string>
+
+    <string name="timetable_title">Horaires du mois</string>
+    <string name="timetable_day">Jour</string>
+    <string name="widget_description">Prochaine prière et horaires du jour</string>
+    <string name="widget_no_place">Ouvrez Tawba pour choisir votre ville</string>
+    <string name="about_privacy">Ni publicité, ni compte, ni suivi, ni accès à Internet. La sauvegarde de votre téléphone peut conserver vos réglages.</string>
 </resources>

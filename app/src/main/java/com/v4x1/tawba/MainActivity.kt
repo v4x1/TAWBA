@@ -16,8 +16,10 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.v4x1.tawba.data.CityRepository
 import com.v4x1.tawba.data.PlaceRepository
+import com.v4x1.tawba.ui.navigation.Tab
 import com.v4x1.tawba.ui.navigation.TawbaNavHost
 import com.v4x1.tawba.ui.theme.TawbaTheme
+import com.v4x1.tawba.widget.WidgetUpdater
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -26,6 +28,7 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var cities: CityRepository
     @Inject lateinit var places: PlaceRepository
+    @Inject lateinit var widget: WidgetUpdater
 
     private val app: AppViewModel by viewModels()
 
@@ -41,6 +44,10 @@ class MainActivity : AppCompatActivity() {
         } else {
             null
         }
+        // The activity restarts after a change of app language, which the widget must follow.
+        lifecycleScope.launch { runCatching { widget.update() } }
+        // Set by the shortcuts that appear when the app icon is held.
+        val shortcut = intent.getStringExtra("open_tab")?.takeIf { tab -> Tab.entries.any { it.route == tab } }
         // The app is always dark, so the system bar icons are always light.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
@@ -57,7 +64,11 @@ class MainActivity : AppCompatActivity() {
             val state by app.state.collectAsStateWithLifecycle()
             val ready = state ?: return@setContent
             TawbaTheme(paletteFor(forcedSeason ?: ready.season)) {
-                TawbaNavHost(startTab, needsWelcome = !ready.onboarded && !skipWelcome)
+                TawbaNavHost(
+                    startTab = startTab,
+                    needsWelcome = !ready.onboarded && !skipWelcome,
+                    shortcut = shortcut,
+                )
             }
         }
     }

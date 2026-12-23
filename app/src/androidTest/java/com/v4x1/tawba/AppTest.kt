@@ -2,6 +2,8 @@ package com.v4x1.tawba
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -11,10 +13,17 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.core.os.LocaleListCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.v4x1.tawba.data.AppSettings
+import com.v4x1.tawba.domain.Place
+import com.v4x1.tawba.widget.buildWidget
+import java.time.Instant
+import java.util.Locale
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -44,6 +53,36 @@ class AppTest {
             compose.onNodeWithText("Search adhkar").assertIsDisplayed()
             compose.onNodeWithText("Calendar").performClick()
             compose.onNodeWithText("Today").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun monthlyTimesOpenFromThePrayerScreen() {
+        launch().use {
+            waitForTag("time-FAJR")
+            compose.onNodeWithText("Monthly times").performScrollTo().performClick()
+            waitForTag("today-row")
+        }
+    }
+
+    /** Applying the views fails if the widget uses something a home screen cannot show. */
+    @Test
+    fun widgetDrawsInEveryLanguage() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val tunis = Place(
+            name = "Tunis", nameAr = "تونس", country = "TN",
+            latitude = 36.8190, longitude = 10.1658, zoneId = "Africa/Tunis",
+        )
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            listOf("en", "fr", "ar").forEach { language ->
+                val configuration = Configuration(context.resources.configuration)
+                configuration.setLocale(Locale(language))
+                val localized = context.createConfigurationContext(configuration)
+                listOf(tunis, null).forEach { place ->
+                    val widget = buildWidget(localized, place, AppSettings(), Instant.now())
+                    widget.views.apply(localized, FrameLayout(localized))
+                }
+            }
         }
     }
 

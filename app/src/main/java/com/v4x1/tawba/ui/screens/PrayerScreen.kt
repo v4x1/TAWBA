@@ -18,6 +18,7 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -71,6 +72,7 @@ import java.time.format.DateTimeFormatter
 fun PrayerScreen(
     onOpenSettings: () -> Unit,
     onOpenLocation: () -> Unit,
+    onOpenTimetable: () -> Unit,
     viewModel: PrayerViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -95,6 +97,9 @@ fun PrayerScreen(
                 } else {
                     NotificationBanner()
                     PrayerList(current)
+                    OutlinedButton(onClick = onOpenTimetable, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.timetable_title))
+                    }
                 }
             }
         }

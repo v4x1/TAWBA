@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings, saved places and own adhkar are backed up and move to a new phone. The list of
+     alarms belongs to one phone only. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="alarms.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="alarms.xml" />
+    </device-transfer>
+</data-extraction-rules>

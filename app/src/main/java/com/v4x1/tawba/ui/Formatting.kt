@@ -1,5 +1,6 @@
 package com.v4x1.tawba.ui
 
+import android.content.Context
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
@@ -24,15 +25,17 @@ fun appLanguage(): String = LocalConfiguration.current.locales[0].language
 
 // DateTimeFormatter writes the digits 0-9 in every language unless told otherwise.
 
+fun use24Hour(context: Context, format: ClockFormat): Boolean = when (format) {
+    ClockFormat.SYSTEM -> DateFormat.is24HourFormat(context)
+    ClockFormat.H12 -> false
+    ClockFormat.H24 -> true
+}
+
 @Composable
 fun rememberTimeFormatter(format: ClockFormat): DateTimeFormatter {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    val use24 = when (format) {
-        ClockFormat.SYSTEM -> DateFormat.is24HourFormat(context)
-        ClockFormat.H12 -> false
-        ClockFormat.H24 -> true
-    }
+    val use24 = use24Hour(context, format)
     return DateTimeFormatter.ofPattern(if (use24) "HH:mm" else "h:mm a", locale)
 }
 

@@ -30,7 +30,7 @@ adb exec-out screencap -p > "$OUT/en-prayer.png"
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 
 for lang in en ar fr; do
-  for tab in prayer adhkar calendar settings; do
+  for tab in prayer timetable adhkar calendar settings; do
     shot $lang $tab "$lang-$tab" "${skip[@]}"
   done
 done
@@ -44,11 +44,21 @@ for season in RAMADAN EID_FITR EID_ADHA; do
 done
 shot en tasbih season-tasbih "${skip[@]}" --es season RAMADAN
 
+# The home screen widget in each language, and an app icon shortcut.
+for lang in en ar fr; do
+  adb shell am force-stop $PKG
+  adb shell cmd locale set-app-locales $PKG --locales "$lang"
+  adb shell am start -W -n $PKG/.WidgetPreviewActivity >/dev/null
+  sleep 3
+  adb exec-out screencap -p > "$OUT/widget-$lang.png"
+done
+shot en prayer en-shortcut "${skip[@]}" --es open_tab qibla
+
 # A small phone with very large text: nothing may be cut off.
 adb shell wm size 720x1280
 adb shell wm density 320
 adb shell settings put system font_scale 1.5
-for tab in prayer adhkar calendar tasbih qibla; do
+for tab in prayer timetable adhkar calendar tasbih qibla; do
   shot en $tab "small-$tab" "${skip[@]}"
 done
 adb shell wm size reset

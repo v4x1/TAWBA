@@ -3,10 +3,8 @@ package com.v4x1.tawba.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.text.format.DateFormat
 import androidx.core.content.ContextCompat
 import com.v4x1.tawba.R
-import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.domain.Alert
@@ -14,6 +12,7 @@ import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.ReminderKind
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.prayerName
+import com.v4x1.tawba.ui.use24Hour
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.DayOfWeek
 import java.time.Instant
@@ -29,7 +28,7 @@ import kotlinx.coroutines.launch
 /** A reminder older than this is dropped, for example after the phone was switched off. */
 private const val STALE_AFTER_MS = 15 * 60 * 1000L
 
-private fun BroadcastReceiver.inBackground(block: suspend () -> Unit) {
+internal fun BroadcastReceiver.inBackground(block: suspend () -> Unit) {
     val result = goAsync()
     CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
         try {
@@ -68,11 +67,7 @@ class AlarmReceiver : BroadcastReceiver() {
             val place = places.active.first() ?: return
             val zone = runCatching { ZoneId.of(place.zoneId) }.getOrDefault(ZoneId.systemDefault())
             val friday = at.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
-            val use24 = when (current.clockFormat) {
-                ClockFormat.SYSTEM -> DateFormat.is24HourFormat(context)
-                ClockFormat.H12 -> false
-                ClockFormat.H24 -> true
-            }
+            val use24 = use24Hour(context, current.clockFormat)
             val time = DateTimeFormatter
                 .ofPattern(if (use24) "HH:mm" else "h:mm a", localized.resources.configuration.locales[0])
                 .format(at.atZone(zone))
@@ -130,6 +125,7 @@ class SystemReceiver : BroadcastReceiver() {
         Intent.ACTION_MY_PACKAGE_REPLACED,
         Intent.ACTION_TIME_CHANGED,
         Intent.ACTION_TIMEZONE_CHANGED,
+        Intent.ACTION_LOCALE_CHANGED,
         "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED",
     )
 

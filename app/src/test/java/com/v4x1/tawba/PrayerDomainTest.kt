@@ -92,6 +92,14 @@ class PrayerDomainTest {
     }
 
     @Test
+    fun widgetShowsTomorrowAfterIsha() {
+        val today = times(LocalDate.of(2026, 12, 21))
+        val tomorrow = times(LocalDate.of(2026, 12, 22))
+        assertEquals(today, Schedule.dayToShow(today.at(Prayer.ISHA).minusSeconds(1), today, tomorrow))
+        assertEquals(tomorrow, Schedule.dayToShow(today.at(Prayer.ISHA), today, tomorrow))
+    }
+
+    @Test
     fun sunriseIsNeverTheNextPrayer() {
         val today = times(LocalDate.of(2026, 12, 21))
         val moment = Schedule.momentAt(today.at(Prayer.FAJR), today, today)
