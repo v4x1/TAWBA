@@ -10,14 +10,13 @@ import androidx.lifecycle.lifecycleScope
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.widget.buildNowWidget
-import com.v4x1.tawba.widget.buildWidget
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** Draws the home screen widget inside the app, at the size of 4 × 2 cells. */
+/** Draws the home screen widget inside the app, at the size of 2 × 2 cells. */
 @AndroidEntryPoint
 class WidgetPreviewActivity : AppCompatActivity() {
     @Inject lateinit var places: PlaceRepository
@@ -29,18 +28,17 @@ class WidgetPreviewActivity : AppCompatActivity() {
         setContentView(frame)
         lifecycleScope.launch {
             val localized = ContextCompat.getContextForLanguage(this@WidgetPreviewActivity)
-            val preview = intent.getStringExtra("preview") ?: "all"
-            val widget = if (preview == "now") {
-                buildNowWidget(localized, places.active.first(), settings.settings.first(), Instant.now())
-            } else {
-                buildWidget(localized, places.active.first(), settings.settings.first(), Instant.now())
-            }
+            val widget = buildNowWidget(
+                localized,
+                places.active.first(),
+                settings.settings.first(),
+                Instant.now(),
+            )
             val view = widget.views.apply(localized, frame)
             val density = resources.displayMetrics.density
-            val (wDp, hDp) = if (preview == "now") 160 to 160 else 320 to 120
             frame.addView(
                 view,
-                FrameLayout.LayoutParams((wDp * density).toInt(), (hDp * density).toInt(), Gravity.CENTER),
+                FrameLayout.LayoutParams((180 * density).toInt(), (180 * density).toInt(), Gravity.CENTER),
             )
         }
     }

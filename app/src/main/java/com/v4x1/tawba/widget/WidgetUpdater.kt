@@ -36,7 +36,7 @@ class WidgetUpdater @Inject constructor(
         val refresh = PendingIntent.getBroadcast(
             context,
             0,
-            Intent(context, PrayerWidget::class.java).setAction(ACTION_WIDGET_REFRESH),
+            Intent(context, NowWidget::class.java).setAction(ACTION_WIDGET_REFRESH),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
@@ -47,7 +47,6 @@ class WidgetUpdater @Inject constructor(
 
         // Every widget provider we ship, and how to build its RemoteViews.
         val builders = listOf<Pair<Class<*>, (Context, Place?, AppSettings, Instant) -> Widget>>(
-            PrayerWidget::class.java to { ctx, p, s, n -> buildWidget(ctx, p, s, n) },
             NowWidget::class.java to { ctx, p, s, n -> buildNowWidget(ctx, p, s, n) },
         )
 
