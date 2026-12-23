@@ -304,5 +304,7 @@
     <string name="timetable_day">Day</string>
     <string name="widget_description">Next prayer and today’s times</string>
     <string name="widget_no_place">Open Tawba to choose your city</string>
+    <string name="widget_now_description">Current prayer, time left, and the next one</string>
+    <string name="widget_now_next">Next · %1$s · %2$s</string>
     <string name="about_privacy">No ads, no accounts, no tracking and no internet permission. Your phone’s own backup may save your settings.</string>
 </resources>
