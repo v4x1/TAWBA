@@ -1,5 +1,6 @@
 package com.v4x1.tawba.widget
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -7,8 +8,16 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextDirectionHeuristic
+import android.text.TextPaint
+import android.util.TypedValue
+import com.v4x1.tawba.R
+import kotlin.math.ceil
+import kotlin.math.max
 
-/** Draws the parts of a widget that RemoteViews cannot express dynamically: gradients and bars. */
+/** Draws widget graphics that RemoteViews cannot express dynamically: gradients, bars, and text. */
 
 private const val GRADIENT_ANGLE_DEG = 160f
 
@@ -52,6 +61,35 @@ fun progressBar(width: Int, height: Int, fraction: Float, color: Int, rtl: Boole
         canvas.drawRoundRect(rect, r, r, fill)
     }
     return bmp
+}
+
+/**
+ * Draws Arabic prayer names with the bundled Aref Ruqaa font. A bitmap is used because launcher
+ * RemoteViews can otherwise fall back to the system font instead of the XML font resource.
+ */
+fun arabicTextBitmap(context: Context, text: String, color: Int, textSizeSp: Float): Bitmap {
+    val metrics = context.resources.displayMetrics
+    val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+        typeface = context.resources.getFont(R.font.aref_ruqaa)
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, textSizeSp, metrics)
+        this.color = color
+    }
+    val padding = ceil(2 * metrics.density).toInt()
+    val textWidth = max(1, ceil(Layout.getDesiredWidth(text, paint)).toInt() + 2)
+    val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, textWidth)
+        .setAlignment(Layout.Alignment.ALIGN_RIGHT)
+        .setTextDirection(TextDirectionHeuristic.RTL)
+        .setIncludePad(false)
+        .build()
+    val bitmap = Bitmap.createBitmap(
+        textWidth + padding * 2,
+        max(1, layout.height + padding * 2),
+        Bitmap.Config.ARGB_8888,
+    )
+    val canvas = Canvas(bitmap)
+    canvas.translate(padding.toFloat(), padding.toFloat())
+    layout.draw(canvas)
+    return bitmap
 }
 
 /**

@@ -1,7 +1,7 @@
 package com.v4x1.tawba.widget
 
 import android.content.Context
-import android.os.SystemClock
+import android.content.res.Configuration
 import android.view.View
 import android.widget.RemoteViews
 import com.v4x1.tawba.R
@@ -68,29 +68,33 @@ fun buildNowWidget(context: Context, place: Place?, settings: AppSettings, now: 
         roundedGradient(card, card, palette.top, palette.bottom, 28f * density),
     )
 
-    val currentName = context.getString(prayerName(moment.current, friday))
-    val currentAr = context.getString(arabicPrayerName(moment.current, friday))
+    val currentPrayer = widgetCurrentPrayer(moment)
+    val englishContext = context.createConfigurationContext(
+        Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) },
+    )
+    val currentName = englishContext.getString(prayerName(currentPrayer, friday))
+    val currentAr = context.getString(arabicPrayerName(currentPrayer, friday))
     val nextName = context.getString(prayerName(moment.next, friday))
     val use24 = use24Hour(context, settings.clockFormat)
     val timeFmt = DateTimeFormatter.ofPattern(if (use24) "HH:mm" else "h:mm a", locale)
 
     views.setTextViewText(R.id.widget_now_name, currentName)
-    views.setTextViewText(R.id.widget_now_name_ar, currentAr)
+    views.setImageViewBitmap(
+        R.id.widget_now_name_ar,
+        arabicTextBitmap(context, currentAr, palette.text, 17.3f),
+    )
+    views.setContentDescription(R.id.widget_now_name_ar, currentAr)
     views.setTextColor(R.id.widget_now_name, palette.text)
-    views.setTextColor(R.id.widget_now_name_ar, palette.text)
     views.setTextColor(R.id.widget_now_next, palette.text)
     views.setTextColor(R.id.widget_now_countdown, palette.text)
-
-    val base = SystemClock.elapsedRealtime() + moment.nextAt.toEpochMilli() - now.toEpochMilli()
-    views.setChronometerCountDown(R.id.widget_now_countdown, true)
-    views.setChronometer(R.id.widget_now_countdown, base, null, true)
+    views.setTextViewText(R.id.widget_now_countdown, formatCountdown(now, moment.nextAt))
 
     views.setTextViewText(
         R.id.widget_now_next,
         context.getString(R.string.widget_now_next, nextName, timeFmt.format(moment.nextAt.atZone(zone))),
     )
 
-    val currentStart = today.at(moment.current)
+    val currentStart = today.at(currentPrayer)
     val span = Duration.between(currentStart, moment.nextAt).seconds.toFloat().coerceAtLeast(1f)
     val elapsed = Duration.between(currentStart, now).seconds.toFloat().coerceIn(0f, span)
     val progress = progressBar(

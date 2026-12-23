@@ -1,10 +1,12 @@
 package com.v4x1.tawba.widget
 
 import com.v4x1.tawba.domain.DayTimes
+import com.v4x1.tawba.domain.Moment
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Schedule
 import java.time.Duration
 import java.time.Instant
+import java.util.Locale
 
 /**
  * The widget colour system. Each prayer owns a vertical gradient (top darker, bottom lighter) and
@@ -65,13 +67,24 @@ fun textColorFor(colors: PrayerColors): Int {
     return if (lum > 0.55f) DARK_TEXT else WHITE_TEXT
 }
 
+/** Sunrise is not a prayer colour; Fajr remains current until Dhuhr. */
+fun widgetCurrentPrayer(moment: Moment): Prayer =
+    if (moment.current == Prayer.SUNRISE) Prayer.FAJR else moment.current
+
+/** Remaining time as H:MM, with seconds deliberately omitted. */
+fun formatCountdown(from: Instant, to: Instant): String {
+    val totalMinutes = Duration.between(from, to).seconds.coerceAtLeast(0) / 60
+    return String.format(Locale.ROOT, "%d:%02d", totalMinutes / 60, totalMinutes % 60)
+}
+
 /**
  * The gradient to show at [now]. Blends over the 30 minutes before each prayer; the Isha→Fajr
  * transition passes through the dawn violet and flips the text colour when contrast requires it.
  */
 fun paletteAt(now: Instant, today: DayTimes, tomorrow: DayTimes): PrayerColors {
     val moment = Schedule.momentAt(now, today, tomorrow)
-    val cur = BY_PRAYER.getValue(moment.current)
+    val current = widgetCurrentPrayer(moment)
+    val cur = BY_PRAYER.getValue(current)
     val nxt = BY_PRAYER.getValue(moment.next)
     val windowStart = moment.nextAt.minus(Duration.ofMinutes(30))
     val t = when {
@@ -80,7 +93,7 @@ fun paletteAt(now: Instant, today: DayTimes, tomorrow: DayTimes): PrayerColors {
             Duration.between(windowStart, now).seconds.toFloat() / Duration.ofMinutes(30).seconds.toFloat()
         else -> 1f
     }
-    val blended = if (moment.current == Prayer.ISHA && moment.next == Prayer.FAJR) {
+    val blended = if (current == Prayer.ISHA && moment.next == Prayer.FAJR) {
         if (t < 0.5f) blend(ISHA, DAWN_VIOLET, t * 2f) else blend(DAWN_VIOLET, FAJR, (t - 0.5f) * 2f)
     } else {
         blend(cur, nxt, t)
@@ -88,16 +101,21 @@ fun paletteAt(now: Instant, today: DayTimes, tomorrow: DayTimes): PrayerColors {
     return blended.copy(text = textColorFor(blended))
 }
 
-/** The next instant the widget must be redrawn for a colour step or a prayer change. */
+/**
+ * The next instant the widget must be redrawn. The countdown has minute precision, so a wall-clock
+ * minute boundary is always included alongside colour steps and prayer changes.
+ */
 fun nextRedraw(now: Instant, nextAt: Instant): Instant {
+    val nextMinute = Instant.ofEpochMilli((now.toEpochMilli() / 60_000L + 1) * 60_000L)
     val windowStart = nextAt.minus(Duration.ofMinutes(30))
-    return when {
+    val colorChange = when {
         now.isBefore(windowStart) -> windowStart
         now.isBefore(nextAt) -> {
             val stepMs = 5 * 60 * 1000L
             val nextStep = Instant.ofEpochMilli((now.toEpochMilli() / stepMs + 1) * stepMs)
             if (nextStep.isBefore(nextAt)) nextStep else nextAt
         }
-        else -> nextAt
+        else -> nextMinute
     }
+    return if (nextMinute.isBefore(colorChange)) nextMinute else colorChange
 }
