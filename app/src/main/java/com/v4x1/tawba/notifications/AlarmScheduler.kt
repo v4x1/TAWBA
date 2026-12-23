@@ -12,6 +12,7 @@ import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.domain.AlarmPlanner
 import com.v4x1.tawba.domain.PlannedAlarm
 import com.v4x1.tawba.domain.ReminderKind
+import com.v4x1.tawba.widget.WidgetUpdater
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Clock
 import java.time.ZoneId
@@ -40,6 +41,7 @@ class AlarmScheduler @Inject constructor(
     private val settings: SettingsRepository,
     private val events: EventRepository,
     private val clock: Clock,
+    private val widget: WidgetUpdater,
 ) {
     private val lock = Mutex()
     private val manager = context.getSystemService(AlarmManager::class.java)
@@ -78,6 +80,8 @@ class AlarmScheduler @Inject constructor(
         }
 
         store.edit().putStringSet("keys", planned.map { it.key }.toSet()).apply()
+        // Everything that changes the reminders also changes what the widget shows.
+        runCatching { widget.update() }
     }
 
     private fun schedule(alarm: PlannedAlarm) {

@@ -12,6 +12,10 @@ data class Moment(
 )
 
 object Schedule {
+    /** After Isha the times of the next day are the useful ones. */
+    fun dayToShow(now: Instant, today: DayTimes, tomorrow: DayTimes): DayTimes =
+        if (now.isBefore(today.at(Prayer.ISHA))) today else tomorrow
+
     fun momentAt(now: Instant, today: DayTimes, tomorrow: DayTimes): Moment {
         // Before Fajr, the night prayer of the previous day is still the current one.
         val current = Prayer.entries.lastOrNull { !today.at(it).isAfter(now) } ?: Prayer.ISHA

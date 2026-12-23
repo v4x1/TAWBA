@@ -227,6 +227,7 @@ private fun AboutSection() {
             stringResource(R.string.about_times),
             stringResource(R.string.about_cities),
             stringResource(R.string.about_fonts),
+            stringResource(R.string.about_privacy),
         )
         lines.forEach {
             Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(16.dp, 4.dp))

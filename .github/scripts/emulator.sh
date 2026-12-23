@@ -28,7 +28,7 @@ adb uninstall $PKG >/dev/null
 find app/build/outputs/androidTest-results -name '*.xml' -exec cp {} "$OUT/" \;
 RAN=$(cat "$OUT"/TEST-*.xml 2>/dev/null | grep -c '<testcase ')
 echo "Screen tests run: $RAN" | tee "$OUT/ui-tests-count.txt"
-[ "$RAN" -ge 3 ] || FAILED=1
+[ "$RAN" -ge 5 ] || FAILED=1
 
 if command -v mogrify >/dev/null; then mogrify -resize 67% "$OUT"/*.png; fi
 exit $FAILED

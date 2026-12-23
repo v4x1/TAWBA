@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.2.0 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.3.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -49,6 +49,16 @@ The screenshots below are captured from the Android app in the project's automat
       <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-settings.png" width="100%" alt="Tawba settings screen">
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Monthly times</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-timetable.png" width="100%" alt="Tawba monthly prayer times">
+    </td>
+    <td width="50%" align="center">
+      <strong>Home screen widget</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/widget-en.png" width="100%" alt="Tawba home screen widget">
+    </td>
+  </tr>
 </table>
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
@@ -58,6 +68,8 @@ The screenshots below are captured from the Android app in the project's automat
 | Feature | What is available in this beta |
 |---|---|
 | 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
+| 🗒️ **Monthly times** | A table of every prayer time of any month |
+| 📱 **Widget and shortcuts** | Next prayer on the home screen; hold the app icon to open Qibla, Tasbih or Adhkar |
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that points toward the Kaaba |
 | 📿 **Tasbih** | Tap or swipe the beads; choose 33, 99, 100 or a custom target |
@@ -77,9 +89,18 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.2.0 beta** | 2 | 2026-12-22 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/beta-latest) |
+| **0.3.0 beta** (latest) | 3 | 2026-12-23 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.3.0/Tawba-0.3.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.3.0) |
+| 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
-The beta download link above stays the same. It is updated when a newer successful beta build is published.
+The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.3.0
+
+- Home screen widget with the next prayer, a countdown and the day’s times
+- A table of the prayer times for any month
+- Shortcuts to Qibla, Tasbih and Adhkar when you hold the app icon
+- Tunisian times fixed: Dhuhr was 7 minutes early and Maghrib 3 minutes early
+- Settings and your own adhkar are included in the phone’s backup
 
 ## Install
 
@@ -93,7 +114,7 @@ Tawba requires Android 8.0 (API 26) or newer.
 
 ## This is a beta
 
-Some parts of the app are still being developed. Please compare prayer times with a trusted local source while testing and report bugs or suggestions through [GitHub Issues](https://github.com/v4x1/TAWBA/issues).
+Some parts of the app are still being developed. The Tunisian method was checked against the times published by the National Institute of Meteorology (December 2026 and Ramadan 1447); the other methods have not been compared with official timetables yet. If you added minutes to Dhuhr or Maghrib by hand in an older version, set them back to 0. Please compare prayer times with a trusted local source while testing and report bugs or suggestions through [GitHub Issues](https://github.com/v4x1/TAWBA/issues).
 
 ## Your files
 

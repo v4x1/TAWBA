@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="night">#FF17122E</color>
+    <color name="gold">#FFFFD9A0</color>
+    <color name="cream">#FFF4EAD5</color>
 
     <style name="Theme.Tawba" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/night</item>
