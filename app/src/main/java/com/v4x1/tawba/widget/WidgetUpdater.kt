@@ -47,8 +47,7 @@ class WidgetUpdater @Inject constructor(
 
         // Every widget provider we ship, and how to build its RemoteViews.
         val builders = listOf<Pair<Class<*>, (Context, Place?, AppSettings, Instant) -> Widget>>(
-            PrayerWidget::class.java to { ctx, p, s, n -> buildWidget(ctx, p, s, n) },
-            NowWidget::class.java to { ctx, p, s, n -> buildNowWidget(ctx, p, s, n) },
+            PrayerWidget::class.java to { ctx, p, s, n -> buildNowWidget(ctx, p, s, n) },
         )
 
         var any = false
