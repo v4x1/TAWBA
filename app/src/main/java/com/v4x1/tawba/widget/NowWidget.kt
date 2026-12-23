@@ -8,9 +8,9 @@ import com.v4x1.tawba.notifications.inBackground
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-/** The home screen widget: the current prayer, countdown, next prayer, and progress. */
+/** The 2×2 "now" widget: current prayer, countdown, and the next prayer. */
 @AndroidEntryPoint
-class PrayerWidget : AppWidgetProvider() {
+class NowWidget : AppWidgetProvider() {
     @Inject lateinit var updater: WidgetUpdater
 
     override fun onReceive(context: Context, intent: Intent) {

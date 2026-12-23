@@ -302,7 +302,6 @@
 
     <string name="timetable_title">Monthly times</string>
     <string name="timetable_day">Day</string>
-    <string name="widget_description">Next prayer and today’s times</string>
     <string name="widget_no_place">Open Tawba to choose your city</string>
     <string name="widget_now_description">Current prayer, time left, and the next one</string>
     <string name="widget_now_next">until %1$s %2$s</string>

@@ -257,7 +257,6 @@
 
     <string name="timetable_title">مواقيت الشهر</string>
     <string name="timetable_day">اليوم</string>
-    <string name="widget_description">الصلاة القادمة ومواقيت اليوم</string>
     <string name="widget_no_place">افتح توبة لاختيار مدينتك</string>
     <string name="widget_now_description">الصلاة الحالية والوقت المتبقي والصلاة التالية</string>
     <string name="widget_now_next">حتى %1$s %2$s</string>
