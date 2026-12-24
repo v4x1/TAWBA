@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
+import com.v4x1.tawba.domain.Qibla
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.TitleHeader
 import com.v4x1.tawba.ui.theme.Cream
@@ -68,16 +69,11 @@ fun QiblaScreen(onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltView
             return@ScreenScaffold
         }
 
-        val degrees = String.format(Locale.ROOT, "%d°", state.bearing.roundToInt())
-        val hint = stringResource(
-            when {
-                !state.hasCompass -> R.string.qibla_no_compass
-                state.needsCalibration -> R.string.qibla_calibrate
-                state.aligned -> R.string.qibla_aligned
-                else -> R.string.qibla_turn
-            },
-        )
-        val description = stringResource(R.string.qibla_bearing, degrees)
+        val bearing = degreesText(state.bearing)
+        // The number that moves: where the top of the phone points right now.
+        val heading = state.heading?.let { degreesText(it) }
+        val turn = state.heading?.let { Qibla.turn(it, state.bearing) }
+        val description = stringResource(R.string.qibla_bearing, bearing)
 
         Dial(
             bearing = state.bearing,
@@ -95,15 +91,41 @@ fun QiblaScreen(onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltView
             modifier = Modifier
                 .clip(RoundedCornerShape(18.dp))
                 .background(LocalSeason.current.surface)
-                .padding(horizontal = 24.dp, vertical = 12.dp)
-                .semantics { liveRegion = LiveRegionMode.Polite },
+                .padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(degrees, fontSize = 34.sp, color = Gold)
-            Text(hint, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            Text(heading ?: bearing, fontSize = 48.sp, color = if (state.aligned) Ember else Gold)
+            val hint = when {
+                !state.hasCompass -> stringResource(R.string.qibla_no_compass)
+                state.needsCalibration -> stringResource(R.string.qibla_calibrate)
+                turn == null -> null
+                state.aligned -> stringResource(R.string.qibla_aligned)
+                turn > 0 -> stringResource(R.string.qibla_turn_right, degreesText(turn))
+                else -> stringResource(R.string.qibla_turn_left, degreesText(-turn))
+            }
+            if (hint != null) {
+                // Announced once the Qibla is found, not at every degree.
+                Text(
+                    hint,
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { if (state.aligned) liveRegion = LiveRegionMode.Polite },
+                )
+            }
+            if (state.hasCompass) {
+                Text(
+                    stringResource(R.string.qibla_at, bearing),
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
+
+/** Whole degrees from 0 to 359, with the digits 0-9. */
+private fun degreesText(degrees: Double): String =
+    String.format(Locale.ROOT, "%d°", Math.floorMod(degrees.roundToInt(), 360))
 
 /**
  * The compass. The dial turns with the phone and the needle points to the Qibla, so the direction

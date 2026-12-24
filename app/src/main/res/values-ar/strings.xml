@@ -153,7 +153,6 @@
     <string name="event_arafah">يوم عرفة</string>
     <string name="event_eid_adha">عيد الأضحى</string>
     <string name="event_tashriq">أيام التشريق</string>
-    <string name="qibla_turn">أدر الهاتف حتى يشير العقرب إلى الأعلى.</string>
     <string name="qibla_aligned">أنت الآن باتجاه القبلة.</string>
     <string name="qibla_calibrate">حرّك الهاتف على شكل رقم 8 لمعايرة البوصلة.</string>
     <string name="qibla_no_compass">لا توجد بوصلة في هذا الهاتف. القبلة على هذه الزاوية من الشمال مع عقارب الساعة.</string>
@@ -163,9 +162,7 @@
     <string name="tasbih_count_description">%1$s من %2$s</string>
     <string name="action_count">تسبيحة</string>
     <string name="of_target">من %1$s</string>
-    <string name="rounds_done">الدورات المكتملة: %1$s</string>
-    <string name="tap_beads">المس الخرز أو اسحبه للعد</string>
-    <string name="target_custom">مخصص</string>
+    <string name="tap_beads">اضغط في أي مكان أو اسحب الخرز للعدّ</string>
     <string name="action_reset">تصفير</string>
     <string name="choose_dhikr">اختيار الذكر</string>
     <string name="suggested_after_fajr">مقترح بعد الفجر</string>
@@ -208,7 +205,6 @@
     <string name="calendar_previous">الشهر السابق</string>
     <string name="calendar_next">الشهر التالي</string>
     <string name="calendar_events_month">هذا الشهر</string>
-    <string name="calendar_no_events">لا توجد مناسبات هذا الشهر.</string>
     <string name="calendar_today_is">اليوم %1$s</string>
     <string name="calendar_tomorrow_is">غدًا %1$s</string>
     <string name="calendar_expected">تاريخ متوقع. يبدأ الشهر برؤية الهلال.</string>
@@ -260,4 +256,7 @@
     <string name="widget_description">الصلاة القادمة ومواقيت اليوم</string>
     <string name="widget_no_place">افتح توبة لاختيار مدينتك</string>
     <string name="about_privacy">لا إعلانات ولا حسابات ولا تتبّع، ولا إذن للاتصال بالإنترنت. قد يحفظ النسخ الاحتياطي في هاتفك إعداداتك.</string>
+    <string name="qibla_turn_right">استدر يمينًا %1$s</string>
+    <string name="qibla_turn_left">استدر يسارًا %1$s</string>
+    <string name="qibla_at">القبلة عند %1$s</string>
 </resources>

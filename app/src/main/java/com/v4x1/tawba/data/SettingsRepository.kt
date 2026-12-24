@@ -20,6 +20,7 @@ import com.v4x1.tawba.domain.HighLatitude
 import com.v4x1.tawba.domain.Method
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.ReminderSettings
+import com.v4x1.tawba.domain.Tasbih
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalTime
 import javax.inject.Inject
@@ -38,8 +39,8 @@ enum class ClockFormat { SYSTEM, H12, H24 }
 
 enum class ArabicTextSize(val sp: Int) { SMALL(22), MEDIUM(26), LARGE(30), EXTRA_LARGE(36) }
 
-/** [count] is the total since the last reset; a new round starts after each [target]. */
-data class TasbihState(val count: Int = 0, val target: Int = 33, val dhikrId: String = "")
+/** [count] is how often the chosen phrase was said in this round, from 0 to 33. */
+data class TasbihState(val count: Int = 0, val dhikrId: String = "")
 
 data class AppSettings(
     val calculation: CalculationSettings = CalculationSettings(),
@@ -63,7 +64,6 @@ private object Keys {
     val seasonal = booleanPreferencesKey("seasonal_themes")
     val onboarded = booleanPreferencesKey("onboarded")
     val tasbihCount = intPreferencesKey("tasbih_count")
-    val tasbihTarget = intPreferencesKey("tasbih_target")
     val tasbihDhikr = stringPreferencesKey("tasbih_dhikr")
     val method = stringPreferencesKey("method")
     val methodCountry = stringPreferencesKey("method_country")
@@ -116,8 +116,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         arabicTextSize = p[Keys.arabicSize].toEnum(ArabicTextSize.LARGE),
         seasonalThemes = p[Keys.seasonal] ?: true,
         tasbih = TasbihState(
-            count = p[Keys.tasbihCount] ?: 0,
-            target = (p[Keys.tasbihTarget] ?: 33).coerceIn(1, 10_000),
+            count = (p[Keys.tasbihCount] ?: 0).coerceIn(0, Tasbih.ROUND),
             dhikrId = p[Keys.tasbihDhikr].orEmpty(),
         ),
         reminders = ReminderSettings(
@@ -198,14 +197,22 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
 
     suspend fun setOnboarded() = edit { it[Keys.onboarded] = true }
 
-    suspend fun countBead() = edit { it[Keys.tasbihCount] = (it[Keys.tasbihCount] ?: 0) + 1 }
-
-    suspend fun setTasbihCount(count: Int) = edit { it[Keys.tasbihCount] = count.coerceAtLeast(0) }
-
-    suspend fun setTasbihTarget(target: Int) = edit {
-        it[Keys.tasbihTarget] = target.coerceIn(1, 10_000)
-        it[Keys.tasbihCount] = 0
+    /** Counts one bead. After a full round the next phrase of [ids] starts. */
+    suspend fun countBead(ids: List<String>) = edit {
+        nextPhraseWhenFull(it, ids)
+        it[Keys.tasbihCount] = (it[Keys.tasbihCount] ?: 0) + 1
     }
+
+    /** Moves on to the next phrase if the round is full. */
+    suspend fun finishRound(ids: List<String>) = edit { nextPhraseWhenFull(it, ids) }
+
+    private fun nextPhraseWhenFull(p: MutablePreferences, ids: List<String>) {
+        if ((p[Keys.tasbihCount] ?: 0) < Tasbih.ROUND) return
+        p[Keys.tasbihDhikr] = Tasbih.step(ids, p[Keys.tasbihDhikr].orEmpty(), 1)
+        p[Keys.tasbihCount] = 0
+    }
+
+    suspend fun setTasbihCount(count: Int) = edit { it[Keys.tasbihCount] = count.coerceIn(0, Tasbih.ROUND) }
 
     suspend fun setTasbihDhikr(id: String) = edit {
         it[Keys.tasbihDhikr] = id

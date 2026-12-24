@@ -261,6 +261,9 @@ private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
     val fastDay = state.suggestMondayThursday && Events.isVoluntaryFastDay(date, state.hijriAdjustment)
     // The six days can be any days of Shawwal after the Eid.
     val shawwal = state.suggestShawwalSix && hijri.month == 10 && hijri.day > 1
+    val friday = date.dayOfWeek == DayOfWeek.FRIDAY
+    // An ordinary day has nothing to tell beyond what the grid shows.
+    if (events.isEmpty() && !friday && !fastDay && !shawwal) return
 
     Column(
         modifier = Modifier
@@ -277,7 +280,7 @@ private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
         )
         Text(hijriText(hijri), color = Gold)
         events.forEach { EventName(it) }
-        if (date.dayOfWeek == DayOfWeek.FRIDAY) {
+        if (friday) {
             Text(stringResource(R.string.calendar_friday) + " · " + stringResource(R.string.event_jumuah_note))
         }
         if (fastDay || shawwal) {
@@ -303,6 +306,8 @@ private fun EventName(event: IslamicEvent) {
 @Composable
 private fun MonthEvents(state: CalendarState, locale: Locale, onSelect: (LocalDate) -> Unit) {
     val events = CalendarMonth.events(state.month, state.events, state.hijriAdjustment)
+        .filter { (_, event) -> eventName(event.id) != null }
+    if (events.isEmpty()) return
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -317,9 +322,6 @@ private fun MonthEvents(state: CalendarState, locale: Locale, onSelect: (LocalDa
                 .padding(horizontal = 18.dp, vertical = 6.dp)
                 .semantics { heading() },
         )
-        if (events.isEmpty()) {
-            Text(stringResource(R.string.calendar_no_events), Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
-        }
         events.forEach { (date, event) ->
             val name = eventName(event.id) ?: return@forEach
             Row(

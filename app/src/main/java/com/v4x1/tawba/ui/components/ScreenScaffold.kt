@@ -30,6 +30,8 @@ import com.v4x1.tawba.ui.theme.LocalSeason
 fun ScreenScaffold(
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    /** Lets the body reach both edges of the screen; it then adds its own margins. */
+    edgeToEdge: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalSeason.current
@@ -42,10 +44,14 @@ fun ScreenScaffold(
     ) {
         header()
         Column(
-            modifier = Modifier
-                .widthIn(max = 560.dp)
-                .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 12.dp),
+            modifier = if (edgeToEdge) {
+                Modifier.fillMaxWidth().padding(vertical = 12.dp)
+            } else {
+                Modifier
+                    .widthIn(max = 560.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 12.dp)
+            },
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,

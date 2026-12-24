@@ -1,28 +1,31 @@
 package com.v4x1.tawba.ui.screens
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -33,6 +36,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,102 +47,98 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.TasbihDhikr
+import com.v4x1.tawba.domain.Tasbih
+import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
-import com.v4x1.tawba.ui.theme.ArefRuqaa
+import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
+import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import kotlin.math.abs
 import kotlinx.coroutines.launch
 
-private val Targets = listOf(33, 99, 100)
-
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val tasbih = settings.tasbih
-    val chosen = viewModel.dhikr.firstOrNull { it.id == tasbih.dhikrId } ?: viewModel.dhikr.firstOrNull()
-
-    // The number inside the current round: after 33 of 33 the next bead is 1 of 33.
-    val inRound = if (tasbih.count == 0) 0 else (tasbih.count - 1) % tasbih.target + 1
-    val rounds = if (tasbih.count == 0) 0 else tasbih.count / tasbih.target
+    val count = settings.tasbih.count
+    val ids = viewModel.dhikr.map { it.id }
+    val place = Tasbih.index(ids, settings.tasbih.dhikrId)
+    val chosen = viewModel.dhikr.getOrNull(place)
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val resetText = stringResource(R.string.counter_reset)
     val undo = stringResource(R.string.action_undo)
     var choosing by rememberSaveable { mutableStateOf(false) }
-    var custom by rememberSaveable { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize()) {
         ScreenScaffold(
-            header = { DhikrHeader(chosen) { choosing = true } },
+            edgeToEdge = true,
+            header = {
+                DhikrHeader(
+                    dhikr = chosen,
+                    number = place + 1,
+                    total = viewModel.dhikr.size,
+                    onMove = viewModel::move,
+                    onChoose = { choosing = true },
+                )
+            },
         ) {
-            val description = stringResource(R.string.tasbih_count_description, inRound.toString(), tasbih.target.toString())
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = stringResource(R.string.action_count),
-                        onClick = viewModel::count,
-                    )
-                    .semantics { contentDescription = description },
+                    // A tap anywhere in this part of the screen counts one.
+                    .pointerInput(Unit) { detectTapGestures { viewModel.count() } },
             ) {
-                Text(inRound.toString(), fontSize = 76.sp, color = Cream)
-                Text(stringResource(R.string.of_target, tasbih.target.toString()), color = Gold, fontSize = 17.sp)
-                if (rounds > 0) {
-                    Text(
-                        stringResource(R.string.rounds_done, rounds.toString()),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
+                Counter(count, onCount = viewModel::count)
+                Beads(count, onCount = viewModel::count)
+                Text(
+                    stringResource(R.string.tap_beads),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                )
+                TextButton(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        val before = count
+                        if (before == 0) return@TextButton
+                        viewModel.reset()
+                        scope.launch {
+                            val result = snackbar.showSnackbar(resetText, undo, duration = SnackbarDuration.Long)
+                            if (result == SnackbarResult.ActionPerformed) viewModel.restore(before)
+                        }
+                    },
+                ) { Text(stringResource(R.string.action_reset)) }
             }
-            Beads(count = tasbih.count, onCount = viewModel::count)
-            Text(stringResource(R.string.tap_beads), style = MaterialTheme.typography.bodyMedium)
-
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-                Targets.forEach { target ->
-                    TargetButton(target.toString(), tasbih.target == target) { viewModel.setTarget(target) }
-                }
-                TargetButton(
-                    if (tasbih.target in Targets) stringResource(R.string.target_custom) else tasbih.target.toString(),
-                    tasbih.target !in Targets,
-                ) { custom = true }
-            }
-            TextButton(
-                modifier = Modifier.heightIn(min = 48.dp),
-                onClick = {
-                    val before = tasbih.count
-                    if (before == 0) return@TextButton
-                    viewModel.reset()
-                    scope.launch {
-                        val result = snackbar.showSnackbar(resetText, undo, duration = SnackbarDuration.Long)
-                        if (result == SnackbarResult.ActionPerformed) viewModel.restore(before)
-                    }
-                },
-            ) { Text(stringResource(R.string.action_reset)) }
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
@@ -151,7 +151,7 @@ fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
                 TextButton(onClick = { choosing = false }) { Text(stringResource(R.string.action_cancel)) }
             },
             text = {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     viewModel.dhikr.forEach { item ->
                         Row(
                             modifier = Modifier
@@ -164,85 +164,161 @@ fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(selected = item.id == chosen?.id, onClick = null)
-                            Text(item.arabic, fontFamily = ArefRuqaa, fontSize = 20.sp, modifier = Modifier.padding(start = 12.dp))
+                            Text(
+                                item.arabic,
+                                fontFamily = Amiri,
+                                fontSize = 20.sp,
+                                style = TextStyle(textDirection = TextDirection.Rtl),
+                                modifier = Modifier.padding(start = 12.dp),
+                            )
                         }
                     }
                 }
             },
         )
     }
-
-    if (custom) {
-        var text by rememberSaveable { mutableStateOf("") }
-        val value = text.toIntOrNull()?.takeIf { it in 1..10_000 }
-        AlertDialog(
-            onDismissRequest = { custom = false },
-            title = { Text(stringResource(R.string.target_custom)) },
-            text = {
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { new -> text = new.filter { it in '0'..'9' }.take(5) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = value != null,
-                    onClick = {
-                        value?.let(viewModel::setTarget)
-                        custom = false
-                    },
-                ) { Text(stringResource(R.string.action_done)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { custom = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
-        )
-    }
 }
 
+/** The phrase to say, with the arrows that switch to the one before or after it. */
 @Composable
-private fun DhikrHeader(dhikr: TasbihDhikr?, onChoose: () -> Unit) {
-    SunsetHeader(minHeight = 150.dp) {
-        Text(
-            text = dhikr?.arabic ?: stringResource(R.string.tasbih_title),
-            fontFamily = ArefRuqaa,
-            fontSize = 34.sp,
-            textAlign = TextAlign.Center,
+private fun DhikrHeader(
+    dhikr: TasbihDhikr?,
+    number: Int,
+    total: Int,
+    onMove: (Int) -> Unit,
+    onChoose: () -> Unit,
+) {
+    SunsetHeader(minHeight = 180.dp) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .clickable(onClickLabel = stringResource(R.string.choose_dhikr), onClick = onChoose)
-                .padding(horizontal = 16.dp, vertical = 4.dp),
-        )
+                .fillMaxWidth()
+                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 48.dp),
+        ) {
+            IconButton(onClick = { onMove(-1) }) {
+                Icon(
+                    painterResource(R.drawable.ic_chevron_left),
+                    contentDescription = stringResource(R.string.action_previous),
+                    tint = Gold,
+                )
+            }
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable(onClickLabel = stringResource(R.string.choose_dhikr), onClick = onChoose)
+                    .padding(vertical = 4.dp),
+            ) {
+                Text(
+                    text = dhikr?.arabic ?: stringResource(R.string.tasbih_title),
+                    fontFamily = Amiri,
+                    fontSize = 32.sp,
+                    lineHeight = 52.sp,
+                    textAlign = TextAlign.Center,
+                    style = TextStyle(textDirection = TextDirection.Rtl),
+                )
+                if (dhikr != null && dhikr.latin.isNotEmpty() && appLanguage() != "ar") {
+                    Text(dhikr.latin, color = Gold, fontSize = 14.sp, textAlign = TextAlign.Center)
+                }
+                if (total > 1) {
+                    // Kept left to right, so that Arabic does not turn "1 / 9" around.
+                    Text(
+                        "$number / $total",
+                        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+            }
+            IconButton(onClick = { onMove(1) }) {
+                Icon(
+                    painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = stringResource(R.string.action_next),
+                    tint = Gold,
+                )
+            }
+        }
     }
 }
 
+/** The big number, "of 33", and a ring that fills as the round goes on. */
 @Composable
-private fun TargetButton(label: String, selected: Boolean, onClick: () -> Unit) {
-    if (selected) {
-        Button(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) { Text(label) }
-    } else {
-        OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) { Text(label) }
+private fun Counter(count: Int, onCount: () -> Unit) {
+    val round = Tasbih.ROUND.toString()
+    val description = stringResource(R.string.tasbih_count_description, count.toString(), round)
+    val progress by animateFloatAsState(count / Tasbih.ROUND.toFloat(), tween(300), label = "round")
+    val bounce = remember { Animatable(1f) }
+    LaunchedEffect(count) {
+        if (count > 0) {
+            bounce.snapTo(1.14f)
+            bounce.animateTo(1f, tween(220))
+        }
+    }
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(184.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.action_count), onClick = onCount)
+            .semantics { contentDescription = description },
+    ) {
+        Canvas(Modifier.size(172.dp)) {
+            val width = 9.dp.toPx()
+            val topLeft = Offset(width / 2, width / 2)
+            val box = Size(size.width - width, size.height - width)
+            drawArc(Cream.copy(alpha = 0.14f), 0f, 360f, false, topLeft, box, style = Stroke(width))
+            if (progress > 0f) {
+                drawArc(
+                    Brush.verticalGradient(listOf(Gold, Ember)),
+                    -90f,
+                    360f * progress,
+                    false,
+                    topLeft,
+                    box,
+                    style = Stroke(width, cap = StrokeCap.Round),
+                )
+            }
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                count.toString(),
+                fontSize = 72.sp,
+                lineHeight = 80.sp,
+                color = Cream,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = bounce.value
+                    scaleY = bounce.value
+                },
+            )
+            Text(stringResource(R.string.of_target, round), color = Gold, fontSize = 17.sp)
+        }
     }
 }
 
-// Bead positions along the string. One bead crosses the gap in the middle at each count.
-private val Slots = floatArrayOf(-0.03f, 0.07f, 0.17f, 0.27f, 0.37f, 0.63f, 0.73f, 0.83f, 0.93f, 1.03f)
+private val BeadRadius = 30.dp
 
-/** Beads on a curved string. A tap or a swipe slides one bead across. */
+/** How far the string goes on past each side of the screen, so its ends are never seen. */
+private val Overhang = 90.dp
+private val MiddleGap = 64.dp
+
+/**
+ * Large beads on a string that runs from one edge of the screen to the other.
+ * A tap or a swipe slides one bead across the gap in the middle.
+ */
 @Composable
 private fun Beads(count: Int, onCount: () -> Unit) {
     val slide = remember { Animatable(1f) }
-    var last by remember { mutableStateOf(count) }
+    var last by remember { mutableIntStateOf(count) }
     LaunchedEffect(count) {
         val counted = count > last
         last = count
         if (counted) {
             slide.snapTo(0f)
-            slide.animateTo(1f, tween(220))
+            slide.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+        } else {
+            slide.snapTo(1f)
         }
     }
     val countNow by rememberUpdatedState(onCount)
@@ -251,7 +327,7 @@ private fun Beads(count: Int, onCount: () -> Unit) {
     Canvas(
         Modifier
             .fillMaxWidth()
-            .height(130.dp)
+            .height(172.dp)
             .clickable(onClickLabel = label, role = Role.Button) { countNow() }
             .pointerInput(Unit) {
                 var moved = 0f
@@ -264,34 +340,81 @@ private fun Beads(count: Int, onCount: () -> Unit) {
                 }
             },
     ) {
+        val overhang = Overhang.toPx()
         val string = Path().apply {
-            moveTo(0f, size.height * 0.15f)
-            quadraticTo(size.width / 2, size.height * 1.25f, size.width, size.height * 0.15f)
+            moveTo(-overhang, size.height * 0.08f)
+            quadraticTo(size.width / 2, size.height * 1.3f, size.width + overhang, size.height * 0.08f)
         }
-        drawPath(string, Gold.copy(alpha = 0.8f), style = Stroke(2.dp.toPx()))
+        drawPath(string, Color.Black.copy(alpha = 0.25f), style = Stroke(5.dp.toPx(), cap = StrokeCap.Round))
+        drawPath(string, Gold.copy(alpha = 0.85f), style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+
+        val measure = PathMeasure().apply { setPath(string, false) }
+        val length = measure.length
+        val radius = BeadRadius.toPx()
+        val spacing = radius * 2 + 2.dp.toPx()
+        // The two beads on each side of the gap; the others follow outwards from them.
+        val firstCounted = length / 2 - MiddleGap.toPx() / 2 - radius
+        val firstWaiting = length / 2 + MiddleGap.toPx() / 2 + radius
         val p = slide.value
-        for (i in 1 until Slots.size) {
-            // At rest (p = 1 or 0) the beads sit exactly on the same positions.
-            val t = if (p >= 1f) Slots[i] else Slots[i] + (Slots[i - 1] - Slots[i]) * p
-            bead(t)
+
+        fun beadAt(distance: Float, counted: Float) {
+            if (distance < 0f || distance > length) return
+            bead(measure.getPosition(distance), radius, counted)
         }
+
+        var k = 0
+        while (firstWaiting + k * spacing <= length) {
+            beadAt(firstWaiting + k * spacing + (1 - p) * spacing, 0f)
+            k++
+        }
+        k = 1
+        while (firstCounted - (k - 1) * spacing >= 0f) {
+            beadAt(firstCounted - (k - 1) * spacing - p * spacing, 1f)
+            k++
+        }
+        // The bead that is crossing the gap, taking on the counted colour on the way.
+        beadAt(firstWaiting + (firstCounted - firstWaiting) * p, p)
     }
 }
 
-private fun DrawScope.bead(t: Float) {
-    if (t < 0f || t > 1f) return
-    // The same quadratic curve as the string.
-    val x = size.width * t
-    val start = size.height * 0.15f
-    val control = size.height * 1.25f
-    val y = (1 - t) * (1 - t) * start + 2 * (1 - t) * t * control + t * t * start
-    val radius = 15.dp.toPx()
-    val counted = t < 0.5f
-    val colors = if (counted) {
-        listOf(Color(0xFFFFEBC8), Color(0xFFF09A5C))
-    } else {
-        listOf(Color(0xFFB0704A), Color(0xFF4C2138))
-    }
-    val center = Offset(x, y)
-    drawCircle(Brush.radialGradient(colors, center - Offset(radius * 0.35f, radius * 0.35f), radius * 1.5f), radius, center)
+/** One polished bead; [counted] goes from 0 (still to say) to 1 (said). */
+private fun DrawScope.bead(center: Offset, radius: Float, counted: Float) {
+    val light = lerp(Color(0xFFC98A63), Color(0xFFFFF1D2), counted)
+    val body = lerp(Color(0xFF7A3B46), Color(0xFFF3A862), counted)
+    val edge = lerp(Color(0xFF341530), Color(0xFFB85F3E), counted)
+
+    val shadow = center + Offset(0f, radius * 0.28f)
+    drawCircle(
+        Brush.radialGradient(
+            0.6f to Color.Black.copy(alpha = 0.40f),
+            1f to Color.Transparent,
+            center = shadow,
+            radius = radius * 1.2f,
+        ),
+        radius * 1.2f,
+        shadow,
+    )
+    drawCircle(
+        Brush.radialGradient(
+            0f to light,
+            0.5f to body,
+            1f to edge,
+            center = center - Offset(radius * 0.32f, radius * 0.38f),
+            radius = radius * 1.6f,
+        ),
+        radius,
+        center,
+    )
+    // A small gleam and a thin rim of reflected light make the bead look glossy.
+    val gleam = center - Offset(radius * 0.36f, radius * 0.44f)
+    drawCircle(
+        Brush.radialGradient(
+            listOf(Color.White.copy(alpha = 0.75f), Color.Transparent),
+            center = gleam,
+            radius = radius * 0.34f,
+        ),
+        radius * 0.34f,
+        gleam,
+    )
+    drawCircle(light.copy(alpha = 0.28f), radius - 0.5.dp.toPx(), center, style = Stroke(1.dp.toPx()))
 }

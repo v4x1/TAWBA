@@ -106,10 +106,13 @@ val ReemKufi = FontFamily(
 )
 val Amiri = FontFamily(Font(R.font.amiri))
 
-/** Reem Kufi's Arabic letters are decorative and hard to read at small sizes, so Arabic uses Tajawal. */
+/**
+ * Reem Kufi's Arabic letters are decorative and hard to read at small sizes, so Arabic uses Tajawal
+ * letters. Its digits are those of Reem Kufi (tools/make_arabic_font.py), to match the other languages.
+ */
 val ArabicUi = FontFamily(
-    Font(R.font.tajawal, FontWeight.Normal),
-    Font(R.font.tajawal_medium, FontWeight.Medium),
+    Font(R.font.tawba_arabic, FontWeight.Normal),
+    Font(R.font.tawba_arabic_medium, FontWeight.Medium),
 )
 
 private fun Typography.withFamily(family: FontFamily): Typography {

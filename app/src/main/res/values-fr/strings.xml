@@ -153,7 +153,6 @@
     <string name="event_arafah">le jour d’Arafat</string>
     <string name="event_eid_adha">l’Aïd al-Adha</string>
     <string name="event_tashriq">les jours de Tachriq</string>
-    <string name="qibla_turn">Tournez jusqu’à ce que l’aiguille pointe vers le haut.</string>
     <string name="qibla_aligned">Vous êtes face à la Qibla.</string>
     <string name="qibla_calibrate">Décrivez un huit avec le téléphone pour étalonner la boussole.</string>
     <string name="qibla_no_compass">Ce téléphone n’a pas de boussole. La Qibla est à cet angle du nord, dans le sens horaire.</string>
@@ -163,9 +162,7 @@
     <string name="tasbih_count_description">%1$s sur %2$s</string>
     <string name="action_count">Compter</string>
     <string name="of_target">sur %1$s</string>
-    <string name="rounds_done">Tours terminés : %1$s</string>
-    <string name="tap_beads">Touchez ou faites glisser les perles</string>
-    <string name="target_custom">Personnalisé</string>
+    <string name="tap_beads">Touchez l’écran ou glissez les perles pour compter</string>
     <string name="action_reset">Réinitialiser</string>
     <string name="choose_dhikr">Choisir le dhikr</string>
     <string name="suggested_after_fajr">Suggéré après le Fajr</string>
@@ -208,7 +205,6 @@
     <string name="calendar_previous">Mois précédent</string>
     <string name="calendar_next">Mois suivant</string>
     <string name="calendar_events_month">Ce mois-ci</string>
-    <string name="calendar_no_events">Aucun événement ce mois-ci.</string>
     <string name="calendar_today_is">Aujourd’hui : %1$s</string>
     <string name="calendar_tomorrow_is">Demain : %1$s</string>
     <string name="calendar_expected">Date prévue. Le mois commence à l’observation du croissant.</string>
@@ -260,4 +256,7 @@
     <string name="widget_description">Prochaine prière et horaires du jour</string>
     <string name="widget_no_place">Ouvrez Tawba pour choisir votre ville</string>
     <string name="about_privacy">Ni publicité, ni compte, ni suivi, ni accès à Internet. La sauvegarde de votre téléphone peut conserver vos réglages.</string>
+    <string name="qibla_turn_right">Tournez à droite de %1$s</string>
+    <string name="qibla_turn_left">Tournez à gauche de %1$s</string>
+    <string name="qibla_at">La Qibla est à %1$s</string>
 </resources>

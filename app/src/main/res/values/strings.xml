@@ -170,7 +170,6 @@
     <string name="event_eid_adha">Eid al-Adha</string>
     <string name="event_tashriq">the days of Tashriq</string>
     <string name="arabic_location" translatable="false">الموقع</string>
-    <string name="qibla_turn">Turn until the needle points up.</string>
     <string name="qibla_aligned">You are facing the Qibla.</string>
     <string name="qibla_calibrate">Move your phone in a figure eight to calibrate the compass.</string>
     <string name="qibla_no_compass">This phone has no compass. The Qibla is at this angle from north, clockwise.</string>
@@ -180,9 +179,7 @@
     <string name="tasbih_count_description">%1$s of %2$s</string>
     <string name="action_count">Count one</string>
     <string name="of_target">of %1$s</string>
-    <string name="rounds_done">Rounds completed: %1$s</string>
-    <string name="tap_beads">Tap or swipe the beads to count</string>
-    <string name="target_custom">Custom</string>
+    <string name="tap_beads">Tap anywhere or swipe the beads to count</string>
     <string name="action_reset">Reset</string>
     <string name="choose_dhikr">Choose the dhikr</string>
     <string name="suggested_after_fajr">Suggested after Fajr</string>
@@ -225,7 +222,6 @@
     <string name="calendar_previous">Previous month</string>
     <string name="calendar_next">Next month</string>
     <string name="calendar_events_month">This month</string>
-    <string name="calendar_no_events">No events this month.</string>
     <string name="calendar_today_is">Today is %1$s</string>
     <string name="calendar_tomorrow_is">Tomorrow is %1$s</string>
     <string name="calendar_expected">Expected date. The month begins when the crescent is sighted.</string>
@@ -305,4 +301,7 @@
     <string name="widget_description">Next prayer and today’s times</string>
     <string name="widget_no_place">Open Tawba to choose your city</string>
     <string name="about_privacy">No ads, no accounts, no tracking and no internet permission. Your phone’s own backup may save your settings.</string>
+    <string name="qibla_turn_right">Turn right %1$s</string>
+    <string name="qibla_turn_left">Turn left %1$s</string>
+    <string name="qibla_at">The Qibla is at %1$s</string>
 </resources>

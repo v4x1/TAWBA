@@ -48,7 +48,7 @@ class AppTest {
     fun bottomBarOpensEachTab() {
         launch().use {
             compose.onNodeWithText("Tasbih").performClick()
-            compose.onNodeWithText("Tap or swipe the beads to count").assertIsDisplayed()
+            compose.onNodeWithText("Tap anywhere or swipe the beads to count").assertIsDisplayed()
             compose.onNodeWithText("Adhkar").performClick()
             compose.onNodeWithText("Search adhkar").assertIsDisplayed()
             compose.onNodeWithText("Calendar").performClick()

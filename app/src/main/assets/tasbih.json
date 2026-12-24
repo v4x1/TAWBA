@@ -1,5 +1,11 @@
 [
-  {"id": "placeholder-1", "arabic": "نص تجريبي 1"},
-  {"id": "placeholder-2", "arabic": "نص تجريبي 2"},
-  {"id": "placeholder-3", "arabic": "نص تجريبي 3"}
+  {"id": "subhanallah", "arabic": "سُبْحَانَ اللَّهِ", "latin": "Subhan Allah", "source": "Sahih Muslim 2137"},
+  {"id": "alhamdulillah", "arabic": "الْحَمْدُ لِلَّهِ", "latin": "Alhamdulillah", "source": "Sahih Muslim 2137"},
+  {"id": "allahu-akbar", "arabic": "اللَّهُ أَكْبَرُ", "latin": "Allahu akbar", "source": "Sahih Muslim 2137"},
+  {"id": "la-ilaha-illallah", "arabic": "لَا إِلَهَ إِلَّا اللَّهُ", "latin": "La ilaha illa Allah", "source": "Sahih Muslim 2137"},
+  {"id": "astaghfirullah", "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "latin": "Astaghfirullah wa atubu ilayh", "source": "Sahih al-Bukhari 6307, Sahih Muslim 2702"},
+  {"id": "subhanallah-wa-bihamdih", "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "latin": "Subhan Allahi wa bihamdih", "source": "Sahih al-Bukhari 6405, Sahih Muslim 2691"},
+  {"id": "subhanallah-al-azim", "arabic": "سُبْحَانَ اللَّهِ الْعَظِيمِ", "latin": "Subhan Allahil-azim", "source": "Sahih Muslim 2694"},
+  {"id": "la-hawla", "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "latin": "La hawla wa la quwwata illa billah", "source": "Sahih al-Bukhari 4206, Sahih Muslim 2704"},
+  {"id": "salawat", "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", "latin": "Allahumma salli wa sallim ala nabiyyina Muhammad", "source": "Hisn al-Muslim, morning and evening adhkar"}
 ]
