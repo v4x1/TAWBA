@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.3.0 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.4.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ The screenshots below are captured from the Android app in the project's automat
     </td>
     <td width="50%" align="center">
       <strong>Home screen widget</strong><br>
-      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/widget-en.png" width="100%" alt="Tawba home screen widget">
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/widget-states.png" width="100%" alt="The new Tawba widget in the colour of each prayer">
     </td>
   </tr>
 </table>
@@ -69,10 +69,10 @@ The screenshots below are captured from the Android app in the project's automat
 |---|---|
 | 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
 | 🗒️ **Monthly times** | A table of every prayer time of any month |
-| 📱 **Widget and shortcuts** | Next prayer on the home screen; hold the app icon to open Qibla, Tasbih or Adhkar |
+| 📱 **Widget and shortcuts** | A square widget in the colour of the current prayer, with a countdown; hold the app icon to open Qibla, Tasbih or Adhkar |
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
-| 🧭 **Qibla** | A live compass that points toward the Kaaba |
-| 📿 **Tasbih** | Tap or swipe the beads; choose 33, 99, 100 or a custom target |
+| 🧭 **Qibla** | A live compass that shows your direction and which way to turn |
+| 📿 **Tasbih** | Nine phrases, 33 times each; tap anywhere or swipe the large beads |
 | 📖 **Adhkar** | Categories, search, favourites, repeat counter and your own adhkar |
 | 🗓️ **Calendar** | Gregorian and Hijri month view with Islamic events |
 | 🌙 **Seasons** | Special looks for Ramadan, Eid al-Fitr and Eid al-Adha |
@@ -80,7 +80,7 @@ The screenshots below are captured from the Android app in the project's automat
 | 🌍 **Languages** | العربية · English · Français |
 | 🔒 **Private by design** | No accounts, no ads, no tracking, no internet permission; works offline |
 
-**Still needed:** the adhkar and tasbih texts are obvious placeholders, and no adhan recording is included.
+**Still needed:** the adhkar texts are obvious placeholders, and no adhan recording is included.
 See [Your files](#your-files).
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
@@ -89,10 +89,20 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.3.0 beta** (latest) | 3 | 2026-12-23 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.3.0/Tawba-0.3.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.3.0) |
+| **0.4.0 beta** (latest) | 4 | 2026-12-24 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.0/Tawba-0.4.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.0) |
+| 0.3.0 beta | 3 | 2026-12-23 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.3.0/Tawba-0.3.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.3.0) |
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.4.0
+
+- New square widget: the current prayer in its own colour, a countdown and a progress line. The colour changes gradually in the half hour before each prayer
+- The old widget is removed. After updating, add the new one to your home screen
+- Tasbih rebuilt: bigger beads, 33 for each of nine phrases, and arrows to switch between them
+- Numbers look the same in every language
+- The calendar shows an event box only when there is an event
+- The Qibla screen shows your direction and which way to turn
 
 ### New in 0.3.0
 
@@ -118,13 +128,14 @@ Some parts of the app are still being developed. The Tunisian method was checked
 
 ## Your files
 
-The app never writes Qur’an, hadith or dhikr text itself. It shows obvious placeholders until you
-replace these files in `app/src/main/assets/`:
+Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar file holds
+obvious placeholders until you replace it. The tasbih phrases were copied, at the owner’s request,
+from the hadith sources named beside each one; please have them checked by someone you trust.
 
 | File | Content |
 |---|---|
 | `adhkar.json` | A list of `{"id", "category", "arabic", "translation", "repeat", "source"}`. `category` is one of `morning`, `evening`, `after_prayer`, `sleep`, `waking`, `mosque`, `home`, `food`, `travel`. `translation` is a text, or `{"en": "…", "fr": "…"}`. |
-| `tasbih.json` | A list of `{"id", "arabic"}` for the tasbih counter. |
+| `tasbih.json` | A list of `{"id", "arabic", "latin", "source"}` for the tasbih counter. |
 | `adhan.mp3` | The adhan sound (not included; `.ogg`, `.m4a` and `.wav` also work). Without it, prayers use the phone’s notification sound. |
 | `events.json` | The Islamic dates, by Hijri month and day. |
 

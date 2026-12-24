@@ -62,10 +62,10 @@ class NowPainter(private val context: Context) {
 
         if (content.name == null) {
             val title = paint(ruqaa, 29 * unit, color, startAlign).fit(content.arabicName, inside)
-            canvas.drawText(content.arabicName, start, 46 * unit, title)
+            canvas.drawText(content.arabicName, start, title.baselineFor(content.arabicName, 46 * unit, unit), title)
         } else {
             val title = paint(ruqaa, 25 * unit, color, Paint.Align.RIGHT).fit(content.arabicName, inside / 2)
-            canvas.drawText(content.arabicName, width - pad, 41 * unit, title)
+            canvas.drawText(content.arabicName, width - pad, title.baselineFor(content.arabicName, 41 * unit, unit), title)
             val free = inside - title.measureText(content.arabicName) - 8 * unit
             val name = paint(kufiMedium, 18 * unit, color, Paint.Align.LEFT).fit(content.name, free)
             canvas.drawText(content.name, pad, 40 * unit, name)
@@ -143,6 +143,13 @@ class NowPainter(private val context: Context) {
             textAlign = align
         }
 
+    /** [usual], or lower when the letters would come too close to the top edge. */
+    private fun Paint.baselineFor(text: String, usual: Float, unit: Float): Float {
+        val bounds = Rect()
+        getTextBounds(text, 0, text.length, bounds)
+        return maxOf(usual, 14 * unit - bounds.top)
+    }
+
     /** Makes long text smaller so that it is never cut off. */
     private fun Paint.fit(text: String, room: Float): Paint {
         val width = measureText(text)
@@ -168,7 +175,8 @@ class NowPainter(private val context: Context) {
         paint.getTextBounds("0", 0, 1, zero)
         paint.textSize = 100f * (42 * unit) / zero.height().coerceAtLeast(1)
 
-        fun cell() = ('0'..'9').maxOf { paint.measureText(it.toString()) }
+        // A little less than the widest digit, so that the narrow ones do not leave holes.
+        fun cell() = ('0'..'9').maxOf { paint.measureText(it.toString()) } * 0.92f
         fun advance(c: Char, cell: Float) = if (c.isDigit()) cell else paint.measureText(c.toString())
         fun total() = cell().let { cell -> text.sumOf { advance(it, cell).toDouble() }.toFloat() }
 

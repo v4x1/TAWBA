@@ -71,7 +71,7 @@ class WidgetPreviewActivity : AppCompatActivity() {
                 localized("ar") to after(Prayer.ASR, 72),
                 localized("fr") to after(Prayer.ASR, 72),
             )
-            val size = 168
+            val size = 150
             val pixels = (size * resources.displayMetrics.density).toInt()
             moments.forEach { (context: Context, now: Instant) ->
                 val state = nowState(context, place, current, now)
