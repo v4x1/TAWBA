@@ -3,7 +3,10 @@ package com.v4x1.tawba
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.RelativeLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -24,6 +27,9 @@ import com.v4x1.tawba.domain.Place
 import com.v4x1.tawba.widget.buildNowWidget
 import java.time.Instant
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -82,6 +88,43 @@ class AppTest {
                     val widget = buildNowWidget(localized, place, AppSettings(), Instant.now())
                     widget.views.apply(localized, FrameLayout(localized))
                 }
+            }
+        }
+    }
+
+    @Test
+    fun widgetResizeRendersBackgroundAndProgressAtTheNewSize() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val tunis = Place(
+            name = "Tunis", nameAr = "تونس", country = "TN",
+            latitude = 36.8190, longitude = 10.1658, zoneId = "Africa/Tunis",
+        )
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val density = context.resources.displayMetrics.density
+            listOf(180f to 180f, 300f to 180f, 180f to 260f).forEach { (widthDp, heightDp) ->
+                val widget = buildNowWidget(
+                    context, tunis, AppSettings(), Instant.now(), widthDp, heightDp,
+                )
+                val parent = FrameLayout(context)
+                val view = widget.views.apply(context, parent)
+                val width = (widthDp * density).roundToInt()
+                val height = (heightDp * density).roundToInt()
+                parent.addView(view, FrameLayout.LayoutParams(width, height))
+                view.measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
+                )
+                view.layout(0, 0, width, height)
+
+                val background = view.findViewById<ImageView>(R.id.widget_now_bg)
+                assertEquals(width, background.drawable.intrinsicWidth)
+                assertEquals(height, background.drawable.intrinsicHeight)
+
+                val progress = view.findViewById<ImageView>(R.id.widget_now_progress)
+                val params = progress.layoutParams as RelativeLayout.LayoutParams
+                val availableWidth = width - params.leftMargin - params.rightMargin
+                assertEquals(availableWidth, progress.width)
+                assertTrue(abs(availableWidth - progress.drawable.intrinsicWidth) <= 1)
             }
         }
     }
