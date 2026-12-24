@@ -32,6 +32,12 @@ class MainActivity : AppCompatActivity() {
 
     private val app: AppViewModel by viewModels()
 
+    override fun onStart() {
+        super.onStart()
+        // The activity restarts after a change of app language, which the widget must follow.
+        lifecycleScope.launch { runCatching { widget.update() } }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -44,8 +50,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             null
         }
-        // The activity restarts after a change of app language, which the widget must follow.
-        lifecycleScope.launch { runCatching { widget.update() } }
         // Set by the shortcuts that appear when the app icon is held.
         val shortcut = intent.getStringExtra("open_tab")?.takeIf { tab -> Tab.entries.any { it.route == tab } }
         // The app is always dark, so the system bar icons are always light.

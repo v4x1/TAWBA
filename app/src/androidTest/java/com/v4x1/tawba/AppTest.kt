@@ -21,7 +21,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.v4x1.tawba.data.AppSettings
 import com.v4x1.tawba.domain.Place
-import com.v4x1.tawba.widget.buildWidget
+import com.v4x1.tawba.widget.nowState
+import com.v4x1.tawba.widget.nowViews
 import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertTrue
@@ -79,8 +80,9 @@ class AppTest {
                 configuration.setLocale(Locale(language))
                 val localized = context.createConfigurationContext(configuration)
                 listOf(tunis, null).forEach { place ->
-                    val widget = buildWidget(localized, place, AppSettings(), Instant.now())
-                    widget.views.apply(localized, FrameLayout(localized))
+                    val state = nowState(localized, place, AppSettings(), Instant.now())
+                    assertTrue((state == null) == (place == null))
+                    nowViews(localized, state, 180f, 180f).apply(localized, FrameLayout(localized))
                 }
             }
         }

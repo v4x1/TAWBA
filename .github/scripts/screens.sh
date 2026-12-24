@@ -44,14 +44,38 @@ for season in RAMADAN EID_FITR EID_ADHA; do
 done
 shot en tasbih season-tasbih "${skip[@]}" --es season RAMADAN
 
-# The home screen widget in each language, and an app icon shortcut.
-for lang in en ar fr; do
-  adb shell am force-stop $PKG
-  adb shell cmd locale set-app-locales $PKG --locales "$lang"
-  adb shell am start -W -n $PKG/.WidgetPreviewActivity >/dev/null
-  sleep 3
-  adb exec-out screencap -p > "$OUT/widget-$lang.png"
-done
+# The home screen widget at different times of the day, then on the home screen itself.
+adb shell am force-stop $PKG
+adb shell cmd locale set-app-locales $PKG --locales en
+adb shell am start -W -n $PKG/.WidgetPreviewActivity >/dev/null
+sleep 4
+adb exec-out screencap -p > "$OUT/widget-states.png"
+
+# Taps the middle of the first thing on screen whose text matches the pattern.
+tap_text() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb shell cat /sdcard/ui.xml | python3 -c '
+import re, sys
+for m in re.finditer(r"text=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", sys.stdin.read()):
+    if re.fullmatch(sys.argv[1], m[1], re.I):
+        print((int(m[2]) + int(m[4])) // 2, (int(m[3]) + int(m[5])) // 2)
+        break
+' "$1" > "$OUT/tap.txt"
+  [ -s "$OUT/tap.txt" ] || return 1
+  adb shell input tap $(cat "$OUT/tap.txt")
+}
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez pin true >/dev/null
+sleep 4
+adb exec-out screencap -p > "$OUT/widget-pin.png"
+tap_text 'add( automatically| to home screen)?' || echo "No button to add the widget"
+sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 5
+adb exec-out screencap -p > "$OUT/widget-home.png"
+adb shell dumpsys appwidget > "$OUT/appwidget.txt"
+rm -f "$OUT/tap.txt"
+
 shot en prayer en-shortcut "${skip[@]}" --es open_tab qibla
 
 # A small phone with very large text: nothing may be cut off.

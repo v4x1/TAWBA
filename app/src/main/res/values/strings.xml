@@ -298,7 +298,8 @@
 
     <string name="timetable_title">Monthly times</string>
     <string name="timetable_day">Day</string>
-    <string name="widget_description">Next prayer and today’s times</string>
+    <string name="widget_description">Current prayer and countdown to the next</string>
+    <string name="widget_until">until %1$s %2$s</string>
     <string name="widget_no_place">Open Tawba to choose your city</string>
     <string name="about_privacy">No ads, no accounts, no tracking and no internet permission. Your phone’s own backup may save your settings.</string>
     <string name="qibla_turn_right">Turn right %1$s</string>

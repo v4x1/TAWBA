@@ -30,5 +30,6 @@ RAN=$(cat "$OUT"/TEST-*.xml 2>/dev/null | grep -c '<testcase ')
 echo "Screen tests run: $RAN" | tee "$OUT/ui-tests-count.txt"
 [ "$RAN" -ge 5 ] || FAILED=1
 
-if command -v mogrify >/dev/null; then mogrify -resize 67% "$OUT"/*.png; fi
+# The widget pictures stay full size, to be looked at closely.
+if command -v mogrify >/dev/null; then ls "$OUT"/*.png | grep -v /widget- | xargs mogrify -resize 67%; fi
 exit $FAILED
