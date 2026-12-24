@@ -75,7 +75,8 @@ class WidgetPreviewActivity : AppCompatActivity() {
             val pixels = (size * resources.displayMetrics.density).toInt()
             moments.forEach { (context: Context, now: Instant) ->
                 val state = nowState(context, place, current, now)
-                val view = nowViews(context, state, size.toFloat(), size.toFloat()).apply(context, grid)
+                // A home screen uses plain views; the activity would swap in its AppCompat ones.
+                val view = nowViews(context, state, size.toFloat(), size.toFloat()).apply(applicationContext, grid)
                 grid.addView(
                     view,
                     GridLayout.LayoutParams().apply {

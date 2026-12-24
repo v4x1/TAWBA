@@ -61,19 +61,19 @@ class NowPainter(private val context: Context) {
         val color = content.sky.text
 
         if (content.name == null) {
-            val title = paint(ruqaa, 27 * unit, color, startAlign).fit(content.arabicName, inside)
-            canvas.drawText(content.arabicName, start, 44 * unit, title)
+            val title = paint(ruqaa, 29 * unit, color, startAlign).fit(content.arabicName, inside)
+            canvas.drawText(content.arabicName, start, 46 * unit, title)
         } else {
-            val title = paint(ruqaa, 22 * unit, color, Paint.Align.RIGHT).fit(content.arabicName, inside / 2)
-            canvas.drawText(content.arabicName, width - pad, 40 * unit, title)
+            val title = paint(ruqaa, 25 * unit, color, Paint.Align.RIGHT).fit(content.arabicName, inside / 2)
+            canvas.drawText(content.arabicName, width - pad, 41 * unit, title)
             val free = inside - title.measureText(content.arabicName) - 8 * unit
-            val name = paint(kufiMedium, 15.5f * unit, color, Paint.Align.LEFT).fit(content.name, free)
-            canvas.drawText(content.name, pad, 39 * unit, name)
+            val name = paint(kufiMedium, 18 * unit, color, Paint.Align.LEFT).fit(content.name, free)
+            canvas.drawText(content.name, pad, 40 * unit, name)
         }
 
         countdown(canvas, content.countdown, color, unit, width, height, rtl)
 
-        val small = paint(if (rtl) arabic else kufi, (if (rtl) 13.5f else 12.5f) * unit, color, startAlign)
+        val small = paint(if (rtl) arabic else kufi, (if (rtl) 15.5f else 14.5f) * unit, color, startAlign)
             .fit(content.until, inside)
         canvas.drawText(content.until, start, height - 36 * unit, small)
 
@@ -166,7 +166,7 @@ class NowPainter(private val context: Context) {
         val paint = paint(kufiMedium, 100f, ink, Paint.Align.LEFT)
         val zero = Rect()
         paint.getTextBounds("0", 0, 1, zero)
-        paint.textSize = 100f * (38 * unit) / zero.height().coerceAtLeast(1)
+        paint.textSize = 100f * (42 * unit) / zero.height().coerceAtLeast(1)
 
         fun cell() = ('0'..'9').maxOf { paint.measureText(it.toString()) }
         fun advance(c: Char, cell: Float) = if (c.isDigit()) cell else paint.measureText(c.toString())

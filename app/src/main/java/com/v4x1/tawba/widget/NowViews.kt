@@ -69,7 +69,9 @@ fun nowViews(context: Context, state: NowState?, widthDp: Float, heightDp: Float
     // A very large widget is drawn a little smaller and stretched, to save memory.
     val scale = density * minOf(1f, 1080f / (maxOf(widthDp, heightDp) * density))
     val width = (widthDp * scale).roundToInt().coerceAtLeast(1)
-    val height = (heightDp * scale).roundToInt().coerceAtLeast(1)
+    // Many home screens give two rows much more height than two columns have width. The card
+    // stays close to the square of the design there and sits in the middle of its place.
+    val height = (minOf(heightDp, widthDp * 1.15f) * scale).roundToInt().coerceAtLeast(1)
 
     val painter = NowPainter(context)
     val text = context.getString(R.string.widget_no_place)
