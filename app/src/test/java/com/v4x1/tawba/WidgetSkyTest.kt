@@ -78,7 +78,7 @@ class WidgetSkyTest {
         fun distance(a: Int, b: Int) =
             listOf(16, 8, 0).maxOf { abs((a shr it and 0xFF) - (b shr it and 0xFF)) }
         changes.forEach { (current, next) ->
-            val after = if (next == Prayer.FAJR) Prayer.SUNRISE else Prayer.entries[next.ordinal + 1]
+            val after = Prayer.entries[(next.ordinal + 1) % Prayer.entries.size]
             val skies = (31L downTo 1L).map { Skies.at(current, next, it) } + Skies.at(next, after, 200)
             skies.zipWithNext().forEach { (a, b) ->
                 // Where the text turns from dark to white the background has to move a little more.
