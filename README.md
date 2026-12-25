@@ -55,8 +55,8 @@ The screenshots below are captured from the Android app in the project's automat
       <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/en-timetable.png" width="100%" alt="Tawba monthly prayer times">
     </td>
     <td width="50%" align="center">
-      <strong>Home screen widget</strong><br>
-      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/widget-states.png" width="100%" alt="The new Tawba widget in the colour of each prayer">
+      <strong>Home screen widgets</strong><br>
+      <img src="https://raw.githubusercontent.com/v4x1/TAWBA/ci-results/widget-gallery-en.png" width="100%" alt="Tawba home screen widgets">
     </td>
   </tr>
 </table>
@@ -69,7 +69,7 @@ The screenshots below are captured from the Android app in the project's automat
 |---|---|
 | 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
 | 🗒️ **Monthly times** | A table of every prayer time of any month |
-| 📱 **Widget and shortcuts** | A square widget in the colour of the current prayer, with a countdown; hold the app icon to open Qibla, Tasbih or Adhkar |
+| 📱 **Widgets and shortcuts** | Five widgets in the colour of the current prayer: countdown with seconds, all prayers, sun path, dua and Hijri date; hold the app icon to open Qibla, Tasbih or Adhkar |
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that shows your direction and which way to turn |
 | 📿 **Tasbih** | Nine phrases, 33 times each; tap anywhere or swipe the large beads |
@@ -80,7 +80,7 @@ The screenshots below are captured from the Android app in the project's automat
 | 🌍 **Languages** | العربية · English · Français |
 | 🔒 **Private by design** | No accounts, no ads, no tracking, no internet permission; works offline |
 
-**Still needed:** the adhkar texts are obvious placeholders, and no adhan recording is included.
+**Still needed:** the adhkar and dua texts are obvious placeholders, and no adhan recording is included.
 See [Your files](#your-files).
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
@@ -97,8 +97,10 @@ The download button at the top of this page always gives the latest version. It 
 
 ### New in 0.4.0
 
-- New square widget: the current prayer in its own colour, a countdown and a progress line. The colour changes gradually in the half hour before each prayer
-- The old widget is removed. After updating, add the new one to your home screen
+- Five new home screen widgets: a countdown with seconds, all of today’s prayers, the sun’s path, a dua (tap for another) and the Hijri date with the next Islamic date
+- Each widget shows its name and an example in the widget list
+- Their colours change gradually in the half hour before each prayer
+- The old widgets are removed. After updating, add the new ones to your home screen
 - Tasbih rebuilt: bigger beads, 33 for each of nine phrases, and arrows to switch between them
 - Numbers look the same in every language
 - The calendar shows an event box only when there is an event
@@ -128,14 +130,15 @@ Some parts of the app are still being developed. The Tunisian method was checked
 
 ## Your files
 
-Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar file holds
-obvious placeholders until you replace it. The tasbih phrases were copied, at the owner’s request,
+Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar and dua files hold
+obvious placeholders until you replace them. The tasbih phrases were copied, at the owner’s request,
 from the hadith sources named beside each one; please have them checked by someone you trust.
 
 | File | Content |
 |---|---|
 | `adhkar.json` | A list of `{"id", "category", "arabic", "translation", "repeat", "source"}`. `category` is one of `morning`, `evening`, `after_prayer`, `sleep`, `waking`, `mosque`, `home`, `food`, `travel`. `translation` is a text, or `{"en": "…", "fr": "…"}`. |
 | `tasbih.json` | A list of `{"id", "arabic", "latin", "source"}` for the tasbih counter. |
+| `duas.json` | A list of `{"id", "arabic", "source"}` for the dua widget. A dua is never cut off: one too long for the widget is skipped until the widget is made bigger. |
 | `adhan.mp3` | The adhan sound (not included; `.ogg`, `.m4a` and `.wav` also work). Without it, prayers use the phone’s notification sound. |
 | `events.json` | The Islamic dates, by Hijri month and day. |
 
