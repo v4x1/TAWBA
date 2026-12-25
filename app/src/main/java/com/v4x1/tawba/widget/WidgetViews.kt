@@ -165,9 +165,13 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
 }
 
 /**
- * The square widget is three layers. At the bottom the plain card, on it the home screen's own
- * countdown, which reads hours, minutes and seconds, and on top the finished picture with one
- * opening, where only the seconds show. The hours and minutes of the countdown stay covered.
+ * The square widget is a picture with a live countdown beside its minutes, showing the seconds
+ * only. Nothing here depends on the home screen drawing at the same scale as the app:
+ *
+ * - The countdown is placed after an empty picture that the home screen scales like the card.
+ * - Its text size is in dp, so it scales like the card too.
+ * - The home screen itself measures a hidden ":00", and everything of the countdown to the left
+ *   of that room, the hours and minutes, is cut off.
  */
 fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val day = day
@@ -177,7 +181,8 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val metrics = context.resources.displayMetrics
     // How much the picture is stretched on screen; 1 unless the widget is very large.
     val stretch = widthDp * metrics.density / card.width
-    val back = card.bitmap.copy(Bitmap.Config.ARGB_8888, false)
+    // Pictures tell their own scale, so that all of them are resized alike.
+    val pictureDensity = (metrics.densityDpi / stretch).roundToInt()
 
     if (day == null) {
         val text = context.getString(R.string.widget_no_place)
@@ -205,27 +210,26 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
                 description = description,
             ),
         )
-        card.open(slot.left, slot.top, slot.right, slot.bottom)
         views.setContentDescription(R.id.widget_image, description)
 
-        // The countdown ends where the opening ends, so its last figures are the ones seen.
-        views.setViewVisibility(R.id.widget_seconds_box, View.VISIBLE)
-        views.setViewPadding(
-            R.id.widget_seconds_box,
-            0,
-            (slot.top * stretch).roundToInt(),
-            ((card.width - slot.right) * stretch).roundToInt(),
-            0,
+        val before = Bitmap.createBitmap(
+            slot.left.roundToInt().coerceAtLeast(1),
+            slot.top.roundToInt().coerceAtLeast(1),
+            Bitmap.Config.ALPHA_8,
         )
-        views.setTextViewTextSize(R.id.widget_seconds, TypedValue.COMPLEX_UNIT_PX, slot.textSize * stretch)
+        before.density = pictureDensity
+        views.setImageViewBitmap(R.id.widget_before_seconds, before)
+        views.setViewVisibility(R.id.widget_seconds_box, View.VISIBLE)
+        val textDp = slot.textSize * stretch / metrics.density
+        listOf(R.id.widget_seconds_room, R.id.widget_seconds).forEach {
+            views.setTextViewTextSize(it, TypedValue.COMPLEX_UNIT_DIP, textDp)
+        }
         views.setTextColor(R.id.widget_seconds, card.ink)
         val base = SystemClock.elapsedRealtime() + Duration.between(now, period.nextAt).toMillis()
         views.setChronometerCountDown(R.id.widget_seconds, true)
         views.setChronometer(R.id.widget_seconds, base, null, true)
     }
-    // The picture tells its own size, so that the seconds sit under the opening.
-    card.bitmap.density = (metrics.densityDpi / stretch).roundToInt()
-    views.setImageViewBitmap(R.id.widget_back, back)
+    card.bitmap.density = pictureDensity
     views.setImageViewBitmap(R.id.widget_image, card.bitmap)
     return views
 }

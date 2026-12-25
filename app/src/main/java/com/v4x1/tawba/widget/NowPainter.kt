@@ -17,12 +17,12 @@ data class NowContent(
     val description: String,
 )
 
-/** Where, in the picture's pixels, the ticking seconds show through. */
-data class SecondsSlot(val textSize: Float, val left: Float, val top: Float, val right: Float, val bottom: Float)
+/** Where, in the picture's pixels, the ticking seconds start, and the size of their text. */
+data class SecondsSlot(val textSize: Float, val left: Float, val top: Float)
 
 /**
- * The font of the seconds. A home screen cannot use the app's own. The fixed-width one is the same
- * in the app and on the home screen, also on phones where the other fonts can be swapped.
+ * The font of the seconds. A home screen cannot use the app's own. The fixed-width one gives every
+ * digit the same room.
  */
 internal const val SECONDS_FONT = "monospace"
 
@@ -73,13 +73,14 @@ fun Card.drawNow(content: NowContent): SecondsSlot {
 private fun Card.countdown(text: String, rtl: Boolean): SecondsSlot {
     val big = figurePaint(42f)
     val figures = Card.Figures(big, text)
-    // The home screen writes the seconds itself; only their room is worked out here.
+    // The home screen writes the seconds itself; only their place is worked out here.
     val seconds = paint(Typeface.create(SECONDS_FONT, Typeface.BOLD), 22f)
-    // The colon has empty room at its sides; a little of it is left out of the opening.
-    fun seen() = seconds.measureText(":00") - 0.35f * seconds.measureText(":")
+    // The colon has empty room at its left, which can sit close to the minutes.
+    fun tuck() = 0.3f * seconds.measureText(":")
+    fun secondsWidth() = seconds.measureText(":00") - tuck()
     val gap = unit
     val room = width - 36 * unit
-    val total = figures.width + gap + seen()
+    val total = figures.width + gap + secondsWidth()
     if (total > room) {
         big.textSize *= room / total
         seconds.textSize *= room / total
@@ -88,10 +89,8 @@ private fun Card.countdown(text: String, rtl: Boolean): SecondsSlot {
     val zero = Rect()
     big.getTextBounds("0", 0, 1, zero)
     val baseline = height / 2f + zero.height() / 2f
-    val left = if (rtl) width - 18 * unit - seen() - gap - figures.width else 18 * unit - figures.spare
+    val left = if (rtl) width - 18 * unit - secondsWidth() - gap - figures.width else 18 * unit - figures.spare
     figures.draw(canvas, left, baseline)
 
-    val at = left + figures.width + gap
-    val metrics = seconds.fontMetrics
-    return SecondsSlot(seconds.textSize, at, baseline + metrics.ascent, at + seen(), baseline + metrics.descent)
+    return SecondsSlot(seconds.textSize, left + figures.width + gap - tuck(), baseline + seconds.fontMetrics.ascent)
 }

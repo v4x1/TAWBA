@@ -62,6 +62,11 @@ adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez stretched true >/dev/n
 sleep 4
 adb exec-out screencap -p > "$OUT/widget-stretched.png"
 
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez scaled true >/dev/null
+sleep 4
+adb exec-out screencap -p > "$OUT/widget-scaled.png"
+
 # The pictures with an example that the widget list shows.
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez previews true >/dev/null
