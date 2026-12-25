@@ -165,13 +165,9 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
 }
 
 /**
- * The square widget is a picture with a live countdown beside its minutes, showing the seconds
- * only. Nothing here depends on the home screen drawing at the same scale as the app:
- *
- * - The countdown is placed after an empty picture that the home screen scales like the card.
- * - Its text size is in dp, so it scales like the card too.
- * - The home screen itself measures a hidden ":00", and everything of the countdown to the left
- *   of that room, the hours and minutes, is cut off.
+ * The square widget is a picture with one live timer on it. Its place is given by an empty
+ * picture that the home screen scales like the card, and its text size is in dp, so that both
+ * follow a home screen that draws at another scale than the app.
  */
 fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val day = day
@@ -184,27 +180,27 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     // Pictures tell their own scale, so that all of them are resized alike.
     val pictureDensity = (metrics.densityDpi / stretch).roundToInt()
 
+    views.setViewVisibility(R.id.widget_timer, View.GONE)
+    views.setViewVisibility(R.id.widget_timer_rtl, View.GONE)
     if (day == null) {
         val text = context.getString(R.string.widget_no_place)
         card.message(text)
         views.setContentDescription(R.id.widget_image, text)
-        views.setViewVisibility(R.id.widget_seconds_box, View.GONE)
     } else {
         val period = day.period
         val current = period.current
         val name = day.name(current, period.startedAt)
-        val left = countdown(now, period.nextAt).first
         val until = context.getString(
             R.string.widget_until,
             day.name(period.next, period.nextAt),
             day.time(period.nextAt),
         )
-        val description = listOf(name, left, until, day.place.displayName(day.language)).joinToString(". ")
+        val description = listOf(name, countdown(now, period.nextAt).first, until, day.place.displayName(day.language))
+            .joinToString(". ")
         val slot = card.drawNow(
             NowContent(
                 name = name.takeUnless { rtl },
                 arabicName = day.arabicName(current, period.startedAt),
-                countdown = left,
                 until = until,
                 progress = period.progress(now),
                 description = description,
@@ -213,21 +209,22 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
         views.setContentDescription(R.id.widget_image, description)
 
         val before = Bitmap.createBitmap(
-            slot.left.roundToInt().coerceAtLeast(1),
+            slot.edge.roundToInt().coerceAtLeast(1),
             slot.top.roundToInt().coerceAtLeast(1),
             Bitmap.Config.ALPHA_8,
         )
         before.density = pictureDensity
-        views.setImageViewBitmap(R.id.widget_before_seconds, before)
-        views.setViewVisibility(R.id.widget_seconds_box, View.VISIBLE)
-        val textDp = slot.textSize * stretch / metrics.density
-        listOf(R.id.widget_seconds_room, R.id.widget_seconds).forEach {
-            views.setTextViewTextSize(it, TypedValue.COMPLEX_UNIT_DIP, textDp)
-        }
-        views.setTextColor(R.id.widget_seconds, card.ink)
-        val base = SystemClock.elapsedRealtime() + Duration.between(now, period.nextAt).toMillis()
-        views.setChronometerCountDown(R.id.widget_seconds, true)
-        views.setChronometer(R.id.widget_seconds, base, null, true)
+        views.setImageViewBitmap(R.id.widget_before_timer, before)
+
+        val timer = if (rtl) R.id.widget_timer_rtl else R.id.widget_timer
+        val left = Duration.between(now, period.nextAt)
+        views.setViewVisibility(timer, View.VISIBLE)
+        views.setTextViewTextSize(timer, TypedValue.COMPLEX_UNIT_DIP, slot.textSize * stretch / metrics.density)
+        views.setTextColor(timer, card.ink)
+        views.setChronometerCountDown(timer, true)
+        // As in the app, under an hour still reads as hours: 0:14:56.
+        val format = if (left < Duration.ofHours(1)) "0:%s" else null
+        views.setChronometer(timer, SystemClock.elapsedRealtime() + left.toMillis(), format, true)
     }
     card.bitmap.density = pictureDensity
     views.setImageViewBitmap(R.id.widget_image, card.bitmap)

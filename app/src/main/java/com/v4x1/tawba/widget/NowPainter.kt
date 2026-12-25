@@ -10,24 +10,26 @@ data class NowContent(
     /** The prayer's name in French or English; null in Arabic, where one name is enough. */
     val name: String?,
     val arabicName: String,
-    /** Hours and minutes still to wait, such as "1:12". The seconds are a live view on top. */
-    val countdown: String,
     val until: String,
     val progress: Float,
     val description: String,
 )
 
-/** Where, in the picture's pixels, the ticking seconds start, and the size of their text. */
-data class SecondsSlot(val textSize: Float, val left: Float, val top: Float)
+/**
+ * Where, in the picture's pixels, the live timer goes: [edge] is its left side, or its right side
+ * in Arabic.
+ */
+data class TimerSlot(val textSize: Float, val edge: Float, val top: Float)
 
 /**
- * The font of the seconds. A home screen cannot use the app's own. The fixed-width one gives every
- * digit the same room.
+ * The timer is written by the home screen, which cannot use the app's font. It is one text with
+ * the hours, minutes and seconds: no part of it is hidden, because the widths of a phone's digits
+ * cannot be known.
  */
-internal const val SECONDS_FONT = "monospace"
+internal const val TIMER_FONT = "sans-serif-medium"
 
 /** Draws the square widget; the measures are those of the design, on a square 180 units wide. */
-fun Card.drawNow(content: NowContent): SecondsSlot {
+fun Card.drawNow(content: NowContent): TimerSlot {
     val pad = 18 * unit
     val inside = width - 2 * pad
     val rtl = content.name == null
@@ -46,7 +48,7 @@ fun Card.drawNow(content: NowContent): SecondsSlot {
         canvas.drawText(content.name, pad, 40 * unit, name)
     }
 
-    val slot = countdown(content.countdown, rtl)
+    val slot = timer(rtl)
 
     val small = paint(if (rtl) arabic else kufi, if (rtl) 15.5f else 14.5f, startAlign).fit(content.until, inside)
     canvas.drawText(content.until, start, height - 36 * unit, small)
@@ -69,28 +71,17 @@ fun Card.drawNow(content: NowContent): SecondsSlot {
     return slot
 }
 
-/** The large hours and minutes, leaving room beside them for the small seconds. */
-private fun Card.countdown(text: String, rtl: Boolean): SecondsSlot {
-    val big = figurePaint(42f)
-    val figures = Card.Figures(big, text)
-    // The home screen writes the seconds itself; only their place is worked out here.
-    val seconds = paint(Typeface.create(SECONDS_FONT, Typeface.BOLD), 22f)
-    // The colon has empty room at its left, which can sit close to the minutes.
-    fun tuck() = 0.3f * seconds.measureText(":")
-    fun secondsWidth() = seconds.measureText(":00") - tuck()
-    val gap = unit
-    val room = width - 36 * unit
-    val total = figures.width + gap + secondsWidth()
-    if (total > room) {
-        big.textSize *= room / total
-        seconds.textSize *= room / total
-    }
+/** The room of the timer, in the middle of the card. */
+private fun Card.timer(rtl: Boolean): TimerSlot {
+    val paint = paint(Typeface.create(TIMER_FONT, Typeface.NORMAL), 40f)
+    // Room to spare, in case the home screen's digits are wider than the app's.
+    val room = 0.82f * (width - 36 * unit)
+    val longest = paint.measureText("00:00:00")
+    if (longest > room) paint.textSize *= room / longest
 
     val zero = Rect()
-    big.getTextBounds("0", 0, 1, zero)
+    paint.getTextBounds("0", 0, 1, zero)
     val baseline = height / 2f + zero.height() / 2f
-    val left = if (rtl) width - 18 * unit - secondsWidth() - gap - figures.width else 18 * unit - figures.spare
-    figures.draw(canvas, left, baseline)
-
-    return SecondsSlot(seconds.textSize, left + figures.width + gap - tuck(), baseline + seconds.fontMetrics.ascent)
+    val edge = if (rtl) width - 18 * unit else 18 * unit
+    return TimerSlot(paint.textSize, edge, baseline + paint.fontMetrics.ascent)
 }
