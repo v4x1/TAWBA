@@ -23,13 +23,13 @@ fun Card.drawHijri(content: HijriContent) {
         .fit(content.month, inside)
     canvas.drawText(content.month, start, 38 * unit, month)
 
+    // This number does not tick, so its digits keep their own widths.
     val big = figurePaint(58f)
-    val figures = Card.Figures(big, content.day)
-    if (figures.width > inside) big.textSize *= inside / figures.width
+    big.textAlign = if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT
+    big.fit(content.day, inside)
     val zero = Rect()
     big.getTextBounds("0", 0, 1, zero)
-    val left = if (rtl) width - pad - figures.width else pad - figures.spare
-    figures.draw(canvas, left, height / 2f + zero.height() / 2f - 4 * unit)
+    canvas.drawText(content.day, start, height / 2f + zero.height() / 2f - 4 * unit, big)
 
     // At most two lines: a long name is written smaller.
     var size = 14f

@@ -13,6 +13,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.RemoteViews
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -175,6 +176,8 @@ class WidgetPreviewActivity : AppCompatActivity() {
             View.MeasureSpec.makeMeasureSpec(tall, View.MeasureSpec.EXACTLY),
         )
         view.layout(0, 0, wide, tall)
+        // Off screen, a one-line text is only moved into place when asked.
+        view.findViewById<TextView>(R.id.widget_seconds)?.onPreDraw()
         val bitmap = Bitmap.createBitmap(wide, tall, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
