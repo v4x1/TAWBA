@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A picture drawn by NowPainter, with a live countdown laid over it for the seconds. -->
+<!-- A picture drawn by NowPainter. The seconds of a live countdown show through an opening in it. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -11,36 +11,46 @@
         android:layout_gravity="center"
         android:layoutDirection="ltr">
 
+        <!-- Bottom: the plain card. -->
+        <ImageView
+            android:id="@+id/widget_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/widget_image"
+            android:layout_alignLeft="@+id/widget_image"
+            android:layout_alignRight="@+id/widget_image"
+            android:layout_alignTop="@+id/widget_image"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY" />
+
+        <!-- Middle: the countdown, ending where the opening ends. -->
+        <FrameLayout
+            android:id="@+id/widget_seconds_box"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/widget_image"
+            android:layout_alignLeft="@+id/widget_image"
+            android:layout_alignRight="@+id/widget_image"
+            android:layout_alignTop="@+id/widget_image">
+
+            <Chronometer
+                android:id="@+id/widget_seconds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="right"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:textDirection="ltr"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Top: everything else, which hides the countdown's hours and minutes. -->
         <ImageView
             android:id="@+id/widget_image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
             android:contentDescription="@string/widget_description" />
-
-        <!-- Its padding leaves room for ":00" only, so the hours and minutes are clipped away. -->
-        <FrameLayout
-            android:id="@+id/widget_seconds_box"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignBottom="@id/widget_image"
-            android:layout_alignLeft="@id/widget_image"
-            android:layout_alignRight="@id/widget_image"
-            android:layout_alignTop="@id/widget_image"
-            android:clipChildren="true"
-            android:clipToPadding="true">
-
-            <Chronometer
-                android:id="@+id/widget_seconds"
-                android:layout_width="240dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top|right"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="right"
-                android:importantForAccessibility="no"
-                android:includeFontPadding="false"
-                android:singleLine="true"
-                android:textDirection="ltr" />
-        </FrameLayout>
     </RelativeLayout>
 </FrameLayout>

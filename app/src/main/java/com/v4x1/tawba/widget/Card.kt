@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -75,6 +77,12 @@ class Card(
         )
         val radius = minOf(28 * density, minOf(width, height) / 2f)
         canvas.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), radius, radius, paint)
+    }
+
+    /** Cuts an opening through the card, for something underneath to show. */
+    fun open(left: Float, top: Float, right: Float, bottom: Float) {
+        val clear = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR) }
+        canvas.drawRect(left, top, right, bottom, clear)
     }
 
     /** The text colour, [alpha] of 1 being solid. */

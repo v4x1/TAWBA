@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
@@ -49,12 +50,13 @@ enum class WidgetKind(
     val tallest: Float,
 ) {
     // Many home screens give two rows much more height than the design has: the card keeps
-    // close to the design's shape and sits in the middle of its place.
-    NOW(NowWidget::class.java, 180f, 180f, 1.15f),
+    // close to the design's shape and sits in the middle of its place. The square ones can
+    // be stretched sideways, never made taller than a square.
+    NOW(NowWidget::class.java, 180f, 180f, 1f),
     PRAYERS(PrayersWidget::class.java, 390f, 190f, 0.62f),
     SUN_PATH(SunPathWidget::class.java, 390f, 190f, 0.62f),
     DUA(DuaWidget::class.java, 390f, 190f, 0.62f),
-    HIJRI(HijriWidget::class.java, 190f, 190f, 1.15f),
+    HIJRI(HijriWidget::class.java, 190f, 190f, 1f),
 }
 
 /** A moment at the chosen city, as the widgets need it. [context] must use the app language. */
@@ -127,9 +129,14 @@ class WidgetData(
     }
 }
 
+/** In dp: about the side of a two by two widget. */
+private const val TALLEST_SQUARE = 190f
+
 private fun card(context: Context, kind: WidgetKind, sky: Sky, widthDp: Float, heightDp: Float): Card {
     val density = context.resources.displayMetrics.density
-    val tall = minOf(heightDp, widthDp * kind.tallest)
+    var tall = minOf(heightDp, widthDp * kind.tallest)
+    // A stretched square widget keeps about the height it had.
+    if (kind == WidgetKind.NOW || kind == WidgetKind.HIJRI) tall = minOf(tall, TALLEST_SQUARE)
     // A very large widget is drawn a little smaller and stretched, to save memory.
     val scale = density * minOf(1f, 1080f / (maxOf(widthDp, tall) * density))
     return Card(
@@ -157,6 +164,11 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
     return context.picture(card, text)
 }
 
+/**
+ * The square widget is three layers. At the bottom the plain card, on it the home screen's own
+ * countdown, which reads hours, minutes and seconds, and on top the finished picture with one
+ * opening, where only the seconds show. The hours and minutes of the countdown stay covered.
+ */
 fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val day = day
     val card = card(context, WidgetKind.NOW, sky, widthDp, heightDp)
@@ -165,6 +177,7 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val metrics = context.resources.displayMetrics
     // How much the picture is stretched on screen; 1 unless the widget is very large.
     val stretch = widthDp * metrics.density / card.width
+    val back = card.bitmap.copy(Bitmap.Config.ARGB_8888, false)
 
     if (day == null) {
         val text = context.getString(R.string.widget_no_place)
@@ -192,17 +205,17 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
                 description = description,
             ),
         )
+        card.open(slot.left, slot.top, slot.right, slot.bottom)
         views.setContentDescription(R.id.widget_image, description)
 
-        // The box is the picture's size; its padding leaves just the room for ":00".
-        fun px(value: Float) = (value * stretch).roundToInt()
+        // The countdown ends where the opening ends, so its last figures are the ones seen.
         views.setViewVisibility(R.id.widget_seconds_box, View.VISIBLE)
         views.setViewPadding(
             R.id.widget_seconds_box,
-            px(slot.left),
-            px(slot.top),
-            px(card.width - slot.right),
-            px(card.height - slot.bottom - 2 * card.unit).coerceAtLeast(0),
+            0,
+            (slot.top * stretch).roundToInt(),
+            ((card.width - slot.right) * stretch).roundToInt(),
+            0,
         )
         views.setTextViewTextSize(R.id.widget_seconds, TypedValue.COMPLEX_UNIT_PX, slot.textSize * stretch)
         views.setTextColor(R.id.widget_seconds, card.ink)
@@ -210,8 +223,9 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
         views.setChronometerCountDown(R.id.widget_seconds, true)
         views.setChronometer(R.id.widget_seconds, base, null, true)
     }
-    // The picture tells its own size, so that the seconds sit on it exactly.
+    // The picture tells its own size, so that the seconds sit under the opening.
     card.bitmap.density = (metrics.densityDpi / stretch).roundToInt()
+    views.setImageViewBitmap(R.id.widget_back, back)
     views.setImageViewBitmap(R.id.widget_image, card.bitmap)
     return views
 }

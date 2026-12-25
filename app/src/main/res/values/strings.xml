@@ -318,7 +318,7 @@
     <string name="widget_next">Next · %1$s</string>
     <string name="widget_dua_title">Dua</string>
     <string name="widget_dua_again">Tap for another</string>
-    <string name="widget_dua_small">Make the widget bigger to read the dua</string>
+    <string name="widget_dua_small">No dua is short enough for this widget</string>
     <string name="widget_no_dua">No duas yet</string>
     <string name="widget_event_today">%1$s today</string>
     <string name="widget_dua_sample">Your dua appears here</string>

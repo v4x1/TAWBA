@@ -57,6 +57,11 @@ for lang in en ar fr; do
   adb exec-out screencap -p > "$OUT/widget-gallery-$lang.png"
 done
 
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez stretched true >/dev/null
+sleep 4
+adb exec-out screencap -p > "$OUT/widget-stretched.png"
+
 # The pictures with an example that the widget list shows.
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez previews true >/dev/null

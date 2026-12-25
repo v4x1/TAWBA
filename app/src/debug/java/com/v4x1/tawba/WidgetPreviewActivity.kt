@@ -13,7 +13,6 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.RemoteViews
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -45,6 +44,7 @@ import kotlinx.coroutines.launch
 /**
  * For screenshots and for the pictures of the widget list. Without extras it shows the square
  * widget at ten moments of today. Extras: "gallery" (a language) shows the other four widgets,
+ * "stretched" the square ones made wider,
  * "previews" writes the widget-list pictures to files, "pin" (a WidgetKind) asks the home screen
  * to add that widget.
  */
@@ -68,6 +68,7 @@ class WidgetPreviewActivity : AppCompatActivity() {
             val gallery = intent.getStringExtra("gallery")
             when {
                 intent.getBooleanExtra("previews", false) -> writePreviews()
+                intent.getBooleanExtra("stretched", false) -> showStretched()
                 gallery != null -> showGallery(gallery)
                 else -> showStates()
             }
@@ -133,6 +134,20 @@ class WidgetPreviewActivity : AppCompatActivity() {
         grid.put(data.hijri(170f, 170f), 170, 170)
     }
 
+    /** The square widgets as they are when stretched sideways. */
+    private suspend fun showStretched() {
+        val grid = grid(1)
+        val place = places.active.first() ?: return
+        val current = settings.settings.first()
+        val now = after(place)(Prayer.ASR, 72)
+        listOf("en", "ar").forEach { language ->
+            val data = WidgetData(localized(language), place, current, now, events.events)
+            // Given more height than it takes, as two tall rows of a home screen would.
+            grid.put(data.now(360f, 215f), 360, 190)
+            grid.put(data.hijri(360f, 215f), 360, 190)
+        }
+    }
+
     /** One picture for each widget and language, with an example on it. */
     private suspend fun writePreviews() {
         val current = settings.settings.first()
@@ -176,8 +191,6 @@ class WidgetPreviewActivity : AppCompatActivity() {
             View.MeasureSpec.makeMeasureSpec(tall, View.MeasureSpec.EXACTLY),
         )
         view.layout(0, 0, wide, tall)
-        // Off screen, a one-line text is only moved into place when asked.
-        view.findViewById<TextView>(R.id.widget_seconds)?.onPreDraw()
         val bitmap = Bitmap.createBitmap(wide, tall, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

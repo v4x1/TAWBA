@@ -273,7 +273,7 @@
     <string name="widget_next">Prochaine · %1$s</string>
     <string name="widget_dua_title">Invocation</string>
     <string name="widget_dua_again">Touchez pour une autre</string>
-    <string name="widget_dua_small">Agrandissez le widget pour lire l’invocation</string>
+    <string name="widget_dua_small">Aucune invocation n’est assez courte pour ce widget</string>
     <string name="widget_no_dua">Pas encore d’invocations</string>
     <string name="widget_event_today">%1$s aujourd’hui</string>
     <string name="widget_dua_sample">Votre invocation s’affiche ici</string>

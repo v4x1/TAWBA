@@ -273,7 +273,7 @@
     <string name="widget_next">القادمة · %1$s</string>
     <string name="widget_dua_title">دعاء</string>
     <string name="widget_dua_again">اضغط لدعاء آخر</string>
-    <string name="widget_dua_small">كبّر الأداة لقراءة الدعاء</string>
+    <string name="widget_dua_small">لا يوجد دعاء قصير يكفي لهذه الأداة</string>
     <string name="widget_no_dua">لا توجد أدعية بعد</string>
     <string name="widget_event_today">%1$s اليوم</string>
     <string name="widget_dua_sample">هنا يظهر دعاؤك</string>
