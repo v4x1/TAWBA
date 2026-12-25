@@ -100,6 +100,9 @@ adb shell input swipe 900 1200 100 1200 200
 sleep 3
 adb exec-out screencap -p > "$OUT/widget-home-2.png"
 # A few seconds later, to see that the seconds move, and after a tap on the dua.
+adb shell input swipe 900 1200 100 1200 200
+sleep 3
+adb exec-out screencap -p > "$OUT/widget-home-3.png"
 tap_text '.*مصدر تجريبي.*' || echo "No dua widget to tap"
 sleep 4
 adb exec-out screencap -p > "$OUT/widget-home-later.png"
