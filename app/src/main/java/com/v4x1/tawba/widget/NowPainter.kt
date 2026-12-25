@@ -76,7 +76,7 @@ private fun Card.countdown(text: String, rtl: Boolean): SecondsSlot {
     // The home screen writes the seconds itself; only their room is worked out here.
     val seconds = paint(Typeface.create(SECONDS_FONT, Typeface.BOLD), 22f)
     // The colon has empty room at its sides; a little of it is left out of the opening.
-    fun seen() = seconds.measureText(":00") - 0.22f * seconds.measureText(":")
+    fun seen() = seconds.measureText(":00") - 0.35f * seconds.measureText(":")
     val gap = unit
     val room = width - 36 * unit
     val total = figures.width + gap + seen()

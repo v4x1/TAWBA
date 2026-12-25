@@ -2,6 +2,7 @@ package com.v4x1.tawba.widget
 
 import android.graphics.Paint
 import android.graphics.Rect
+import android.text.Layout
 
 data class HijriContent(
     /** "Rajab 1448". */
@@ -31,12 +32,17 @@ fun Card.drawHijri(content: HijriContent) {
     big.getTextBounds("0", 0, 1, zero)
     canvas.drawText(content.day, start, height / 2f + zero.height() / 2f - 4 * unit, big)
 
+    // Stretched sideways, the line starts under the date instead of floating in the middle.
+    val align = if (width > 1.3f * height) Layout.Alignment.ALIGN_NORMAL else Layout.Alignment.ALIGN_CENTER
+    fun lines(size: Float) =
+        paragraph(content.event, paint(if (rtl) arabic else kufi, size), inside, rtl, align = align)
+
     // At most two lines: a long name is written smaller.
     var size = 14f
-    var layout = paragraph(content.event, paint(if (rtl) arabic else kufi, size), inside, rtl)
+    var layout = lines(size)
     while (layout.lineCount > 2 && size > 9f) {
         size -= 0.5f
-        layout = paragraph(content.event, paint(if (rtl) arabic else kufi, size), inside, rtl)
+        layout = lines(size)
     }
     draw(layout, pad, height - 18 * unit - layout.height)
 }

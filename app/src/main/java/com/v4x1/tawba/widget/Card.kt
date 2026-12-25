@@ -111,12 +111,19 @@ class Card(
         return maxOf(usual, 14 * unit - bounds.top)
     }
 
-    /** Centred lines that wrap inside [room] pixels. */
-    fun paragraph(text: String, paint: TextPaint, room: Float, rtl: Boolean, spacing: Float = 1f): StaticLayout {
+    /** Lines that wrap inside [room] pixels, centred unless [align] says otherwise. */
+    fun paragraph(
+        text: String,
+        paint: TextPaint,
+        room: Float,
+        rtl: Boolean,
+        spacing: Float = 1f,
+        align: Layout.Alignment = Layout.Alignment.ALIGN_CENTER,
+    ): StaticLayout {
         // A layout does its own alignment.
         paint.textAlign = Paint.Align.LEFT
         return StaticLayout.Builder.obtain(text, 0, text.length, paint, room.toInt().coerceAtLeast(1))
-            .setAlignment(Layout.Alignment.ALIGN_CENTER)
+            .setAlignment(align)
             .setTextDirection(if (rtl) TextDirectionHeuristics.RTL else TextDirectionHeuristics.LTR)
             .setLineSpacing(0f, spacing)
             .setIncludePad(false)
