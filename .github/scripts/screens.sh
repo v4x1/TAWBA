@@ -68,14 +68,16 @@ for lang in en ar fr; do
   done
 done
 
-# Taps the middle of the first thing on screen whose text matches the pattern.
+# Taps the middle of the first thing on screen whose text or description matches the pattern.
 tap_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null
   adb shell cat /sdcard/ui.xml | python3 -c '
 import re, sys
-for m in re.finditer(r"(?:text|content-desc)=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", sys.stdin.read()):
-    if re.fullmatch(sys.argv[1], m[1], re.I):
-        print((int(m[2]) + int(m[4])) // 2, (int(m[3]) + int(m[5])) // 2)
+import xml.etree.ElementTree as ET
+for node in ET.fromstring(sys.stdin.buffer.read()).iter("node"):
+    if any(re.fullmatch(sys.argv[1], node.get(a, ""), re.I | re.S) for a in ("text", "content-desc")):
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
         break
 ' "$1" > "$OUT/tap.txt"
   [ -s "$OUT/tap.txt" ] || return 1
@@ -103,7 +105,7 @@ adb exec-out screencap -p > "$OUT/widget-home-2.png"
 adb shell input swipe 900 1200 100 1200 200
 sleep 3
 adb exec-out screencap -p > "$OUT/widget-home-3.png"
-tap_text '.*مصدر تجريبي.*' || echo "No dua widget to tap"
+if tap_text '.*مصدر تجريبي.*'; then echo "Tapped the dua widget"; else echo "No dua widget to tap"; fi > "$OUT/dua-tap.txt"
 sleep 4
 adb exec-out screencap -p > "$OUT/widget-home-later.png"
 adb shell dumpsys appwidget > "$OUT/appwidget.txt"
