@@ -201,6 +201,7 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
             NowContent(
                 name = name.takeUnless { rtl },
                 arabicName = day.arabicName(current, period.startedAt),
+                longWait = Duration.between(now, period.nextAt) >= Duration.ofHours(10),
                 until = until,
                 progress = period.progress(now),
                 description = description,

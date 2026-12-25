@@ -10,6 +10,8 @@ data class NowContent(
     /** The prayer's name in French or English; null in Arabic, where one name is enough. */
     val name: String?,
     val arabicName: String,
+    /** The hours of the timer take two digits. */
+    val longWait: Boolean,
     val until: String,
     val progress: Float,
     val description: String,
@@ -48,7 +50,7 @@ fun Card.drawNow(content: NowContent): TimerSlot {
         canvas.drawText(content.name, pad, 40 * unit, name)
     }
 
-    val slot = timer(rtl)
+    val slot = timer(content.longWait, rtl)
 
     val small = paint(if (rtl) arabic else kufi, if (rtl) 15.5f else 14.5f, startAlign).fit(content.until, inside)
     canvas.drawText(content.until, start, height - 36 * unit, small)
@@ -72,11 +74,12 @@ fun Card.drawNow(content: NowContent): TimerSlot {
 }
 
 /** The room of the timer, in the middle of the card. */
-private fun Card.timer(rtl: Boolean): TimerSlot {
+private fun Card.timer(longWait: Boolean, rtl: Boolean): TimerSlot {
     val paint = paint(Typeface.create(TIMER_FONT, Typeface.NORMAL), 40f)
     // Room to spare, in case the home screen's digits are wider than the app's.
-    val room = 0.82f * (width - 36 * unit)
-    val longest = paint.measureText("00:00:00")
+    // A square card's room, so that a stretched widget keeps the same size of timer.
+    val room = 0.86f * (minOf(width, height) - 36 * unit)
+    val longest = paint.measureText(if (longWait) "00:00:00" else "0:00:00")
     if (longest > room) paint.textSize *= room / longest
 
     val zero = Rect()
