@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.4.3 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.4.4 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -69,7 +69,7 @@ The screenshots below are captured from the Android app in the project's automat
 |---|---|
 | 🕌 **Prayer times** | Daily prayer schedule and a countdown to the next prayer, worked out on the phone |
 | 🗒️ **Monthly times** | A table of every prayer time of any month |
-| 📱 **Widgets and shortcuts** | Five widgets in the colour of the current prayer: countdown with seconds, all prayers, sun path, dua and Hijri date; hold the app icon to open Qibla, Tasbih or Adhkar |
+| 📱 **Widgets and shortcuts** | Five widgets in the colour of the current prayer: countdown, all prayers, sun path, dua and Hijri date; hold the app icon to open Qibla, Tasbih or Adhkar |
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that shows your direction and which way to turn |
 | 📿 **Tasbih** | Nine phrases, 33 times each; tap anywhere or swipe the large beads |
@@ -89,7 +89,8 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.4.3 beta** (latest) | 7 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.3/Tawba-0.4.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.3) |
+| **0.4.4 beta** (latest) | 8 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.4/Tawba-0.4.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.4) |
+| 0.4.3 beta | 7 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.3/Tawba-0.4.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.3) |
 | 0.4.2 beta | 6 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.2/Tawba-0.4.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.2) |
 | 0.4.1 beta | 5 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.1/Tawba-0.4.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.1) |
 | 0.4.0 beta | 4 | 2026-12-24 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.0/Tawba-0.4.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.0) |
@@ -97,6 +98,10 @@ See [Your files](#your-files).
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.4.4
+
+- Countdown widget: the big numbers are in the app’s font again, showing hours and minutes without seconds
 
 ### New in 0.4.3
 
@@ -113,7 +118,7 @@ The download button at the top of this page always gives the latest version. It 
 
 ### New in 0.4.0
 
-- Five new home screen widgets: a countdown with seconds, all of today’s prayers, the sun’s path, a dua (tap for another) and the Hijri date with the next Islamic date
+- Five new home screen widgets: a countdown, all of today’s prayers, the sun’s path, a dua (tap for another) and the Hijri date with the next Islamic date
 - Each widget shows its name and an example in the widget list
 - Their colours change gradually in the half hour before each prayer
 - The old widgets are removed. After updating, add the new ones to your home screen

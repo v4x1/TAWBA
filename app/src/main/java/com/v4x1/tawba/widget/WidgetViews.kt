@@ -4,10 +4,6 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.os.SystemClock
-import android.util.TypedValue
-import android.view.View
 import android.widget.RemoteViews
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
@@ -164,72 +160,30 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
     return context.picture(card, text)
 }
 
-/**
- * The square widget is a picture with one live timer on it. Its place is given by an empty
- * picture that the home screen scales like the card, and its text size is in dp, so that both
- * follow a home screen that draws at another scale than the app.
- */
 fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
-    val day = day
+    val day = day ?: return noPlace(WidgetKind.NOW, widthDp, heightDp)
     val card = card(context, WidgetKind.NOW, sky, widthDp, heightDp)
-    val views = RemoteViews(context.packageName, R.layout.widget_now)
-    views.setOnClickPendingIntent(android.R.id.background, context.openAppIntent())
-    val metrics = context.resources.displayMetrics
-    // How much the picture is stretched on screen; 1 unless the widget is very large.
-    val stretch = widthDp * metrics.density / card.width
-    // Pictures tell their own scale, so that all of them are resized alike.
-    val pictureDensity = (metrics.densityDpi / stretch).roundToInt()
-
-    views.setViewVisibility(R.id.widget_timer, View.GONE)
-    views.setViewVisibility(R.id.widget_timer_rtl, View.GONE)
-    if (day == null) {
-        val text = context.getString(R.string.widget_no_place)
-        card.message(text)
-        views.setContentDescription(R.id.widget_image, text)
-    } else {
-        val period = day.period
-        val current = period.current
-        val name = day.name(current, period.startedAt)
-        val until = context.getString(
-            R.string.widget_until,
-            day.name(period.next, period.nextAt),
-            day.time(period.nextAt),
-        )
-        val description = listOf(name, countdown(now, period.nextAt).first, until, day.place.displayName(day.language))
-            .joinToString(". ")
-        val slot = card.drawNow(
-            NowContent(
-                name = name.takeUnless { rtl },
-                arabicName = day.arabicName(current, period.startedAt),
-                longWait = Duration.between(now, period.nextAt) >= Duration.ofHours(10),
-                until = until,
-                progress = period.progress(now),
-                description = description,
-            ),
-        )
-        views.setContentDescription(R.id.widget_image, description)
-
-        val before = Bitmap.createBitmap(
-            slot.edge.roundToInt().coerceAtLeast(1),
-            slot.top.roundToInt().coerceAtLeast(1),
-            Bitmap.Config.ALPHA_8,
-        )
-        before.density = pictureDensity
-        views.setImageViewBitmap(R.id.widget_before_timer, before)
-
-        val timer = if (rtl) R.id.widget_timer_rtl else R.id.widget_timer
-        val left = Duration.between(now, period.nextAt)
-        views.setViewVisibility(timer, View.VISIBLE)
-        views.setTextViewTextSize(timer, TypedValue.COMPLEX_UNIT_DIP, slot.textSize * stretch / metrics.density)
-        views.setTextColor(timer, card.ink)
-        views.setChronometerCountDown(timer, true)
-        // As in the app, under an hour still reads as hours: 0:14:56.
-        val format = if (left < Duration.ofHours(1)) "0:%s" else null
-        views.setChronometer(timer, SystemClock.elapsedRealtime() + left.toMillis(), format, true)
-    }
-    card.bitmap.density = pictureDensity
-    views.setImageViewBitmap(R.id.widget_image, card.bitmap)
-    return views
+    val period = day.period
+    val current = period.current
+    val name = day.name(current, period.startedAt)
+    val left = countdown(now, period.nextAt).first
+    val until = context.getString(
+        R.string.widget_until,
+        day.name(period.next, period.nextAt),
+        day.time(period.nextAt),
+    )
+    val description = listOf(name, left, until, day.place.displayName(day.language)).joinToString(". ")
+    card.drawNow(
+        NowContent(
+            name = name.takeUnless { rtl },
+            arabicName = day.arabicName(current, period.startedAt),
+            countdown = left,
+            until = until,
+            progress = period.progress(now),
+            description = description,
+        ),
+    )
+    return context.picture(card, description)
 }
 
 private val FIVE = SunPath.POINTS

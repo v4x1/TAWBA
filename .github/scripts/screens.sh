@@ -62,11 +62,6 @@ adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez stretched true >/dev/n
 sleep 4
 adb exec-out screencap -p > "$OUT/widget-stretched.png"
 
-adb shell am force-stop $PKG
-adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez scaled true >/dev/null
-sleep 4
-adb exec-out screencap -p > "$OUT/widget-scaled.png"
-
 # The pictures with an example that the widget list shows.
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez previews true >/dev/null
@@ -111,6 +106,9 @@ adb exec-out screencap -p > "$OUT/widget-home.png"
 adb shell input swipe 900 1200 100 1200 200
 sleep 3
 adb exec-out screencap -p > "$OUT/widget-home-2.png"
+# The countdown is redrawn by an alarm every minute: more than two minutes later it must have moved.
+sleep 130
+adb exec-out screencap -p > "$OUT/widget-home-2-minutes-later.png"
 # A few seconds later, to see that the seconds move, and after a tap on the dua.
 adb shell input swipe 900 1200 100 1200 200
 sleep 3

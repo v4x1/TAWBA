@@ -44,8 +44,7 @@ import kotlinx.coroutines.launch
 /**
  * For screenshots and for the pictures of the widget list. Without extras it shows the square
  * widget at ten moments of today. Extras: "gallery" (a language) shows the other four widgets,
- * "stretched" the square ones made wider, "scaled" the countdown on home screens that do not
- * draw at the app's scale,
+ * "stretched" the square ones made wider,
  * "previews" writes the widget-list pictures to files, "pin" (a WidgetKind) asks the home screen
  * to add that widget.
  */
@@ -70,7 +69,6 @@ class WidgetPreviewActivity : AppCompatActivity() {
             when {
                 intent.getBooleanExtra("previews", false) -> writePreviews()
                 intent.getBooleanExtra("stretched", false) -> showStretched()
-                intent.getBooleanExtra("scaled", false) -> showScaled()
                 gallery != null -> showGallery(gallery)
                 else -> showStates()
             }
@@ -147,41 +145,6 @@ class WidgetPreviewActivity : AppCompatActivity() {
             // Given more height than it takes, as two tall rows of a home screen would.
             grid.put(data.now(360f, 215f), 360, 190)
             grid.put(data.hijri(360f, 215f), 360, 190)
-        }
-    }
-
-    /**
-     * The app works out a widget of 170 dp at its own scale; some phones then show it at another.
-     * The seconds have to stay seconds on all of these.
-     */
-    private suspend fun showScaled() {
-        val grid = grid(2)
-        val place = places.active.first() ?: return
-        val now = after(place)(Prayer.ASR, 72)
-        val data = WidgetData(localized("en"), place, settings.settings.first(), now, events.events)
-        // Screen density, text size and room, each as a factor of what the app expects.
-        listOf(
-            Triple(1f, 1f, 1f),
-            Triple(1.25f, 1f, 1f),
-            Triple(0.8f, 1f, 1f),
-            Triple(1f, 1.3f, 1f),
-            Triple(1f, 1f, 0.85f),
-            Triple(1f, 1f, 1.2f),
-        ).forEach { (zoom, text, room) ->
-            val configuration = Configuration(resources.configuration)
-            configuration.densityDpi = (configuration.densityDpi * zoom).toInt()
-            configuration.fontScale = text
-            val screen = createConfigurationContext(configuration)
-            val side = (170 * room * screen.resources.displayMetrics.density).toInt()
-            grid.addView(
-                data.now(170f, 170f).apply(screen, grid),
-                GridLayout.LayoutParams().apply {
-                    width = side
-                    height = side
-                    val gap = (4 * density).toInt()
-                    setMargins(gap, gap, gap, gap)
-                },
-            )
         }
     }
 
