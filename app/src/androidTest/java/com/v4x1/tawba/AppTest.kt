@@ -20,9 +20,15 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.v4x1.tawba.data.AppSettings
+import com.v4x1.tawba.data.Dua
+import com.v4x1.tawba.data.EventRepository
 import com.v4x1.tawba.domain.Place
-import com.v4x1.tawba.widget.nowState
-import com.v4x1.tawba.widget.nowViews
+import com.v4x1.tawba.widget.WidgetData
+import com.v4x1.tawba.widget.dua
+import com.v4x1.tawba.widget.hijri
+import com.v4x1.tawba.widget.now
+import com.v4x1.tawba.widget.prayers
+import com.v4x1.tawba.widget.sunPath
 import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertTrue
@@ -66,23 +72,32 @@ class AppTest {
         }
     }
 
-    /** Applying the views fails if the widget uses something a home screen cannot show. */
+    /** Applying the views fails if a widget uses something a home screen cannot show. */
     @Test
-    fun widgetDrawsInEveryLanguage() {
+    fun widgetsDrawInEveryLanguage() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val tunis = Place(
             name = "Tunis", nameAr = "تونس", country = "TN",
             latitude = 36.8190, longitude = 10.1658, zoneId = "Africa/Tunis",
         )
+        val events = EventRepository(context).events
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             listOf("en", "fr", "ar").forEach { language ->
                 val configuration = Configuration(context.resources.configuration)
                 configuration.setLocale(Locale(language))
                 val localized = context.createConfigurationContext(configuration)
                 listOf(tunis, null).forEach { place ->
-                    val state = nowState(localized, place, AppSettings(), Instant.now())
-                    assertTrue((state == null) == (place == null))
-                    nowViews(localized, state, 180f, 180f).apply(localized, FrameLayout(localized))
+                    val data = WidgetData(localized, place, AppSettings(), Instant.now(), events)
+                    assertTrue((data.day == null) == (place == null))
+                    val dua = Dua("test", "نص تجريبي", "مصدر تجريبي")
+                    listOf(
+                        data.now(180f, 180f),
+                        data.prayers(360f, 180f),
+                        data.sunPath(360f, 180f),
+                        data.dua(1, dua, true, 360f, 180f),
+                        data.dua(1, null, false, 360f, 180f),
+                        data.hijri(180f, 180f),
+                    ).forEach { it.apply(localized, FrameLayout(localized)) }
                 }
             }
         }

@@ -260,4 +260,26 @@
     <string name="qibla_turn_right">Tournez à droite de %1$s</string>
     <string name="qibla_turn_left">Tournez à gauche de %1$s</string>
     <string name="qibla_at">La Qibla est à %1$s</string>
+    <string name="widget_name_now">Compte à rebours de la prière</string>
+    <string name="widget_name_prayers">Toutes les prières</string>
+    <string name="widget_name_sun">Course du soleil</string>
+    <string name="widget_name_dua">Invocation</string>
+    <string name="widget_name_hijri">Date de l’hégire</string>
+    <string name="widget_prayers_description">Les cinq prières du jour</string>
+    <string name="widget_sun_description">La place du soleil entre les prières</string>
+    <string name="widget_dua_description">Une invocation de votre liste ; touchez pour une autre</string>
+    <string name="widget_hijri_description">La date de l’hégire et la prochaine date islamique</string>
+    <string name="widget_in">%1$s dans %2$s</string>
+    <string name="widget_next">Prochaine · %1$s</string>
+    <string name="widget_dua_title">Invocation</string>
+    <string name="widget_dua_again">Touchez pour une autre</string>
+    <string name="widget_dua_small">Agrandissez le widget pour lire l’invocation</string>
+    <string name="widget_no_dua">Pas encore d’invocations</string>
+    <string name="widget_event_today">%1$s aujourd’hui</string>
+    <string name="widget_dua_sample">Votre invocation s’affiche ici</string>
+    <string name="widget_dua_sample_source">Source</string>
+    <plurals name="widget_event_in">
+        <item quantity="one">%1$s dans %2$s jour</item>
+        <item quantity="other">%1$s dans %2$s jours</item>
+    </plurals>
 </resources>

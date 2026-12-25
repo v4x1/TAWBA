@@ -44,19 +44,36 @@ for season in RAMADAN EID_FITR EID_ADHA; do
 done
 shot en tasbih season-tasbih "${skip[@]}" --es season RAMADAN
 
-# The home screen widget at different times of the day, then on the home screen itself.
+# The home screen widgets: the square one at different times of the day, then the other four.
 adb shell am force-stop $PKG
 adb shell cmd locale set-app-locales $PKG --locales en
 adb shell am start -W -n $PKG/.WidgetPreviewActivity >/dev/null
 sleep 4
 adb exec-out screencap -p > "$OUT/widget-states.png"
+for lang in en ar fr; do
+  adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/.WidgetPreviewActivity --es gallery $lang >/dev/null
+  sleep 4
+  adb exec-out screencap -p > "$OUT/widget-gallery-$lang.png"
+done
+
+# The pictures with an example that the widget list shows.
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez previews true >/dev/null
+sleep 8
+for lang in en ar fr; do
+  for kind in now prayers sun dua hijri; do
+    name=widget-preview-$lang-$kind.png
+    adb exec-out run-as $PKG cat files/previews/$name > "$OUT/$name"
+  done
+done
 
 # Taps the middle of the first thing on screen whose text matches the pattern.
 tap_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null
   adb shell cat /sdcard/ui.xml | python3 -c '
 import re, sys
-for m in re.finditer(r"text=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", sys.stdin.read()):
+for m in re.finditer(r"(?:text|content-desc)=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", sys.stdin.read()):
     if re.fullmatch(sys.argv[1], m[1], re.I):
         print((int(m[2]) + int(m[4])) // 2, (int(m[3]) + int(m[5])) // 2)
         break
@@ -64,15 +81,24 @@ for m in re.finditer(r"text=\"([^\"]*)\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\
   [ -s "$OUT/tap.txt" ] || return 1
   adb shell input tap $(cat "$OUT/tap.txt")
 }
-adb shell am force-stop $PKG
-adb shell am start -W -n $PKG/.WidgetPreviewActivity --ez pin true >/dev/null
-sleep 4
-adb exec-out screencap -p > "$OUT/widget-pin.png"
-tap_text 'add( automatically| to home screen)?' || echo "No button to add the widget"
-sleep 3
+# Put three of them on the home screen, as a person would.
+for kind in NOW PRAYERS DUA; do
+  adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/.WidgetPreviewActivity --es pin $kind >/dev/null
+  sleep 4
+  adb exec-out screencap -p > "$OUT/widget-pin-$kind.png"
+  tap_text 'add( automatically| to home screen)?' || echo "No button to add the $kind widget"
+  sleep 3
+  adb shell input keyevent KEYCODE_HOME
+  sleep 2
+done
 adb shell input keyevent KEYCODE_HOME
-sleep 5
+sleep 4
 adb exec-out screencap -p > "$OUT/widget-home.png"
+# A few seconds later, to see that the seconds move, and after a tap on the dua.
+tap_text '.*مصدر تجريبي.*' || echo "No dua widget to tap"
+sleep 4
+adb exec-out screencap -p > "$OUT/widget-home-later.png"
 adb shell dumpsys appwidget > "$OUT/appwidget.txt"
 rm -f "$OUT/tap.txt"
 

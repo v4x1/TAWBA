@@ -64,13 +64,62 @@
 
         <receiver
             android:name=".widget.NowWidget"
-            android:exported="false">
+            android:exported="false"
+            android:label="@string/widget_name_now">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/now_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.PrayersWidget"
+            android:exported="false"
+            android:label="@string/widget_name_prayers">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayers_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SunPathWidget"
+            android:exported="false"
+            android:label="@string/widget_name_sun">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sun_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DuaWidget"
+            android:exported="false"
+            android:label="@string/widget_name_dua">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dua_widget" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.HijriWidget"
+            android:exported="false"
+            android:label="@string/widget_name_hijri">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hijri_widget" />
         </receiver>
 
         <!-- Stores the chosen app language on Android 12 and older. -->

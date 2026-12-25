@@ -42,7 +42,10 @@ class WidgetSkyTest {
         val period = periodAt(now.toString())
         assertEquals(Prayer.ASR, period.current)
         assertEquals(70, period.minutesLeft(now))
-        assertEquals(Instant.parse("2026-12-24T16:01:00Z"), period.nextChange(now))
+        assertEquals(Instant.parse("2026-12-24T16:01:00.100Z"), period.nextMinute(now))
+        assertEquals(Instant.parse("2026-12-24T16:40:00.100Z"), period.nextColor(now))
+        val blending = Instant.parse("2026-12-24T16:44:00Z")
+        assertEquals(Instant.parse("2026-12-24T16:46:00.100Z"), period.nextColor(blending))
         assertEquals(Prayer.MAGHRIB, periodAt("2026-12-24T17:10:00Z").current)
         assertEquals(0.5f, periodAt("2026-12-24T16:05:00Z").progress(Instant.parse("2026-12-24T16:05:00Z")), 0.001f)
     }

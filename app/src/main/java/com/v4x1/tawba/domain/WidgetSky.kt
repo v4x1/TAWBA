@@ -18,10 +18,25 @@ data class Period(val current: Prayer, val startedAt: Instant, val next: Prayer,
         return (Duration.between(startedAt, now).toMillis().toFloat() / length).coerceIn(0f, 1f)
     }
 
-    /** When the number of minutes left changes, and the widget with it. */
-    fun nextChange(now: Instant): Instant = nextAt.minusSeconds((minutesLeft(now) - 1).coerceAtLeast(0) * 60)
+    /** Just after the whole number of minutes left next changes. */
+    fun nextMinute(now: Instant): Instant = nextStep(now, 60_000)
+
+    /** Just after the colours next change: every three minutes in the last half hour. */
+    fun nextColor(now: Instant): Instant {
+        val blend = nextAt.minusSeconds(Skies.BLEND_MINUTES * 60)
+        return if (now.isBefore(blend)) blend.plusMillis(AFTER) else nextStep(now, 3 * 60_000)
+    }
+
+    /** The first moment after [now] that is a whole number of [step]s before the next time. */
+    private fun nextStep(now: Instant, step: Long): Instant {
+        val left = Duration.between(now, nextAt).toMillis().coerceAtLeast(0)
+        return nextAt.minusMillis(left / step * step).plusMillis(AFTER)
+    }
 
     companion object {
+        /** Past the exact instant, so that the figures have already changed. */
+        private const val AFTER = 100L
+
         /** The period that [now] is in. The three days are yesterday, today and tomorrow. */
         fun at(now: Instant, yesterday: DayTimes, today: DayTimes, tomorrow: DayTimes): Period {
             val times = listOf(yesterday, today, tomorrow)

@@ -305,4 +305,26 @@
     <string name="qibla_turn_right">Turn right %1$s</string>
     <string name="qibla_turn_left">Turn left %1$s</string>
     <string name="qibla_at">The Qibla is at %1$s</string>
+    <string name="widget_name_now">Next prayer countdown</string>
+    <string name="widget_name_prayers">All prayer times</string>
+    <string name="widget_name_sun">Sun path</string>
+    <string name="widget_name_dua">Dua</string>
+    <string name="widget_name_hijri">Hijri date</string>
+    <string name="widget_prayers_description">The five prayers of today</string>
+    <string name="widget_sun_description">Where the sun is between the prayers</string>
+    <string name="widget_dua_description">A dua from your list; tap for another</string>
+    <string name="widget_hijri_description">The Hijri date and the next Islamic date</string>
+    <string name="widget_in">%1$s in %2$s</string>
+    <string name="widget_next">Next · %1$s</string>
+    <string name="widget_dua_title">Dua</string>
+    <string name="widget_dua_again">Tap for another</string>
+    <string name="widget_dua_small">Make the widget bigger to read the dua</string>
+    <string name="widget_no_dua">No duas yet</string>
+    <string name="widget_event_today">%1$s today</string>
+    <string name="widget_dua_sample">Your dua appears here</string>
+    <string name="widget_dua_sample_source">Source</string>
+    <plurals name="widget_event_in">
+        <item quantity="one">%1$s in %2$s day</item>
+        <item quantity="other">%1$s in %2$s days</item>
+    </plurals>
 </resources>
