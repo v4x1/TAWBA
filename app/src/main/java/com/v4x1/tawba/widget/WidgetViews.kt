@@ -8,6 +8,7 @@ import android.widget.RemoteViews
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
 import com.v4x1.tawba.data.Dua
+import com.v4x1.tawba.domain.DailyDua
 import com.v4x1.tawba.domain.DayTimes
 import com.v4x1.tawba.domain.Events
 import com.v4x1.tawba.domain.Hijri
@@ -119,7 +120,8 @@ class WidgetData(
             WidgetKind.NOW, WidgetKind.PRAYERS -> period?.nextMinute(now)
             // The sun moves along its line.
             WidgetKind.SUN_PATH -> period?.let { minOf(it.nextColor(now), now.plus(Duration.ofMinutes(5))) }
-            WidgetKind.DUA -> period?.nextColor(now)
+            // A new dua every day.
+            WidgetKind.DUA -> period?.let { minOf(it.nextColor(now), midnight) } ?: midnight
             WidgetKind.HIJRI -> period?.let { minOf(it.nextColor(now), midnight) } ?: midnight
         }
     }
@@ -236,20 +238,15 @@ fun WidgetData.sunPath(widthDp: Float, heightDp: Float): RemoteViews {
 }
 
 /**
- * The dua to show on a widget of these sizes: [chosen] if it fits them all, else another one,
- * not [avoid] when there is a choice. Null if none can be shown whole.
+ * Today's dua for a widget of these sizes that was tapped [taps] times, among those that can be
+ * shown whole. Null if there is none.
  */
-fun WidgetData.chooseDua(
-    duas: List<Dua>,
-    sizes: List<Pair<Float, Float>>,
-    chosen: String?,
-    avoid: String?,
-): Dua? {
+fun WidgetData.chooseDua(duas: List<Dua>, sizes: List<Pair<Float, Float>>, taps: Int): Dua? {
     val cards = sizes.map { card(context, WidgetKind.DUA, sky, it.first, it.second) }
     val fitting = duas.filter { dua -> cards.all { it.fits(dua) } }
-    return fitting.firstOrNull { it.id == chosen }
-        ?: fitting.filter { it.id != avoid }.randomOrNull()
-        ?: fitting.firstOrNull()
+    if (fitting.isEmpty()) return null
+    val date = now.atZone(zoneOf(place)).toLocalDate()
+    return fitting[DailyDua.index(fitting.size, date.toEpochDay(), taps)]
 }
 
 /** [any] tells an empty file from a widget too small for every dua. */
@@ -260,15 +257,7 @@ fun WidgetData.dua(widgetId: Int, dua: Dua?, any: Boolean, widthDp: Float, heigh
         card.message(text)
         return context.picture(card, text)
     }
-    card.drawDua(
-        DuaContent(
-            title = context.getString(R.string.widget_dua_title),
-            source = dua.source,
-            text = dua.arabic,
-            hint = context.getString(R.string.widget_dua_again),
-            rtl = rtl,
-        ),
-    )
+    card.drawDua(DuaContent(text = dua.arabic, source = dua.source, rtl = rtl))
     val another = Intent(context, DuaWidget::class.java)
         .setAction(ACTION_NEXT_DUA)
         .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)

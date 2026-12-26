@@ -267,12 +267,10 @@
     <string name="widget_name_hijri">Date de l’hégire</string>
     <string name="widget_prayers_description">Les cinq prières du jour</string>
     <string name="widget_sun_description">La place du soleil entre les prières</string>
-    <string name="widget_dua_description">Une invocation de votre liste ; touchez pour une autre</string>
+    <string name="widget_dua_description">Une invocation chaque jour ; touchez pour une autre</string>
     <string name="widget_hijri_description">La date de l’hégire et la prochaine date islamique</string>
     <string name="widget_in">%1$s dans %2$s</string>
     <string name="widget_next">Prochaine · %1$s</string>
-    <string name="widget_dua_title">Invocation</string>
-    <string name="widget_dua_again">Touchez pour une autre</string>
     <string name="widget_dua_small">Aucune invocation n’est assez courte pour ce widget</string>
     <string name="widget_no_dua">Pas encore d’invocations</string>
     <string name="widget_event_today">%1$s aujourd’hui</string>

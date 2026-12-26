@@ -312,12 +312,10 @@
     <string name="widget_name_hijri">Hijri date</string>
     <string name="widget_prayers_description">The five prayers of today</string>
     <string name="widget_sun_description">Where the sun is between the prayers</string>
-    <string name="widget_dua_description">A dua from your list; tap for another</string>
+    <string name="widget_dua_description">A new dua every day; tap for another</string>
     <string name="widget_hijri_description">The Hijri date and the next Islamic date</string>
     <string name="widget_in">%1$s in %2$s</string>
     <string name="widget_next">Next · %1$s</string>
-    <string name="widget_dua_title">Dua</string>
-    <string name="widget_dua_again">Tap for another</string>
     <string name="widget_dua_small">No dua is short enough for this widget</string>
     <string name="widget_no_dua">No duas yet</string>
     <string name="widget_event_today">%1$s today</string>

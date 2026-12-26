@@ -267,12 +267,10 @@
     <string name="widget_name_hijri">التاريخ الهجري</string>
     <string name="widget_prayers_description">الصلوات الخمس لهذا اليوم</string>
     <string name="widget_sun_description">موضع الشمس بين الصلوات</string>
-    <string name="widget_dua_description">دعاء من قائمتك، اضغط لغيره</string>
+    <string name="widget_dua_description">دعاء جديد كل يوم، واضغط لغيره</string>
     <string name="widget_hijri_description">التاريخ الهجري والمناسبة القادمة</string>
     <string name="widget_in">%1$s بعد %2$s</string>
     <string name="widget_next">القادمة · %1$s</string>
-    <string name="widget_dua_title">دعاء</string>
-    <string name="widget_dua_again">اضغط لدعاء آخر</string>
     <string name="widget_dua_small">لا يوجد دعاء قصير يكفي لهذه الأداة</string>
     <string name="widget_no_dua">لا توجد أدعية بعد</string>
     <string name="widget_event_today">%1$s اليوم</string>

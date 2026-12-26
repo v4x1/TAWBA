@@ -38,16 +38,13 @@ class WidgetUpdater @Inject constructor(
 ) {
     private val lock = Mutex()
 
-    /** Which dua each dua widget shows. */
+    /** How many times each dua widget was tapped. */
     private val chosen by lazy { context.getSharedPreferences("widget_dua", Context.MODE_PRIVATE) }
 
     /** A tap on a dua widget. */
     suspend fun nextDua(widgetId: Int) {
         lock.withLock {
-            chosen.edit()
-                .putString("avoid_$widgetId", chosen.getString("dua_$widgetId", null))
-                .remove("dua_$widgetId")
-                .apply()
+            chosen.edit().putInt("taps_$widgetId", chosen.getInt("taps_$widgetId", 0) + 1).apply()
         }
         update()
     }
@@ -111,17 +108,8 @@ class WidgetUpdater @Inject constructor(
         }
     }
 
-    /** The dua this widget keeps showing until it is tapped. */
-    private fun pick(data: WidgetData, id: Int, sizes: List<SizeF>): Dua? {
-        val dua = data.chooseDua(
-            duas.duas,
-            sizes.map { it.width to it.height },
-            chosen.getString("dua_$id", null),
-            chosen.getString("avoid_$id", null),
-        )
-        if (dua != null) chosen.edit().putString("dua_$id", dua.id).apply()
-        return dua
-    }
+    private fun pick(data: WidgetData, id: Int, sizes: List<SizeF>): Dua? =
+        data.chooseDua(duas.duas, sizes.map { it.width to it.height }, chosen.getInt("taps_$id", 0))
 
     /** The size, or sizes, in dp that the home screen says a widget has. */
     private fun sizes(options: Bundle, kind: WidgetKind): List<SizeF> {
