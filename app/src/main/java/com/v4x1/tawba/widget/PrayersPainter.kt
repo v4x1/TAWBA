@@ -2,6 +2,7 @@ package com.v4x1.tawba.widget
 
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Typeface
 import com.v4x1.tawba.domain.Skies
 
 /** One of the five columns. */
@@ -16,14 +17,12 @@ data class PrayerColumn(
 data class PrayersContent(
     /** City and Hijri date. */
     val title: String,
-    /** The next prayer and the time left. */
-    val next: String,
     val columns: List<PrayerColumn>,
     val rtl: Boolean,
 )
 
 /** The five prayers side by side, the current one on white; the design is 390 by 190 units. */
-fun Card.drawPrayers(content: PrayersContent) {
+fun Card.drawPrayers(content: PrayersContent): TimerSlot {
     val pad = 18 * unit
     val rtl = content.rtl
     val face = if (rtl) arabic else kufiMedium
@@ -31,9 +30,9 @@ fun Card.drawPrayers(content: PrayersContent) {
     val shift = (height - designHeight * unit) / 2
     fun y(design: Float) = design * unit + shift
 
-    val next = paint(face, 15f, if (rtl) Paint.Align.LEFT else Paint.Align.RIGHT)
-        .fit(content.next, (width - 2 * pad) * 0.46f)
-    canvas.drawText(content.next, if (rtl) pad else width - pad, 32 * unit, next)
+    // The next prayer and its countdown are written live, on the other side of this line.
+    val next = paint(Typeface.create(TIMER_FONT, Typeface.NORMAL), 15f)
+    val slot = TimerSlot(next.textSize, pad, 32 * unit + next.fontMetrics.ascent)
     val title = paint(face, 15f, if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT)
         .fit(content.title, (width - 2 * pad) * 0.5f)
     canvas.drawText(content.title, if (rtl) width - pad else pad, 32 * unit, title)
@@ -61,4 +60,5 @@ fun Card.drawPrayers(content: PrayersContent) {
             canvas.drawText(item.name, centre, y(163f), name)
         }
     }
+    return slot
 }

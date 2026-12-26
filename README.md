@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.4.6 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.4.7 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -89,7 +89,8 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.4.6 beta** (latest) | 10 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.6/Tawba-0.4.6.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.6) |
+| **0.4.7 beta** (latest) | 11 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.7/Tawba-0.4.7.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.7) |
+| 0.4.6 beta | 10 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.6/Tawba-0.4.6.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.6) |
 | 0.4.5 beta | 9 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.5/Tawba-0.4.5.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.5) |
 | 0.4.4 beta | 8 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.4/Tawba-0.4.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.4) |
 | 0.4.3 beta | 7 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.3/Tawba-0.4.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.3) |
@@ -100,6 +101,11 @@ See [Your files](#your-files).
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.4.7
+
+- Widgets: the countdowns are counted by the phone itself, so they are never late (they use the phone's number font and show seconds)
+- Widgets: redrawn at each prayer time, even while the screen is off
 
 ### New in 0.4.6
 

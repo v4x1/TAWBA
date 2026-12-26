@@ -4,6 +4,10 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.os.SystemClock
+import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
@@ -24,7 +28,6 @@ import com.v4x1.tawba.domain.SunPath
 import com.v4x1.tawba.notifications.openAppIntent
 import com.v4x1.tawba.ui.arabicEventName
 import com.v4x1.tawba.ui.arabicPrayerName
-import com.v4x1.tawba.ui.countdown
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.prayerName
@@ -116,8 +119,13 @@ class WidgetData(
         val period = day?.period
         val zone = zoneOf(place)
         val midnight = now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant().plusMillis(100)
+        // An hour before the next time the countdown loses its hours, and its "0:" is added.
+        val lastHour = period?.nextAt?.minusSeconds(3600)?.plusMillis(100)?.takeIf { it.isAfter(now) }
+        fun sooner(at: Instant) = lastHour?.let { minOf(at, it) } ?: at
         return when (kind) {
-            WidgetKind.NOW, WidgetKind.PRAYERS -> period?.nextMinute(now)
+            // The countdowns count by themselves; only the rest of the picture is redrawn.
+            WidgetKind.NOW -> period?.let { sooner(minOf(it.nextColor(now), now.plus(Duration.ofMinutes(5)))) }
+            WidgetKind.PRAYERS -> period?.let { sooner(minOf(it.nextColor(now), midnight)) }
             // The sun moves along its line.
             WidgetKind.SUN_PATH -> period?.let { minOf(it.nextColor(now), now.plus(Duration.ofMinutes(5))) }
             // A new dua every day.
@@ -162,30 +170,78 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
     return context.picture(card, text)
 }
 
+/**
+ * Lays a countdown over a picture. The home screen counts it by itself, every second, so it cannot
+ * be late. Its place is given by an empty picture that is scaled like the card, and its text size
+ * is in dp, so that both follow a home screen that draws at another scale than the app.
+ *
+ * [label] is what is written around the time, with %s where the time goes.
+ */
+private fun WidgetData.live(
+    layout: Int,
+    card: Card,
+    widthDp: Float,
+    until: Instant,
+    label: String,
+    slot: TimerSlot,
+    description: String,
+): RemoteViews {
+    val views = RemoteViews(context.packageName, layout)
+    views.setOnClickPendingIntent(android.R.id.background, context.openAppIntent())
+    val metrics = context.resources.displayMetrics
+    // How much the picture is stretched on screen; 1 unless the widget is very large.
+    val stretch = widthDp * metrics.density / card.width
+    // Pictures tell their own scale, so that all of them are resized alike.
+    val pictureDensity = (metrics.densityDpi / stretch).roundToInt()
+
+    val before = Bitmap.createBitmap(
+        slot.edge.roundToInt().coerceAtLeast(1),
+        slot.top.roundToInt().coerceAtLeast(1),
+        Bitmap.Config.ALPHA_8,
+    )
+    before.density = pictureDensity
+    views.setImageViewBitmap(R.id.widget_before_timer, before)
+    card.bitmap.density = pictureDensity
+    views.setImageViewBitmap(R.id.widget_image, card.bitmap)
+    views.setContentDescription(R.id.widget_image, description)
+
+    val timer = if (rtl) R.id.widget_timer_rtl else R.id.widget_timer
+    views.setViewVisibility(if (rtl) R.id.widget_timer else R.id.widget_timer_rtl, View.GONE)
+    views.setViewVisibility(timer, View.VISIBLE)
+    views.setTextViewTextSize(timer, TypedValue.COMPLEX_UNIT_DIP, slot.textSize * stretch / metrics.density)
+    views.setTextColor(timer, card.ink)
+    val margin = (slot.margin * stretch).roundToInt()
+    views.setViewPadding(timer, margin, 0, margin, 0)
+    val left = Duration.between(now, until)
+    views.setChronometerCountDown(timer, true)
+    // As in the app, under an hour still reads as hours: 0:14:56.
+    val format = if (left < Duration.ofHours(1)) label.replace("%s", "0:%s") else label
+    views.setChronometer(timer, SystemClock.elapsedRealtime() + left.toMillis(), format, true)
+    return views
+}
+
 fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val day = day ?: return noPlace(WidgetKind.NOW, widthDp, heightDp)
     val card = card(context, WidgetKind.NOW, sky, widthDp, heightDp)
     val period = day.period
     val current = period.current
     val name = day.name(current, period.startedAt)
-    val left = countdown(now, period.nextAt).first
     val until = context.getString(
         R.string.widget_until,
         day.name(period.next, period.nextAt),
         day.time(period.nextAt),
     )
-    val description = listOf(name, left, until, day.place.displayName(day.language)).joinToString(". ")
-    card.drawNow(
+    val description = listOf(name, until, day.place.displayName(day.language)).joinToString(". ")
+    val slot = card.drawNow(
         NowContent(
             name = name.takeUnless { rtl },
             arabicName = day.arabicName(current, period.startedAt),
-            countdown = left,
             until = until,
             progress = period.progress(now),
             description = description,
         ),
     )
-    return context.picture(card, description)
+    return live(R.layout.widget_now, card, widthDp, period.nextAt, "%s", slot, description)
 }
 
 private val FIVE = SunPath.POINTS
@@ -198,11 +254,6 @@ fun WidgetData.prayers(widthDp: Float, heightDp: Float): RemoteViews {
     val months = context.resources.getStringArray(R.array.hijri_months)
     val content = PrayersContent(
         title = "${day.place.displayName(day.language)} · ${hijri.day} ${months[(hijri.month - 1).coerceIn(0, 11)]}",
-        next = context.getString(
-            R.string.widget_in,
-            day.name(moment.next, moment.nextAt),
-            countdown(now, moment.nextAt).first,
-        ),
         columns = FIVE.map { prayer ->
             val at = day.today.at(prayer)
             PrayerColumn(
@@ -214,9 +265,12 @@ fun WidgetData.prayers(widthDp: Float, heightDp: Float): RemoteViews {
         },
         rtl = rtl,
     )
-    card.drawPrayers(content)
+    val slot = card.drawPrayers(content)
     val spoken = content.columns.joinToString(". ") { "${it.name ?: it.arabicName} ${it.time}" }
-    return context.picture(card, "${content.title}. ${content.next}. $spoken")
+    val next = day.name(moment.next, moment.nextAt)
+    val description = "${content.title}. $next ${day.time(moment.nextAt)}. $spoken"
+    val label = context.getString(R.string.widget_in, next, "%s")
+    return live(R.layout.widget_prayers, card, widthDp, moment.nextAt, label, slot, description)
 }
 
 fun WidgetData.sunPath(widthDp: Float, heightDp: Float): RemoteViews {

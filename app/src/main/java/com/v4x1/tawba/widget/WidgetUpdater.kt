@@ -53,17 +53,15 @@ class WidgetUpdater @Inject constructor(
         // Some devices have no home screen widgets at all.
         val manager = AppWidgetManager.getInstance(context) ?: return@withLock
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return@withLock
-        val refresh = PendingIntent.getBroadcast(
-            context,
-            0,
-            Intent(context, NowWidget::class.java).setAction(ACTION_WIDGET_REFRESH),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
+        val refresh = refresh(0)
+        // The moment a prayer time comes, also when the screen is off.
+        val atPrayer = refresh(1)
         val placed = WidgetKind.entries
             .associateWith { manager.getAppWidgetIds(ComponentName(context, it.provider)) }
             .filterValues { it.isNotEmpty() }
         if (placed.isEmpty()) {
             alarms.cancel(refresh)
+            alarms.cancel(atPrayer)
             return@withLock
         }
 
@@ -79,16 +77,40 @@ class WidgetUpdater @Inject constructor(
             ids.forEach { id -> runCatching { manager.updateAppWidget(id, draw(data, kind, manager, id)) } }
         }
 
+        val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()
+
+        // A countdown that has reached zero must give way at once: this alarm may wake the phone.
+        data.day?.period?.nextAt?.plusMillis(100)?.toEpochMilli()?.let { at ->
+            try {
+                if (exact) {
+                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, atPrayer)
+                } else {
+                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, atPrayer)
+                }
+            } catch (_: SecurityException) {
+                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, atPrayer)
+            }
+        }
+
         val next: Instant = placed.keys.mapNotNull { data.changesAt(it) }.minOrNull() ?: return@withLock
         // RTC does not wake a sleeping phone: the widgets are redrawn when the screen comes on.
         val at = next.toEpochMilli()
-        val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()
         try {
             if (exact) alarms.setExact(AlarmManager.RTC, at, refresh) else alarms.set(AlarmManager.RTC, at, refresh)
         } catch (_: SecurityException) {
             alarms.set(AlarmManager.RTC, at, refresh)
         }
     }
+
+    /** Asks for the widgets to be redrawn. It is sent ahead of background work. */
+    private fun refresh(code: Int): PendingIntent = PendingIntent.getBroadcast(
+        context,
+        code,
+        Intent(context, NowWidget::class.java)
+            .setAction(ACTION_WIDGET_REFRESH)
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
 
     private fun draw(data: WidgetData, kind: WidgetKind, manager: AppWidgetManager, id: Int): RemoteViews {
         val sizes = sizes(manager.getAppWidgetOptions(id), kind)
