@@ -113,9 +113,19 @@ adb exec-out screencap -p > "$OUT/widget-home-2-minutes-later.png"
 adb shell input swipe 900 1200 100 1200 200
 sleep 3
 adb exec-out screencap -p > "$OUT/widget-home-3.png"
-if tap_text '.*مصدر تجريبي.*'; then echo "Tapped the dua widget"; else echo "No dua widget to tap"; fi > "$OUT/dua-tap.txt"
-sleep 4
+# Its description is the dua and its source; what it says before and after the tap is kept.
+dua_on_screen() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb shell cat /sdcard/ui.xml | grep -oE 'content-desc="[^"]*(رواه|متفق عليه|سورة )[^"]*"' | head -1
+}
+{
+  dua_on_screen
+  if tap_text '.*(رواه|متفق عليه|سورة ).*'; then echo "Tapped the dua widget"; else echo "No dua widget to tap"; fi
+  sleep 4
+  dua_on_screen
+} > "$OUT/dua-tap.txt"
 adb exec-out screencap -p > "$OUT/widget-home-later.png"
+adb logcat -d -s TawbaDua > "$OUT/dua-fits.txt"
 adb shell dumpsys appwidget > "$OUT/appwidget.txt"
 rm -f "$OUT/tap.txt"
 

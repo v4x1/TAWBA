@@ -89,7 +89,8 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.4.5 beta** (latest) | 9 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.5/Tawba-0.4.5.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.5) |
+| **0.4.6 beta** (latest) | 10 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.6/Tawba-0.4.6.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.6) |
+| 0.4.5 beta | 9 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.5/Tawba-0.4.5.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.5) |
 | 0.4.4 beta | 8 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.4/Tawba-0.4.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.4) |
 | 0.4.3 beta | 7 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.3/Tawba-0.4.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.3) |
 | 0.4.2 beta | 6 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.2/Tawba-0.4.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.2) |
@@ -99,6 +100,12 @@ See [Your files](#your-files).
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.4.6
+
+- 140 duas from the Quran and the Sunni hadith books, each with who said or taught it and where it is written ([list](licenses/DUAS.md))
+- Dua widget: tap anywhere for another dua; the button is gone
+- Friday reminder: says how long until Jumu’ah, without a greeting
 
 ### New in 0.4.5
 
@@ -156,9 +163,11 @@ Some parts of the app are still being developed. The Tunisian method was checked
 
 ## Your files
 
-Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar and dua files hold
-obvious placeholders until you replace them. The tasbih phrases were copied, at the owner’s request,
-from the hadith sources named beside each one; please have them checked by someone you trust.
+Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar file holds obvious
+placeholders until you replace them. The tasbih phrases and the duas were copied, at the owner’s request,
+from the sources named beside each one; please have them checked by someone you trust. Where each dua
+comes from is listed in [`licenses/DUAS.md`](licenses/DUAS.md). The Quran text is from the
+[Tanzil Project](https://tanzil.net).
 
 | File | Content |
 |---|---|
@@ -202,7 +211,7 @@ The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 | `app/src/main/java/com/v4x1/tawba/ui` | Screens, theme and navigation |
 | `.github/` | Automated builds and emulator screenshots |
 | `docs/` | README artwork |
-| `licenses/` | Licences for the bundled fonts (Aref Ruqaa, Reem Kufi, Amiri and Tajawal) |
+| `licenses/` | Licences for the bundled fonts (Aref Ruqaa, Reem Kufi, Amiri and Tajawal) and the sources of the duas |
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
 

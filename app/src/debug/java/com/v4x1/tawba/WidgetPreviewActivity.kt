@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -27,6 +28,7 @@ import com.v4x1.tawba.domain.PrayerCalculator
 import com.v4x1.tawba.widget.WidgetData
 import com.v4x1.tawba.widget.WidgetKind
 import com.v4x1.tawba.widget.dua
+import com.v4x1.tawba.widget.fittingDuas
 import com.v4x1.tawba.widget.hijri
 import com.v4x1.tawba.widget.now
 import com.v4x1.tawba.widget.prayers
@@ -48,6 +50,9 @@ import kotlinx.coroutines.launch
  * "previews" writes the widget-list pictures to files, "pin" (a WidgetKind) asks the home screen
  * to add that widget.
  */
+/** The dua the pictures of the widget show: "Rabbana atina fid-dunya". */
+private const val EXAMPLE = "bukhari-4522"
+
 @AndroidEntryPoint
 class WidgetPreviewActivity : AppCompatActivity() {
     @Inject lateinit var places: PlaceRepository
@@ -130,9 +135,15 @@ class WidgetPreviewActivity : AppCompatActivity() {
         val data = WidgetData(localized(language), place, settings.settings.first(), now, events.events)
         grid.put(data.prayers(360f, 176f), 360, 176)
         grid.put(data.sunPath(360f, 176f), 360, 176)
-        grid.put(data.dua(0, duas.duas.firstOrNull(), duas.duas.isNotEmpty(), 360f, 176f), 360, 176)
+        grid.put(data.dua(0, exampleDua(), true, 360f, 176f), 360, 176)
+        // The hardest case: the longest dua that the widget still shows.
+        val fitting = data.fittingDuas(duas.duas, listOf(360f to 176f))
+        Log.i("TawbaDua", "${fitting.size} of ${duas.duas.size} duas fit a 360 by 176 widget")
+        grid.put(data.dua(0, fitting.maxByOrNull { it.arabic.length }, true, 360f, 176f), 360, 176)
         grid.put(data.hijri(170f, 170f), 170, 170)
     }
+
+    private fun exampleDua(): Dua? = duas.duas.firstOrNull { it.id == EXAMPLE } ?: duas.duas.firstOrNull()
 
     /** The square widgets as they are when stretched sideways. */
     private suspend fun showStretched() {
@@ -162,12 +173,8 @@ class WidgetPreviewActivity : AppCompatActivity() {
             // Each widget at another time of day, so that they are easy to tell apart.
             fun data(prayer: Prayer, minutes: Long) =
                 WidgetData(context, place, current, after(prayer, minutes), events.events)
-            // Never a made-up dua: the picture only says where the dua will be.
-            val sample = Dua(
-                "preview",
-                context.getString(R.string.widget_dua_sample),
-                context.getString(R.string.widget_dua_sample_source),
-            )
+            // Never a made-up dua: one from the app's own file.
+            val sample = exampleDua()
             val pictures = mapOf(
                 "now" to (data(Prayer.ASR, 72).now(170f, 170f) to 170),
                 "prayers" to (data(Prayer.DHUHR, 20).prayers(340f, 170f) to 340),

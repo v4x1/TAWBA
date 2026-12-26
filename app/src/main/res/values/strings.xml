@@ -128,7 +128,8 @@
     <string name="notify_tomorrow">Tomorrow is %1$s</string>
     <string name="notify_today">Today is %1$s</string>
     <string name="notify_expected">Expected date. Months are confirmed by moon sighting.</string>
-    <string name="notify_jumuah">A blessed Friday. Get ready for the Jumu’ah prayer.</string>
+    <string name="notify_jumuah_title">Jumu’ah in %1$s minutes</string>
+    <string name="notify_jumuah">The prayer is at %1$s. Get ready for it.</string>
     <string name="notify_adhkar">Time for your adhkar.</string>
     <string name="notify_fast">Tomorrow is a day of voluntary fasting, if you wish.</string>
     <string name="notify_shawwal">You may fast six days of Shawwal. It is recommended, not required.</string>
@@ -319,8 +320,6 @@
     <string name="widget_dua_small">No dua is short enough for this widget</string>
     <string name="widget_no_dua">No duas yet</string>
     <string name="widget_event_today">%1$s today</string>
-    <string name="widget_dua_sample">Your dua appears here</string>
-    <string name="widget_dua_sample_source">Source</string>
     <plurals name="widget_event_in">
         <item quantity="one">%1$s in %2$s day</item>
         <item quantity="other">%1$s in %2$s days</item>

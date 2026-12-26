@@ -112,7 +112,8 @@
     <string name="notify_tomorrow">Demain : %1$s</string>
     <string name="notify_today">Aujourd’hui : %1$s</string>
     <string name="notify_expected">Date prévue. Les mois sont confirmés par l’observation de la lune.</string>
-    <string name="notify_jumuah">Bon vendredi. Préparez-vous pour la prière de Joumoua.</string>
+    <string name="notify_jumuah_title">Joumoua dans %1$s minutes</string>
+    <string name="notify_jumuah">La prière est à %1$s. Préparez-vous.</string>
     <string name="notify_adhkar">C’est le moment de vos adhkar.</string>
     <string name="notify_fast">Demain est un jour de jeûne surérogatoire, si vous le souhaitez.</string>
     <string name="notify_shawwal">Vous pouvez jeûner six jours de Chawwal. C’est recommandé, pas obligatoire.</string>
@@ -274,8 +275,6 @@
     <string name="widget_dua_small">Aucune invocation n’est assez courte pour ce widget</string>
     <string name="widget_no_dua">Pas encore d’invocations</string>
     <string name="widget_event_today">%1$s aujourd’hui</string>
-    <string name="widget_dua_sample">Votre invocation s’affiche ici</string>
-    <string name="widget_dua_sample_source">Source</string>
     <plurals name="widget_event_in">
         <item quantity="one">%1$s dans %2$s jour</item>
         <item quantity="other">%1$s dans %2$s jours</item>

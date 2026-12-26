@@ -28,6 +28,9 @@ data class ReminderSettings(
     }
 }
 
+/** How long before Dhuhr the Friday reminder comes. */
+const val JUMUAH_LEAD_SECONDS = 3600L
+
 enum class ReminderKind {
     PRAYER, EVENT_TOMORROW, EVENT_TODAY, JUMUAH, MORNING_ADHKAR, EVENING_ADHKAR, FAST_TOMORROW,
     SHAWWAL_SIX, ZAKAT_AL_FITR, TAKBIR,
@@ -85,7 +88,7 @@ object AlarmPlanner {
                 .filter { reminders.alert(it) != Alert.OFF }
                 .forEach { add(PlannedAlarm(times.at(it), ReminderKind.PRAYER, date, prayer = it)) }
             if (reminders.jumuah && date.dayOfWeek == DayOfWeek.FRIDAY) {
-                add(PlannedAlarm(times.at(Prayer.DHUHR).minusSeconds(3600), ReminderKind.JUMUAH, date))
+                add(PlannedAlarm(times.at(Prayer.DHUHR).minusSeconds(JUMUAH_LEAD_SECONDS), ReminderKind.JUMUAH, date))
             }
             if (reminders.morningAdhkar) {
                 add(PlannedAlarm(times.at(Prayer.FAJR).plusSeconds(1800), ReminderKind.MORNING_ADHKAR, date))

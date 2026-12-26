@@ -8,6 +8,8 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.domain.Alert
+import com.v4x1.tawba.data.ClockFormat
+import com.v4x1.tawba.domain.JUMUAH_LEAD_SECONDS
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.ReminderKind
 import com.v4x1.tawba.ui.eventName
@@ -15,6 +17,7 @@ import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.use24Hour
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -67,10 +70,7 @@ class AlarmReceiver : BroadcastReceiver() {
             val place = places.active.first() ?: return
             val zone = runCatching { ZoneId.of(place.zoneId) }.getOrDefault(ZoneId.systemDefault())
             val friday = at.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
-            val use24 = use24Hour(context, current.clockFormat)
-            val time = DateTimeFormatter
-                .ofPattern(if (use24) "HH:mm" else "h:mm a", localized.resources.configuration.locales[0])
-                .format(at.atZone(zone))
+            val time = clockTime(context, localized, current.clockFormat, at, zone)
             val name = localized.getString(prayerName(prayer, friday))
             val title = localized.getString(R.string.notify_prayer_title, name, time)
             val text = localized.getString(
@@ -90,13 +90,27 @@ class AlarmReceiver : BroadcastReceiver() {
         }
 
         val event = intent.getStringExtra(EXTRA_EVENT)?.let(::eventName)?.let(localized::getString)
+        if (kind == ReminderKind.JUMUAH) {
+            val place = places.active.first() ?: return
+            val zone = runCatching { ZoneId.of(place.zoneId) }.getOrDefault(ZoneId.systemDefault())
+            val prayerAt = at.plusSeconds(JUMUAH_LEAD_SECONDS)
+            // What is left now: the alarm may come a little late.
+            val minutes = (Duration.between(Instant.now(), prayerAt).seconds + 30) / 60
+            if (minutes <= 0) return
+            val title = localized.getString(R.string.notify_jumuah_title, minutes.toString())
+            val text = localized.getString(
+                R.string.notify_jumuah,
+                clockTime(context, localized, current.clockFormat, prayerAt, zone),
+            )
+            context.post(id, localized.baseNotification(Channels.EVENTS, title, text).build())
+            return
+        }
+
         val (title, text) = when (kind) {
             ReminderKind.EVENT_TOMORROW -> localized.getString(R.string.notify_tomorrow, event ?: return) to
                 localized.getString(R.string.notify_expected)
             ReminderKind.EVENT_TODAY -> localized.getString(R.string.notify_today, event ?: return) to
                 localized.getString(R.string.notify_expected)
-            ReminderKind.JUMUAH -> localized.getString(R.string.arabic_jumuah) to
-                localized.getString(R.string.notify_jumuah)
             ReminderKind.MORNING_ADHKAR -> localized.getString(R.string.category_morning) to
                 localized.getString(R.string.notify_adhkar)
             ReminderKind.EVENING_ADHKAR -> localized.getString(R.string.category_evening) to
@@ -109,10 +123,20 @@ class AlarmReceiver : BroadcastReceiver() {
                 localized.getString(R.string.zakat_text)
             ReminderKind.TAKBIR -> localized.getString(R.string.takbir_title) to
                 localized.getString(R.string.takbir_text)
-            ReminderKind.PRAYER -> return
+            ReminderKind.PRAYER, ReminderKind.JUMUAH -> return
         }
         context.post(id, localized.baseNotification(Channels.EVENTS, title, text).build())
     }
+
+    private fun clockTime(
+        context: Context,
+        localized: Context,
+        format: ClockFormat,
+        at: Instant,
+        zone: ZoneId,
+    ): String = DateTimeFormatter
+        .ofPattern(if (use24Hour(context, format)) "HH:mm" else "h:mm a", localized.resources.configuration.locales[0])
+        .format(at.atZone(zone))
 }
 
 /** Alarms are lost on reboot and must be recalculated after a time or app change. */

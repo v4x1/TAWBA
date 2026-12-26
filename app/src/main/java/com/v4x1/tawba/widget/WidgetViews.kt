@@ -242,11 +242,16 @@ fun WidgetData.sunPath(widthDp: Float, heightDp: Float): RemoteViews {
  * shown whole. Null if there is none.
  */
 fun WidgetData.chooseDua(duas: List<Dua>, sizes: List<Pair<Float, Float>>, taps: Int): Dua? {
-    val cards = sizes.map { card(context, WidgetKind.DUA, sky, it.first, it.second) }
-    val fitting = duas.filter { dua -> cards.all { it.fits(dua) } }
+    val fitting = fittingDuas(duas, sizes)
     if (fitting.isEmpty()) return null
     val date = now.atZone(zoneOf(place)).toLocalDate()
     return fitting[DailyDua.index(fitting.size, date.toEpochDay(), taps)]
+}
+
+/** The duas that can be shown whole on a widget of each of these sizes. */
+fun WidgetData.fittingDuas(duas: List<Dua>, sizes: List<Pair<Float, Float>>): List<Dua> {
+    val cards = sizes.map { card(context, WidgetKind.DUA, sky, it.first, it.second) }
+    return duas.filter { dua -> cards.all { it.fits(dua) } }
 }
 
 /** [any] tells an empty file from a widget too small for every dua. */
