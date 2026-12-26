@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.4.5 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.4.6 beta</strong> · Free
 </p>
 
 <p align="center">

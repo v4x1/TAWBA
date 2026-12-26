@@ -30,6 +30,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: The README shows this version
+        run: |
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          grep -qF "<strong>$VERSION beta</strong>" README.md && grep -qF "| **$VERSION beta** (latest) |" README.md ||
+            { echo "README.md does not show $VERSION at the top and in the versions table"; exit 1; }
+
       - name: Unit tests and test APK
         run: |
           set -o pipefail
