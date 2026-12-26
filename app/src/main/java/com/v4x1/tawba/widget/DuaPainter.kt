@@ -10,8 +10,11 @@ data class DuaContent(
     val rtl: Boolean,
 )
 
-/** The sizes, in design units, a dua may be written at: as large as fits and always easy to read; a longer dua is left out. */
-private val SIZES = (32 downTo 17).map { it.toFloat() }
+/** The sizes, in design units, a dua may be written at: as large as fits, and never small. */
+private val SIZES = (32 downTo 22).map { it.toFloat() }
+
+/** A dua that takes more lines than this is left out, never cut. */
+private const val MAX_LINES = 3
 
 /** At most two lines under the dua. */
 private fun Card.sourceLayout(source: String): StaticLayout {
@@ -29,7 +32,7 @@ private fun Card.duaLayout(dua: String, sourceHeight: Int): StaticLayout? {
     val room = width - 36 * unit
     val tall = height - sourceHeight - 28 * unit
     return SIZES.firstNotNullOfOrNull { size ->
-        paragraph(dua, paint(amiri, size), room, rtl = true).takeIf { it.height <= tall }
+        paragraph(dua, paint(amiri, size), room, rtl = true).takeIf { it.lineCount <= MAX_LINES && it.height <= tall }
     }
 }
 

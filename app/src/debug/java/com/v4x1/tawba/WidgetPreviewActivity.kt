@@ -139,6 +139,7 @@ class WidgetPreviewActivity : AppCompatActivity() {
         // The hardest case: the longest dua that the widget still shows.
         val fitting = data.fittingDuas(duas.duas, listOf(360f to 176f))
         Log.i("TawbaDua", "${fitting.size} of ${duas.duas.size} duas fit a 360 by 176 widget")
+        (duas.duas - fitting.toSet()).forEach { Log.i("TawbaDua", "left out: ${it.id}") }
         grid.put(data.dua(0, fitting.maxByOrNull { it.arabic.length }, true, 360f, 176f), 360, 176)
         grid.put(data.hijri(170f, 170f), 170, 170)
     }

@@ -103,7 +103,7 @@ The download button at the top of this page always gives the latest version. It 
 
 ### New in 0.4.6
 
-- 140 duas from the Quran and the Sunni hadith books, each with who said or taught it and where it is written ([list](licenses/DUAS.md))
+- 120 duas of three lines at most, from the Quran and the Sunni hadith books, each with who said or taught it and where it is written ([list](licenses/DUAS.md))
 - Dua widget: tap anywhere for another dua; the button is gone
 - Friday reminder: says how long until Jumu’ah, without a greeting
 
