@@ -17,7 +17,7 @@ private val SIZES = (32 downTo 13).map { it.toFloat() }
 
 /** At most two lines under the dua. */
 private fun Card.sourceLayout(source: String): StaticLayout {
-    var size = 13f
+    var size = 14f
     var layout = paragraph(source, paint(arabic, size), width - 36 * unit, rtl = true)
     while (layout.lineCount > 2 && size > 9f) {
         size -= 1f
