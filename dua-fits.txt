@@ -1,0 +1,4 @@
+--------- beginning of main
+12-26 16:20:24.043  4279  4279 I TawbaDua: 120 of 120 duas fit a 360 by 176 widget
+12-26 16:20:29.829  4334  4334 I TawbaDua: 120 of 120 duas fit a 360 by 176 widget
+12-26 16:20:35.586  4390  4390 I TawbaDua: 120 of 120 duas fit a 360 by 176 widget

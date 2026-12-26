@@ -1,0 +1,42 @@
+  bash arg: -p
+  bash arg: com.v4x1.tawba
+  bash arg: -s
+  bash arg: 11
+  bash arg: --throttle
+  bash arg: 150
+  bash arg: --pct-syskeys
+  bash arg: 0
+  bash arg: --pct-appswitch
+  bash arg: 0
+  bash arg: 700
+args: [-p, com.v4x1.tawba, -s, 11, --throttle, 150, --pct-syskeys, 0, --pct-appswitch, 0, 700]
+ arg: "-p"
+ arg: "com.v4x1.tawba"
+ arg: "-s"
+ arg: "11"
+ arg: "--throttle"
+ arg: "150"
+ arg: "--pct-syskeys"
+ arg: "0"
+ arg: "--pct-appswitch"
+ arg: "0"
+ arg: "700"
+data="com.v4x1.tawba"
+data="11"
+arg="--throttle" mCurArgData="null" mNextArg=5 argwas="--throttle" nextarg="150"
+data="150"
+arg="--pct-syskeys" mCurArgData="null" mNextArg=7 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=9 argwas="--pct-appswitch" nextarg="0"
+data="0"
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+    // Injection Failed
+Events injected: 700
+## Network stats: elapsed time=22592ms (0ms mobile, 0ms wifi, 22592ms not connected)
