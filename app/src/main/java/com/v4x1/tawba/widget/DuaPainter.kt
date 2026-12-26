@@ -10,8 +10,8 @@ data class DuaContent(
     val rtl: Boolean,
 )
 
-/** The sizes, in design units, a dua may be written at: as large as fits, never unreadably small. */
-private val SIZES = (32 downTo 13).map { it.toFloat() }
+/** The sizes, in design units, a dua may be written at: as large as fits and always easy to read; a longer dua is left out. */
+private val SIZES = (32 downTo 17).map { it.toFloat() }
 
 /** At most two lines under the dua. */
 private fun Card.sourceLayout(source: String): StaticLayout {
