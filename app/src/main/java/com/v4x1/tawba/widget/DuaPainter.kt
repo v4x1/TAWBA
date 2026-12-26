@@ -56,7 +56,7 @@ fun Card.drawDua(content: DuaContent) {
 /** A round arrow on a faint disc. The whole card answers a tap, this shows that it does. */
 private fun Card.reload(x: Float, y: Float) {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    paint.color = faded(0x2E)
+    paint.color = faded(0.18f)
     canvas.drawCircle(x, y, 14 * unit, paint)
 
     paint.color = ink
