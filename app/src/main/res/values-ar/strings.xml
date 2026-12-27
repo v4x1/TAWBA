@@ -178,19 +178,9 @@
     <string name="category_food">الطعام</string>
     <string name="category_travel">السفر</string>
     <string name="category_favourites">المفضلة</string>
-    <string name="category_mine">أذكاري</string>
     <string name="search_adhkar">ابحث في الأذكار</string>
     <string name="search_none">لا توجد نتائج.</string>
     <string name="favourites_empty">المس القلب على أي ذكر لحفظه هنا.</string>
-    <string name="mine_empty">لم تضف أي ذكر بعد.</string>
-    <string name="add_dhikr">أضف ذكرًا</string>
-    <string name="edit_dhikr">تعديل الذكر</string>
-    <string name="delete_dhikr">حذف الذكر</string>
-    <string name="delete_dhikr_text">هل تريد حذف هذا الذكر؟ لا يمكن التراجع.</string>
-    <string name="field_arabic">النص العربي</string>
-    <string name="field_translation">ترجمة أو ملاحظة (اختياري)</string>
-    <string name="field_source">المصدر (اختياري)</string>
-    <string name="field_repeat">عدد التكرار</string>
     <string name="action_save">حفظ</string>
     <string name="action_next">التالي</string>
     <string name="action_previous">السابق</string>
@@ -229,7 +219,7 @@
     <string name="size_extra_large">كبير جدًا</string>
     <string name="setting_seasonal">مظاهر المواسم (رمضان والعيد)</string>
     <string name="setting_reset">إعادة ضبط الإعدادات</string>
-    <string name="reset_text">تعود كل الإعدادات إلى قيمها الأولى. تبقى أماكنك المحفوظة وأذكارك.</string>
+    <string name="reset_text">تعود كل الإعدادات إلى قيمها الأولى. تبقى أماكنك المحفوظة ومفضلتك.</string>
     <string name="section_about">حول التطبيق</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_cities">أسماء المدن: GeoNames (geonames.org)، رخصة CC BY 4.0.</string>
@@ -289,4 +279,15 @@
     <string name="channel_countdown">العدّ التنازلي للأداة</string>
     <string name="countdown_notice_title">العدّ التنازلي للأداة يعمل</string>
     <string name="countdown_notice_text">يبقي الوقت المتبقي على الشاشة الرئيسية محدَّثاً. يمكنك إيقافه من الإعدادات.</string>
+    <string name="adhkar_start">ابدأ</string>
+    <string name="adhkar_all_done">أتممتها كلها</string>
+    <string name="about_adhkar">الأذكار: من حصن المسلم وكتب الحديث المعتمدة، وآيات القرآن من مشروع تنزيل (tanzil.net). مع كل ذكر مصدره.</string>
+    <plurals name="adhkar_count">
+        <item quantity="zero">%1$s ذكر</item>
+        <item quantity="one">ذكر واحد</item>
+        <item quantity="two">ذكران</item>
+        <item quantity="few">%1$s أذكار</item>
+        <item quantity="many">%1$s ذكرًا</item>
+        <item quantity="other">%1$s ذكر</item>
+    </plurals>
 </resources>

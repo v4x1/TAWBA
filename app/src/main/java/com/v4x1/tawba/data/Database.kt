@@ -50,7 +50,7 @@ interface PlaceDao {
     suspend fun clear()
 }
 
-/** A dhikr the user wrote. It is kept apart from the ones that come with the app. */
+/** A dhikr the user wrote in an older version. No longer shown, but not deleted by an update. */
 @Entity(tableName = "user_adhkar")
 data class UserDhikrEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -65,15 +65,6 @@ data class FavouriteEntity(@PrimaryKey val dhikrId: String)
 
 @Dao
 interface AdhkarDao {
-    @Query("SELECT * FROM user_adhkar ORDER BY id")
-    fun own(): Flow<List<UserDhikrEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun save(dhikr: UserDhikrEntity): Long
-
-    @Query("DELETE FROM user_adhkar WHERE id = :id")
-    suspend fun deleteOwn(id: Long)
-
     @Query("SELECT dhikrId FROM favourites")
     fun favourites(): Flow<List<String>>
 

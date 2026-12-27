@@ -195,19 +195,9 @@
     <string name="category_food">Food</string>
     <string name="category_travel">Travel</string>
     <string name="category_favourites">Favourites</string>
-    <string name="category_mine">My adhkar</string>
     <string name="search_adhkar">Search adhkar</string>
     <string name="search_none">Nothing found.</string>
     <string name="favourites_empty">Tap the heart on a dhikr to keep it here.</string>
-    <string name="mine_empty">You have not added any dhikr yet.</string>
-    <string name="add_dhikr">Add your own dhikr</string>
-    <string name="edit_dhikr">Edit dhikr</string>
-    <string name="delete_dhikr">Delete dhikr</string>
-    <string name="delete_dhikr_text">Delete this dhikr? This cannot be undone.</string>
-    <string name="field_arabic">Arabic text</string>
-    <string name="field_translation">Translation or note (optional)</string>
-    <string name="field_source">Source (optional)</string>
-    <string name="field_repeat">Times to repeat</string>
     <string name="action_save">Save</string>
     <string name="action_next">Next</string>
     <string name="action_previous">Previous</string>
@@ -240,7 +230,6 @@
     <string name="arabic_category_food" translatable="false">الطعام</string>
     <string name="arabic_category_travel" translatable="false">السفر</string>
     <string name="arabic_category_favourites" translatable="false">المفضلة</string>
-    <string name="arabic_category_mine" translatable="false">أذكاري</string>
     <string name="arabic_event_new_year" translatable="false">رأس السنة الهجرية</string>
     <string name="arabic_event_tasua" translatable="false">تاسوعاء</string>
     <string name="arabic_event_ashura" translatable="false">عاشوراء</string>
@@ -272,7 +261,7 @@
     <string name="size_extra_large">Extra large</string>
     <string name="setting_seasonal">Seasonal themes (Ramadan, Eid)</string>
     <string name="setting_reset">Reset all settings</string>
-    <string name="reset_text">All settings go back to their first values. Your saved places and your own adhkar are kept.</string>
+    <string name="reset_text">All settings go back to their first values. Your saved places and favourites are kept.</string>
     <string name="section_about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_cities">City names: GeoNames (geonames.org), CC BY 4.0.</string>
@@ -330,4 +319,11 @@
     <string name="channel_countdown">Widget countdown</string>
     <string name="countdown_notice_title">Widget countdown is on</string>
     <string name="countdown_notice_text">Keeps the time left on your home screen up to date. You can turn this off in Settings.</string>
+    <string name="adhkar_start">Start</string>
+    <string name="adhkar_all_done">You have finished them all</string>
+    <string name="about_adhkar">Adhkar: from Hisn al-Muslim and the Sunni hadith collections, with the Quran’s verses from the Tanzil Project (tanzil.net). Each one names its source.</string>
+    <plurals name="adhkar_count">
+        <item quantity="one">%1$s dhikr</item>
+        <item quantity="other">%1$s adhkar</item>
+    </plurals>
 </resources>

@@ -47,7 +47,7 @@ class AdhkarCalendarTest {
     @Test
     fun searchIgnoresHarakatAndCase() {
         // Ordinary words, not religious text.
-        val item = Dhikr("1", "home", "كِتَابٌ", mapOf("en" to "Book"), 1, "")
+        val item = Dhikr("1", "home", "كِتَابٌ", mapOf("en" to "Book"), 1, emptyMap())
         assertEquals(listOf(item), Adhkar.search(listOf(item), "كتاب"))
         assertEquals(listOf(item), Adhkar.search(listOf(item), "BOOK"))
         assertTrue(Adhkar.search(listOf(item), "  ").isEmpty())

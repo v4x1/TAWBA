@@ -238,6 +238,7 @@ private fun AboutSection() {
             stringResource(R.string.about_times),
             stringResource(R.string.about_cities),
             stringResource(R.string.about_fonts),
+            stringResource(R.string.about_adhkar),
             stringResource(R.string.about_privacy),
         )
         lines.forEach {

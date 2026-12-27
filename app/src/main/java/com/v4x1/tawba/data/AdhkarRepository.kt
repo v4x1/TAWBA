@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The texts come only from assets/adhkar.json and from the user; the app never writes any itself. */
+/** The texts come only from assets/adhkar.json; the app never writes any itself. */
 @Singleton
 class AdhkarRepository @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -25,56 +25,32 @@ class AdhkarRepository @Inject constructor(
         }.getOrDefault(emptyList())
     }
 
-    private fun read(item: JSONObject): Dhikr {
-        val translations = when (val value = item.opt("translation")) {
-            is JSONObject -> value.keys().asSequence().associateWith { value.getString(it) }
-            is String -> mapOf("" to value)
-            else -> emptyMap()
-        }
-        return Dhikr(
-            id = item.get("id").toString(),
-            category = item.getString("category").trim().lowercase().replace(' ', '_').replace('-', '_'),
-            arabic = item.getString("arabic"),
-            translations = translations,
-            repeat = item.optInt("repeat", 1).coerceAtLeast(1),
-            source = item.optString("source"),
-        )
+    private fun read(item: JSONObject) = Dhikr(
+        id = item.get("id").toString(),
+        category = item.getString("category").trim().lowercase().replace(' ', '_').replace('-', '_'),
+        arabic = item.getString("arabic"),
+        translations = byLanguage(item.opt("translation")),
+        repeat = item.optInt("repeat", 1).coerceAtLeast(1),
+        sources = byLanguage(item.opt("source")),
+        titles = byLanguage(item.opt("title")),
+    )
+
+    /** A text by language code; a plain string is kept under the empty code. */
+    private fun byLanguage(value: Any?): Map<String, String> = when (value) {
+        is JSONObject -> value.keys().asSequence().associateWith { value.getString(it) }
+        is String -> mapOf("" to value)
+        else -> emptyMap()
     }
 
     fun builtIn(): List<Dhikr> = bundled
 
-    val own = dao.own().map { list ->
-        list.map {
-            Dhikr(
-                id = "own-${it.id}",
-                category = MINE,
-                arabic = it.arabic,
-                translations = if (it.translation.isEmpty()) emptyMap() else mapOf("" to it.translation),
-                repeat = it.repeatCount,
-                source = it.source,
-                ownId = it.id,
-            )
-        }
-    }
-
     val favourites = dao.favourites().map { it.toSet() }
-
-    suspend fun save(ownId: Long?, arabic: String, translation: String, repeat: Int, source: String) {
-        dao.save(UserDhikrEntity(ownId ?: 0, arabic, translation, repeat.coerceIn(1, 1000), source))
-    }
-
-    suspend fun delete(dhikr: Dhikr) {
-        val id = dhikr.ownId ?: return
-        dao.removeFavourite(dhikr.id)
-        dao.deleteOwn(id)
-    }
 
     suspend fun setFavourite(id: String, favourite: Boolean) {
         if (favourite) dao.addFavourite(FavouriteEntity(id)) else dao.removeFavourite(id)
     }
 
     companion object {
-        const val MINE = "mine"
         const val FAVOURITES = "favourites"
     }
 }
