@@ -56,21 +56,37 @@ class WidgetUpdater @Inject constructor(
         val refresh = refresh(0)
         // The moment a prayer time comes, also when the screen is off.
         val atPrayer = refresh(1)
+        // In case the countdown service is stopped by the phone.
+        val watch = refresh(2)
         val placed = WidgetKind.entries
             .associateWith { manager.getAppWidgetIds(ComponentName(context, it.provider)) }
             .filterValues { it.isNotEmpty() }
         if (placed.isEmpty()) {
             alarms.cancel(refresh)
             alarms.cancel(atPrayer)
+            alarms.cancel(watch)
+            CountdownService.stop(context)
             return@withLock
         }
 
+        val place = places.active.first()
+        val current = settings.settings.first()
+        val counting = place != null && current.widgetAppFont &&
+            placed.keys.any { it == WidgetKind.NOW || it == WidgetKind.PRAYERS }
+        if (!counting) {
+            CountdownService.stop(context)
+        } else if (!CountdownService.running) {
+            // Refused in some background moments; the alarm below then tries again.
+            CountdownService.start(context)
+        }
         val data = WidgetData(
             ContextCompat.getContextForLanguage(context),
-            places.active.first(),
-            settings.settings.first(),
+            place,
+            current,
             clock.instant(),
             events.events,
+            // Until the service runs, the home screen counts, so that nothing stands still.
+            appFont = counting && CountdownService.running,
         )
         placed.forEach { (kind, ids) ->
             // One widget that cannot be drawn must not stop the others.
@@ -90,6 +106,23 @@ class WidgetUpdater @Inject constructor(
             } catch (_: SecurityException) {
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, atPrayer)
             }
+        }
+
+        if (counting) {
+            // Five seconds after the next minute. While the service runs it moves this on every
+            // minute, so it only goes off when the service is gone, and then starts it again.
+            val late = (clock.millis() / 60_000 + 1) * 60_000 + 5_000
+            try {
+                if (exact) {
+                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC, late, watch)
+                } else {
+                    alarms.set(AlarmManager.RTC, late, watch)
+                }
+            } catch (_: SecurityException) {
+                alarms.set(AlarmManager.RTC, late, watch)
+            }
+        } else {
+            alarms.cancel(watch)
         }
 
         val next: Instant = placed.keys.mapNotNull { data.changesAt(it) }.minOrNull() ?: return@withLock

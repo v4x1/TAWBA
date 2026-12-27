@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.4.7 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.4.8 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -89,7 +89,8 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.4.7 beta** (latest) | 11 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.7/Tawba-0.4.7.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.7) |
+| **0.4.8 beta** (latest) | 12 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.8/Tawba-0.4.8.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.8) |
+| 0.4.7 beta | 11 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.7/Tawba-0.4.7.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.7) |
 | 0.4.6 beta | 10 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.6/Tawba-0.4.6.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.6) |
 | 0.4.5 beta | 9 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.5/Tawba-0.4.5.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.5) |
 | 0.4.4 beta | 8 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.4/Tawba-0.4.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.4) |
@@ -101,6 +102,12 @@ See [Your files](#your-files).
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.4.8
+
+- Widgets: the countdowns are in the app’s number font again (hours and minutes). A small service redraws them every minute and when the screen comes on; Android shows a quiet notification for it
+- Settings → Home screen widgets: turn that off to get the live countdown with seconds in the phone’s font, without the notification
+- Some phones close apps to save battery. If the countdown stops moving there, set Tawba’s battery use to “Unrestricted”
 
 ### New in 0.4.7
 

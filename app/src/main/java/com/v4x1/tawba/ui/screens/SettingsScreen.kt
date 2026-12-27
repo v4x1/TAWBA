@@ -116,6 +116,17 @@ fun SettingsScreen(
             }
         }
 
+        SettingsSection(R.string.section_widgets) {
+            SwitchRow(stringResource(R.string.setting_widget_font), settings.widgetAppFont) { on ->
+                viewModel.update { setWidgetAppFont(on) }
+            }
+            Text(
+                stringResource(R.string.setting_widget_font_about),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp),
+            )
+        }
+
         AboutSection()
         ResetButton(viewModel)
 

@@ -10,6 +10,8 @@ data class NowContent(
     /** The prayer's name in French or English; null in Arabic, where one name is enough. */
     val name: String?,
     val arabicName: String,
+    /** Hours and minutes to the next prayer; null where the home screen counts them itself. */
+    val countdown: String?,
     val until: String,
     val progress: Float,
     val description: String,
@@ -22,7 +24,7 @@ data class NowContent(
 data class TimerSlot(val textSize: Float, val margin: Float, val top: Float, val edge: Float = 0f)
 
 /**
- * The timer is written by the home screen, which cannot use the app's font. It is one text, and no
+ * A live timer is written by the home screen, which cannot use the app's font. It is one text, and no
  * part of it is hidden, because the widths of a phone's digits cannot be known.
  */
 internal const val TIMER_FONT = "sans-serif-medium"
@@ -48,6 +50,7 @@ fun Card.drawNow(content: NowContent): TimerSlot {
     }
 
     val slot = timer(rtl)
+    content.countdown?.let { countdown(it, rtl) }
 
     val small = paint(if (rtl) arabic else kufi, if (rtl) 15.5f else 14.5f, startAlign).fit(content.until, inside)
     canvas.drawText(content.until, start, height - 36 * unit, small)
@@ -83,4 +86,17 @@ private fun Card.timer(rtl: Boolean): TimerSlot {
     val baseline = height / 2f + zero.height() / 2f
     val edge = if (rtl) width - 18 * unit else 18 * unit
     return TimerSlot(paint.textSize, 0f, baseline + paint.fontMetrics.ascent, edge)
+}
+
+/** The large hours and minutes, in the app's figures. */
+private fun Card.countdown(text: String, rtl: Boolean) {
+    val paint = figurePaint(42f)
+    val figures = Card.Figures(paint, text)
+    val room = width - 36 * unit
+    if (figures.width > room) paint.textSize *= room / figures.width
+
+    val zero = Rect()
+    paint.getTextBounds("0", 0, 1, zero)
+    val left = if (rtl) width - 18 * unit - figures.width else 18 * unit - figures.spare
+    figures.draw(canvas, left, height / 2f + zero.height() / 2f)
 }

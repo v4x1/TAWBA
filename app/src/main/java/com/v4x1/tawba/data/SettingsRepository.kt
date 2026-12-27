@@ -54,6 +54,8 @@ data class AppSettings(
     val soundEffects: Boolean = true,
     val arabicTextSize: ArabicTextSize = ArabicTextSize.LARGE,
     val seasonalThemes: Boolean = true,
+    /** The widgets' countdown in the app's font, which a small service has to keep redrawing. */
+    val widgetAppFont: Boolean = true,
     val tasbih: TasbihState = TasbihState(),
 )
 
@@ -62,6 +64,7 @@ private object Keys {
     val sounds = booleanPreferencesKey("sound_effects")
     val arabicSize = stringPreferencesKey("arabic_text_size")
     val seasonal = booleanPreferencesKey("seasonal_themes")
+    val widgetAppFont = booleanPreferencesKey("widget_app_font")
     val onboarded = booleanPreferencesKey("onboarded")
     val tasbihCount = intPreferencesKey("tasbih_count")
     val tasbihDhikr = stringPreferencesKey("tasbih_dhikr")
@@ -115,6 +118,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         soundEffects = p[Keys.sounds] ?: true,
         arabicTextSize = p[Keys.arabicSize].toEnum(ArabicTextSize.LARGE),
         seasonalThemes = p[Keys.seasonal] ?: true,
+        widgetAppFont = p[Keys.widgetAppFont] ?: true,
         tasbih = TasbihState(
             count = (p[Keys.tasbihCount] ?: 0).coerceIn(0, Tasbih.ROUND),
             dhikrId = p[Keys.tasbihDhikr].orEmpty(),
@@ -192,6 +196,8 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setArabicTextSize(size: ArabicTextSize) = edit { it[Keys.arabicSize] = size.name }
 
     suspend fun setSeasonalThemes(on: Boolean) = edit { it[Keys.seasonal] = on }
+
+    suspend fun setWidgetAppFont(on: Boolean) = edit { it[Keys.widgetAppFont] = on }
 
     val onboarded: Flow<Boolean> get() = context.settingsStore.data.map { it[Keys.onboarded] ?: false }
 

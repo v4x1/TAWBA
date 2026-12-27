@@ -17,6 +17,8 @@ data class PrayerColumn(
 data class PrayersContent(
     /** City and Hijri date. */
     val title: String,
+    /** "Asr in 1:12"; null where the home screen counts it itself. */
+    val next: String?,
     val columns: List<PrayerColumn>,
     val rtl: Boolean,
 )
@@ -30,9 +32,13 @@ fun Card.drawPrayers(content: PrayersContent): TimerSlot {
     val shift = (height - designHeight * unit) / 2
     fun y(design: Float) = design * unit + shift
 
-    // The next prayer and its countdown are written live, on the other side of this line.
-    val next = paint(Typeface.create(TIMER_FONT, Typeface.NORMAL), 15f)
-    val slot = TimerSlot(next.textSize, pad, 32 * unit + next.fontMetrics.ascent)
+    // The next prayer and its countdown go on the other side of this line.
+    val timer = paint(Typeface.create(TIMER_FONT, Typeface.NORMAL), 15f)
+    val slot = TimerSlot(timer.textSize, pad, 32 * unit + timer.fontMetrics.ascent)
+    content.next?.let { text ->
+        val next = paint(face, 15f, if (rtl) Paint.Align.LEFT else Paint.Align.RIGHT).fit(text, (width - 2 * pad) * 0.46f)
+        canvas.drawText(text, if (rtl) pad else width - pad, 32 * unit, next)
+    }
     val title = paint(face, 15f, if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT)
         .fit(content.title, (width - 2 * pad) * 0.5f)
     canvas.drawText(content.title, if (rtl) width - pad else pad, 32 * unit, title)

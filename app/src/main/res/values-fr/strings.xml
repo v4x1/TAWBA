@@ -279,4 +279,10 @@
         <item quantity="one">%1$s dans %2$s jour</item>
         <item quantity="other">%1$s dans %2$s jours</item>
     </plurals>
+    <string name="section_widgets">Widgets de l’écran d’accueil</string>
+    <string name="setting_widget_font">Compte à rebours dans la police de l’application</string>
+    <string name="setting_widget_font_about">Affiche une notification discrète tant qu’un widget à compte à rebours est sur l’écran d’accueil. Désactivez pour un compte à rebours avec les secondes, dans la police du téléphone, sans notification.</string>
+    <string name="channel_countdown">Compte à rebours du widget</string>
+    <string name="countdown_notice_title">Compte à rebours du widget actif</string>
+    <string name="countdown_notice_text">Garde à jour le temps restant sur l’écran d’accueil. Vous pouvez le désactiver dans les réglages.</string>
 </resources>

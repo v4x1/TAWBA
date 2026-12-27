@@ -109,6 +109,24 @@ adb exec-out screencap -p > "$OUT/widget-home-2.png"
 # The countdown is redrawn by an alarm every minute: more than two minutes later it must have moved.
 sleep 130
 adb exec-out screencap -p > "$OUT/widget-home-2-minutes-later.png"
+# The service that redraws the countdown, and its quiet notification.
+adb shell dumpsys activity services $PKG > "$OUT/countdown-service.txt"
+# It must be right again as soon as the screen comes back on.
+adb shell input keyevent KEYCODE_SLEEP
+sleep 150
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+sleep 2
+adb exec-out screencap -p > "$OUT/widget-home-after-sleep.png"
+adb shell cmd statusbar expand-notifications
+sleep 2
+adb exec-out screencap -p > "$OUT/countdown-notification.png"
+adb shell cmd statusbar collapse
+# Killed by the phone: it must come back.
+adb shell run-as $PKG sh -c 'kill $(pidof com.v4x1.tawba)'
+sleep 100
+adb shell dumpsys activity services $PKG > "$OUT/countdown-service-after-kill.txt"
+adb exec-out screencap -p > "$OUT/widget-home-after-kill.png"
 # A few seconds later, to see that the seconds move, and after a tap on the dua.
 adb shell input swipe 900 1200 100 1200 200
 sleep 3

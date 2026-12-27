@@ -28,6 +28,7 @@ import com.v4x1.tawba.domain.SunPath
 import com.v4x1.tawba.notifications.openAppIntent
 import com.v4x1.tawba.ui.arabicEventName
 import com.v4x1.tawba.ui.arabicPrayerName
+import com.v4x1.tawba.ui.countdown
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.prayerName
@@ -107,6 +108,11 @@ class WidgetData(
     val settings: AppSettings,
     val now: Instant,
     val events: List<IslamicEvent>,
+    /**
+     * Draws the countdowns into the pictures, in the app's font. Only right while something
+     * redraws them every minute; otherwise the home screen has to count them itself.
+     */
+    val appFont: Boolean = true,
 ) {
     val day = widgetDay(context, place, settings, now)
     val rtl = context.resources.configuration.locales[0].language == "ar"
@@ -123,7 +129,7 @@ class WidgetData(
         val lastHour = period?.nextAt?.minusSeconds(3600)?.plusMillis(100)?.takeIf { it.isAfter(now) }
         fun sooner(at: Instant) = lastHour?.let { minOf(at, it) } ?: at
         return when (kind) {
-            // The countdowns count by themselves; only the rest of the picture is redrawn.
+            // Live countdowns count by themselves, and CountdownService redraws the others.
             WidgetKind.NOW -> period?.let { sooner(minOf(it.nextColor(now), now.plus(Duration.ofMinutes(5)))) }
             WidgetKind.PRAYERS -> period?.let { sooner(minOf(it.nextColor(now), midnight)) }
             // The sun moves along its line.
@@ -169,6 +175,11 @@ private fun WidgetData.noPlace(kind: WidgetKind, widthDp: Float, heightDp: Float
     card.message(text)
     return context.picture(card, text)
 }
+
+/** Hours and minutes to [until], cut off like the app's own countdown ("0:14"). */
+private fun WidgetData.left(until: Instant): String =
+    // Half a second on, so that a redraw right on a minute does not keep the old one.
+    countdown(now.plusMillis(500), until).first
 
 /**
  * Lays a countdown over a picture. The home screen counts it by itself, every second, so it cannot
@@ -236,11 +247,13 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
         NowContent(
             name = name.takeUnless { rtl },
             arabicName = day.arabicName(current, period.startedAt),
+            countdown = if (appFont) left(period.nextAt) else null,
             until = until,
             progress = period.progress(now),
             description = description,
         ),
     )
+    if (appFont) return context.picture(card, "${left(period.nextAt)}. $description")
     return live(R.layout.widget_now, card, widthDp, period.nextAt, "%s", slot, description)
 }
 
@@ -252,8 +265,10 @@ fun WidgetData.prayers(widthDp: Float, heightDp: Float): RemoteViews {
     val moment = day.moment
     val hijri = Hijri.of(day.today.date, settings.hijriAdjustment)
     val months = context.resources.getStringArray(R.array.hijri_months)
+    val next = day.name(moment.next, moment.nextAt)
     val content = PrayersContent(
         title = "${day.place.displayName(day.language)} · ${hijri.day} ${months[(hijri.month - 1).coerceIn(0, 11)]}",
+        next = if (appFont) context.getString(R.string.widget_in, next, left(moment.nextAt)) else null,
         columns = FIVE.map { prayer ->
             val at = day.today.at(prayer)
             PrayerColumn(
@@ -267,8 +282,8 @@ fun WidgetData.prayers(widthDp: Float, heightDp: Float): RemoteViews {
     )
     val slot = card.drawPrayers(content)
     val spoken = content.columns.joinToString(". ") { "${it.name ?: it.arabicName} ${it.time}" }
-    val next = day.name(moment.next, moment.nextAt)
     val description = "${content.title}. $next ${day.time(moment.nextAt)}. $spoken"
+    if (appFont) return context.picture(card, description)
     val label = context.getString(R.string.widget_in, next, "%s")
     return live(R.layout.widget_prayers, card, widthDp, moment.nextAt, label, slot, description)
 }

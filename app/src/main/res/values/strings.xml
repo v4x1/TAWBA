@@ -324,4 +324,10 @@
         <item quantity="one">%1$s in %2$s day</item>
         <item quantity="other">%1$s in %2$s days</item>
     </plurals>
+    <string name="section_widgets">Home screen widgets</string>
+    <string name="setting_widget_font">Countdown in the app’s font</string>
+    <string name="setting_widget_font_about">Shows a quiet notification while a countdown widget is on your home screen. Turn off for a countdown with seconds in the phone’s own font, without the notification.</string>
+    <string name="channel_countdown">Widget countdown</string>
+    <string name="countdown_notice_title">Widget countdown is on</string>
+    <string name="countdown_notice_text">Keeps the time left on your home screen up to date. You can turn this off in Settings.</string>
 </resources>
