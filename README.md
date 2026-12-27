@@ -108,6 +108,7 @@ The download button at the top of this page always gives the latest version. It 
 
 - The app starts in Arabic, whatever the phone’s language; English and French are in Settings
 - One language on each screen and widget: no more Arabic names beside the English or French ones
+- In English and French, the line saying where a dua comes from and the compass letters are translated too; the duas themselves stay in Arabic
 
 ### New in 0.5.0
 
