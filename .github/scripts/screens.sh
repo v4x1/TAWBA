@@ -39,6 +39,22 @@ for tab in qibla tasbih; do
   shot ar $tab "ar-$tab" "${skip[@]}"
 done
 shot en reader/morning en-reader "${skip[@]}"
+shot ar reader/mosque ar-reader "${skip[@]}"
+shot fr reader/food fr-reader "${skip[@]}"
+# The rest of the adhkar cards, further down.
+for lang in en ar; do
+  shot $lang adhkar "$lang-adhkar-bottom" "${skip[@]}"
+  adb shell input swipe 540 1700 540 200 300
+  adb shell input swipe 540 1700 540 200 300
+  sleep 2
+  adb exec-out screencap -p > "$OUT/$lang-adhkar-bottom.png"
+done
+# The second morning dhikr is said three times: after two taps on its card, one is left.
+shot en reader/morning en-reader-counted "${skip[@]}" --es unused x
+adb shell input swipe 900 900 150 900 200
+sleep 2
+for tap in 1 2; do adb shell input tap 540 900; sleep 1; done
+adb exec-out screencap -p > "$OUT/en-reader-counted.png"
 for season in RAMADAN EID_FITR EID_ADHA; do
   shot en prayer "season-$season" "${skip[@]}" --es season $season
 done

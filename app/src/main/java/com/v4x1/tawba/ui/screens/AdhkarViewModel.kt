@@ -21,6 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -48,8 +49,8 @@ class AdhkarViewModel @Inject constructor(
     private val clock: Clock,
 ) : ViewModel() {
 
-    val state = combine(repository.own, repository.favourites) { own, favourites ->
-        AdhkarState(loading = false, all = repository.builtIn() + own, favourites = favourites)
+    val state = repository.favourites.map { favourites ->
+        AdhkarState(loading = false, all = repository.builtIn(), favourites = favourites)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AdhkarState())
 
     val settings = settingsRepository.settings
@@ -86,15 +87,5 @@ class AdhkarViewModel @Inject constructor(
 
     fun setFavourite(id: String, favourite: Boolean) {
         viewModelScope.launch { repository.setFavourite(id, favourite) }
-    }
-
-    fun save(ownId: Long?, arabic: String, translation: String, repeat: Int, source: String) {
-        viewModelScope.launch {
-            repository.save(ownId, arabic.trim(), translation.trim(), repeat, source.trim())
-        }
-    }
-
-    fun delete(dhikr: Dhikr) {
-        viewModelScope.launch { repository.delete(dhikr) }
     }
 }

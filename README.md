@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.4.8 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.5.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -73,15 +73,14 @@ The screenshots below are captured from the Android app in the project's automat
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that shows your direction and which way to turn |
 | 📿 **Tasbih** | Nine phrases, 33 times each; tap anywhere or swipe the large beads |
-| 📖 **Adhkar** | Categories, search, favourites, repeat counter and your own adhkar |
+| 📖 **Adhkar** | Morning, evening, sleep, prayer, mosque, home, food and travel adhkar, each with its source; search, favourites and a tap counter |
 | 🗓️ **Calendar** | Gregorian and Hijri month view with Islamic events |
 | 🌙 **Seasons** | Special looks for Ramadan, Eid al-Fitr and Eid al-Adha |
 | 📍 **Location** | Search for a city, or use the device’s location |
 | 🌍 **Languages** | العربية · English · Français |
 | 🔒 **Private by design** | No accounts, no ads, no tracking, no internet permission; works offline |
 
-**Still needed:** the adhkar and dua texts are obvious placeholders, and no adhan recording is included.
-See [Your files](#your-files).
+**Still needed:** no adhan recording is included. See [Your files](#your-files).
 
 <p align="center"><img src="docs/divider.webp" width="100%" alt=""></p>
 
@@ -89,7 +88,8 @@ See [Your files](#your-files).
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.4.8 beta** (latest) | 12 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.8/Tawba-0.4.8.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.8) |
+| **0.5.0 beta** (latest) | 13 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.0/Tawba-0.5.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.0) |
+| 0.4.8 beta | 12 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.8/Tawba-0.4.8.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.8) |
 | 0.4.7 beta | 11 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.7/Tawba-0.4.7.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.7) |
 | 0.4.6 beta | 10 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.6/Tawba-0.4.6.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.6) |
 | 0.4.5 beta | 9 | 2026-12-25 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.5/Tawba-0.4.5.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.5) |
@@ -102,6 +102,12 @@ See [Your files](#your-files).
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.5.0
+
+- Adhkar: a new design, with a large card that suggests what to say now, ten picture cards and a new reading screen with a round counter
+- Adhkar: 102 adhkar from Hisn al-Muslim and the Sunni hadith books, each with its source ([list](licenses/ADHKAR.md)); please have them checked by someone you trust
+- “My adhkar” is removed; favourites stay
 
 ### New in 0.4.8
 
@@ -176,15 +182,14 @@ Some parts of the app are still being developed. The Tunisian method was checked
 
 ## Your files
 
-Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar file holds obvious
-placeholders until you replace them. The tasbih phrases and the duas were copied, at the owner’s request,
-from the sources named beside each one; please have them checked by someone you trust. Where each dua
-comes from is listed in [`licenses/DUAS.md`](licenses/DUAS.md). The Quran text is from the
-[Tanzil Project](https://tanzil.net).
+Religious text comes only from the files below, in `app/src/main/assets/`. The adhkar, the tasbih phrases and
+the duas were copied, at the owner’s request, from the sources named beside each one; please have them checked
+by someone you trust. Where they come from is listed in [`licenses/ADHKAR.md`](licenses/ADHKAR.md) and
+[`licenses/DUAS.md`](licenses/DUAS.md). The Quran text is from the [Tanzil Project](https://tanzil.net).
 
 | File | Content |
 |---|---|
-| `adhkar.json` | A list of `{"id", "category", "arabic", "translation", "repeat", "source"}`. `category` is one of `morning`, `evening`, `after_prayer`, `sleep`, `waking`, `mosque`, `home`, `food`, `travel`. `translation` is a text, or `{"en": "…", "fr": "…"}`. |
+| `adhkar.json` | A list of `{"id", "category", "arabic", "repeat", "source", "translation", "title"}`; `source`, `translation` and `title` are texts by language, like `{"en": "…", "fr": "…"}`. `category` is one of `morning`, `evening`, `after_prayer`, `sleep`, `waking`, `mosque`, `home`, `food`, `travel`. |
 | `tasbih.json` | A list of `{"id", "arabic", "latin", "source"}` for the tasbih counter. |
 | `duas.json` | A list of `{"id", "arabic", "source"}` for the dua widget. A dua is never cut off: one too long for the widget is skipped. |
 | `adhan.mp3` | The adhan sound (not included; `.ogg`, `.m4a` and `.wav` also work). Without it, prayers use the phone’s notification sound. |
