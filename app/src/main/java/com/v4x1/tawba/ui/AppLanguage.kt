@@ -1,7 +1,9 @@
 package com.v4x1.tawba.ui
 
 import android.app.LocaleManager
+import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
@@ -47,5 +49,22 @@ object AppLanguage {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val manager = context.getSystemService(LocaleManager::class.java) ?: return
         if (manager.applicationLocales.isEmpty) manager.applicationLocales = LocaleList.forLanguageTags(DEFAULT)
+        keepFromBeingCleared(context)
+    }
+
+    /**
+     * On its first screen AppCompat copies its own record of the language to the system, and on a
+     * new install that record is empty: it can wipe the choice just made. It skips the copy once
+     * this component is enabled, which is how it remembers having done it.
+     */
+    private fun keepFromBeingCleared(context: Context) {
+        val holder = ComponentName(context, "androidx.appcompat.app.AppLocalesMetadataHolderService")
+        val packages = context.packageManager
+        if (packages.getComponentEnabledSetting(holder) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return
+        packages.setComponentEnabledSetting(
+            holder,
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+            PackageManager.DONT_KILL_APP,
+        )
     }
 }
