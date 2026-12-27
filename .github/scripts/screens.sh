@@ -123,9 +123,11 @@ sleep 2
 adb exec-out screencap -p > "$OUT/countdown-notification.png"
 adb shell cmd statusbar collapse
 # Killed by the phone: it must come back.
-adb shell run-as $PKG sh -c 'kill $(pidof com.v4x1.tawba)'
+adb shell pidof $PKG > "$OUT/pid-before-kill.txt"
+adb shell run-as $PKG kill "$(tr -d '\r' < "$OUT/pid-before-kill.txt")"
 sleep 100
 adb shell dumpsys activity services $PKG > "$OUT/countdown-service-after-kill.txt"
+adb shell pidof $PKG > "$OUT/pid-after-kill.txt"
 adb exec-out screencap -p > "$OUT/widget-home-after-kill.png"
 # A few seconds later, to see that the seconds move, and after a tap on the dua.
 adb shell input swipe 900 1200 100 1200 200
