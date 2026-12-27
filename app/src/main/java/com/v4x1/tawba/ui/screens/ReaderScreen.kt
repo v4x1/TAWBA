@@ -66,12 +66,12 @@ import com.v4x1.tawba.data.ArabicTextSize
 import com.v4x1.tawba.domain.Dhikr
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.theme.Amiri
-import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
+import com.v4x1.tawba.ui.theme.headingFont
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -101,8 +101,8 @@ fun ReaderScreen(
                 Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.action_back))
             }
             Text(
-                text = info?.let { stringResource(it.arabic) }.orEmpty(),
-                fontFamily = ArefRuqaa,
+                text = info?.let { stringResource(it.label) }.orEmpty(),
+                fontFamily = headingFont,
                 fontSize = 24.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier

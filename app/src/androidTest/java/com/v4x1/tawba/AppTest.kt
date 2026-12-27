@@ -1,8 +1,11 @@
 package com.v4x1.tawba
 
+import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.os.Build
+import android.os.LocaleList
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.test.assertIsDisplayed
@@ -32,6 +35,7 @@ import com.v4x1.tawba.widget.sunPath
 import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +43,15 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class AppTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    /** The app starts in Arabic; these tests read English. */
+    @Before
+    fun chooseEnglish() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags("en")
+        }
+    }
 
     private fun launch(tab: String = "prayer") = ActivityScenario.launch<MainActivity>(
         Intent(ApplicationProvider.getApplicationContext<Context>(), MainActivity::class.java)

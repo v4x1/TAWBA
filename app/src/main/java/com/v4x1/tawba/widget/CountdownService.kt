@@ -15,6 +15,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.v4x1.tawba.R
 import com.v4x1.tawba.notifications.openAppIntent
+import com.v4x1.tawba.ui.AppLanguage
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -83,7 +84,7 @@ class CountdownService : Service() {
     }
 
     private fun notification(): android.app.Notification {
-        val text = ContextCompat.getContextForLanguage(this)
+        val text = AppLanguage.context(this)
         // Low: no sound and no icon in the status bar.
         val channel = NotificationChannel(
             CHANNEL,

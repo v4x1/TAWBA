@@ -21,9 +21,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
+import com.v4x1.tawba.ui.theme.headingFont
 
 /** A scrolling screen with the page gradient, a full-width header and a centred body. */
 @Composable
@@ -59,7 +59,7 @@ fun ScreenScaffold(
     }
 }
 
-/** Header with an Arabic title and a translated subtitle. */
+/** Header with a title and a line under it. */
 @Composable
 fun TitleHeader(title: String, subtitle: String) {
     SunsetHeader(minHeight = 150.dp) {
@@ -71,7 +71,7 @@ fun TitleHeader(title: String, subtitle: String) {
         ) {
             Text(
                 text = title,
-                fontFamily = ArefRuqaa,
+                fontFamily = headingFont,
                 fontSize = 36.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() },

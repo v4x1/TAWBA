@@ -47,12 +47,10 @@ import com.v4x1.tawba.domain.Events
 import com.v4x1.tawba.domain.Hijri
 import com.v4x1.tawba.domain.IslamicEvent
 import com.v4x1.tawba.ui.appLanguage
-import com.v4x1.tawba.ui.arabicEventName
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.hijriText
-import com.v4x1.tawba.ui.theme.ArabicUi
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
@@ -226,7 +224,6 @@ private fun NearEventCard(state: CalendarState) {
     val event = today.firstOrNull() ?: tomorrow.firstOrNull() ?: return
     val isToday = today.isNotEmpty()
     val name = eventName(event.id) ?: return
-    val arabic = arabicEventName(event.id) ?: return
 
     Row(
         modifier = Modifier
@@ -241,15 +238,6 @@ private fun NearEventCard(state: CalendarState) {
         Column {
             val template = if (isToday) R.string.calendar_today_is else R.string.calendar_tomorrow_is
             Text(stringResource(template, stringResource(name)), color = Night, fontSize = 18.sp)
-            if (appLanguage() != "ar") {
-                val arabicTemplate = if (isToday) R.string.arabic_today_is else R.string.arabic_tomorrow_is
-                Text(
-                    stringResource(arabicTemplate, stringResource(arabic)),
-                    color = Night,
-                    fontFamily = ArabicUi,
-                    fontSize = 17.sp,
-                )
-            }
         }
     }
 }
@@ -295,11 +283,7 @@ private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
 @Composable
 private fun EventName(event: IslamicEvent) {
     val name = eventName(event.id) ?: return
-    val arabic = arabicEventName(event.id) ?: return
     Text(stringResource(name), fontSize = 18.sp)
-    if (appLanguage() != "ar") {
-        Text(stringResource(arabic), fontFamily = ArabicUi, color = Gold)
-    }
 }
 
 /** The events that begin in the month shown. */

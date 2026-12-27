@@ -7,10 +7,9 @@ import com.v4x1.tawba.domain.Skies
 
 /** One of the five columns. */
 data class PrayerColumn(
-    val arabicName: String,
+    /** The prayer's name, in the app's language. */
+    val name: String,
     val time: String,
-    /** The name in French or English; null in Arabic. */
-    val name: String?,
     val current: Boolean,
 )
 
@@ -57,14 +56,11 @@ fun Card.drawPrayers(content: PrayersContent): TimerSlot {
             canvas.drawRoundRect(box, 18 * unit, 18 * unit, white)
             color = if (sky.text == Skies.WHITE) sky.top else Skies.DARK
         }
-        val arabicName = paint(ruqaa, if (rtl) 20f else 18f, Paint.Align.CENTER, color).fit(item.arabicName, room)
-        canvas.drawText(item.arabicName, centre, y(if (rtl) 119f else 112f), arabicName)
+        val name = paint(if (rtl) ruqaa else kufiMedium, if (rtl) 20f else 14f, Paint.Align.CENTER, color)
+            .fit(item.name, room)
+        canvas.drawText(item.name, centre, y(if (rtl) 119f else 117f), name)
         val time = paint(if (rtl) arabic else kufiMedium, 15f, Paint.Align.CENTER, color).fit(item.time, room)
-        canvas.drawText(item.time, centre, y(if (rtl) 152f else 141f), time)
-        if (item.name != null) {
-            val name = paint(kufi, 12f, Paint.Align.CENTER, color).fit(item.name, room)
-            canvas.drawText(item.name, centre, y(163f), name)
-        }
+        canvas.drawText(item.time, centre, y(if (rtl) 152f else 148f), time)
     }
     return slot
 }

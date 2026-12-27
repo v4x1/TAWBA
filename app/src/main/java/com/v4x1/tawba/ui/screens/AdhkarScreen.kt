@@ -59,34 +59,32 @@ import com.v4x1.tawba.domain.Suggestion
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.theme.Amiri
-import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
+import com.v4x1.tawba.ui.theme.headingFont
 
 /** One group of adhkar, with its own picture. */
 data class Category(
     val id: String,
-    @StringRes val arabic: Int,
     @StringRes val label: Int,
     @DrawableRes val art: Int,
 )
 
 /** In the order of the grid, two to a row. */
 val Categories = listOf(
-    Category("morning", R.string.arabic_category_morning, R.string.category_morning_short, R.drawable.adhkar_morning),
-    Category("after_prayer", R.string.arabic_category_after_prayer, R.string.category_after_prayer, R.drawable.adhkar_after_prayer),
-    Category("sleep", R.string.arabic_category_sleep, R.string.category_sleep, R.drawable.adhkar_sleep),
-    Category("waking", R.string.arabic_category_waking, R.string.category_waking, R.drawable.adhkar_waking),
-    Category("mosque", R.string.arabic_category_mosque, R.string.category_mosque, R.drawable.adhkar_mosque),
-    Category("home", R.string.arabic_category_home, R.string.category_home, R.drawable.adhkar_home),
-    Category("food", R.string.arabic_category_food, R.string.category_food, R.drawable.adhkar_food),
-    Category("travel", R.string.arabic_category_travel, R.string.category_travel, R.drawable.adhkar_travel),
-    Category("evening", R.string.arabic_category_evening, R.string.category_evening_short, R.drawable.adhkar_evening),
+    Category("morning", R.string.category_morning, R.drawable.adhkar_morning),
+    Category("after_prayer", R.string.category_after_prayer, R.drawable.adhkar_after_prayer),
+    Category("sleep", R.string.category_sleep, R.drawable.adhkar_sleep),
+    Category("waking", R.string.category_waking, R.drawable.adhkar_waking),
+    Category("mosque", R.string.category_mosque, R.drawable.adhkar_mosque),
+    Category("home", R.string.category_home, R.drawable.adhkar_home),
+    Category("food", R.string.category_food, R.drawable.adhkar_food),
+    Category("travel", R.string.category_travel, R.drawable.adhkar_travel),
+    Category("evening", R.string.category_evening, R.drawable.adhkar_evening),
     Category(
         AdhkarRepository.FAVOURITES,
-        R.string.arabic_category_favourites,
         R.string.category_favourites,
         R.drawable.adhkar_favourites,
     ),
@@ -192,7 +190,7 @@ private fun Hero(suggested: Suggested?, state: AdhkarState, onOpen: (String) -> 
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     stringResource(R.string.adhkar_title),
-                    fontFamily = ArefRuqaa,
+                    fontFamily = headingFont,
                     fontSize = 34.sp,
                     color = Cream,
                     modifier = Modifier.semantics { heading() },
@@ -211,12 +209,12 @@ private fun Hero(suggested: Suggested?, state: AdhkarState, onOpen: (String) -> 
                     color = Gold,
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Text(stringResource(category.arabic), color = Cream, fontFamily = ArefRuqaa, fontSize = 34.sp)
+                Text(stringResource(category.label), color = Cream, fontFamily = headingFont, fontSize = 32.sp)
                 val count = state.category(category.id).size
                 val words = pluralStringResource(R.plurals.adhkar_count, count, count.toString())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        if (appLanguage() == "ar") words else "${stringResource(category.label)} · $words",
+                        words,
                         color = Cream,
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
@@ -264,12 +262,13 @@ private fun Tile(category: Category, count: Int, modifier: Modifier, onClick: ()
                 .padding(start = 14.dp, end = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(category.arabic), color = Cream, fontFamily = ArefRuqaa, fontSize = 21.sp)
-                if (appLanguage() != "ar") {
-                    Text(stringResource(category.label), color = Gold, style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            Text(
+                stringResource(category.label),
+                color = Cream,
+                fontFamily = headingFont,
+                fontSize = 19.sp,
+                modifier = Modifier.weight(1f),
+            )
             Text(
                 count.toString(),
                 color = Cream,
@@ -299,7 +298,7 @@ private fun Result(dhikr: Dhikr, onClick: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (category != null) {
-            Text(stringResource(category.arabic), color = Gold, style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(category.label), color = Gold, style = MaterialTheme.typography.labelMedium)
         }
         Text(
             dhikr.arabic,

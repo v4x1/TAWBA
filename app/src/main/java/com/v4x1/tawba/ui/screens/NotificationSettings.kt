@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
@@ -28,6 +27,7 @@ import com.v4x1.tawba.notifications.Channels
 import com.v4x1.tawba.notifications.baseNotification
 import com.v4x1.tawba.notifications.canPostNotifications
 import com.v4x1.tawba.notifications.post
+import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.components.ChoiceRow
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
@@ -127,7 +127,7 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
             viewModel.update { setShawwalSix(on) }
         }
         SettingsRow(stringResource(R.string.test_notification), "") {
-            val localized = ContextCompat.getContextForLanguage(context)
+            val localized = AppLanguage.context(context)
             Channels.create(localized)
             context.post(
                 2,

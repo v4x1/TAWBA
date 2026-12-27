@@ -10,13 +10,13 @@ import android.os.Build
 import android.os.Bundle
 import android.util.SizeF
 import android.widget.RemoteViews
-import androidx.core.content.ContextCompat
 import androidx.core.os.BundleCompat
 import com.v4x1.tawba.data.Dua
 import com.v4x1.tawba.data.DuaRepository
 import com.v4x1.tawba.data.EventRepository
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
+import com.v4x1.tawba.ui.AppLanguage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Clock
 import java.time.Instant
@@ -80,7 +80,7 @@ class WidgetUpdater @Inject constructor(
             CountdownService.start(context)
         }
         val data = WidgetData(
-            ContextCompat.getContextForLanguage(context),
+            AppLanguage.context(context),
             place,
             current,
             clock.instant(),

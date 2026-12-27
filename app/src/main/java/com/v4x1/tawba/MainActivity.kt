@@ -6,19 +6,20 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.v4x1.tawba.domain.Season
-import com.v4x1.tawba.ui.AppViewModel
-import com.v4x1.tawba.ui.theme.paletteFor
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.v4x1.tawba.data.CityRepository
 import com.v4x1.tawba.data.PlaceRepository
+import com.v4x1.tawba.domain.Season
+import com.v4x1.tawba.ui.AppLanguage
+import com.v4x1.tawba.ui.AppViewModel
 import com.v4x1.tawba.ui.navigation.Tab
 import com.v4x1.tawba.ui.navigation.TawbaNavHost
 import com.v4x1.tawba.ui.theme.TawbaTheme
+import com.v4x1.tawba.ui.theme.paletteFor
 import com.v4x1.tawba.widget.WidgetUpdater
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -41,6 +42,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        AppLanguage.applyDefault()
         // The splash stays until the saved settings are read, so no wrong screen flashes by.
         splash.setKeepOnScreenCondition { app.state.value == null }
         // Lets the screenshot tests of debug builds skip the welcome steps or show a season.

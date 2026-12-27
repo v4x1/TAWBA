@@ -69,15 +69,6 @@ fun prayerName(prayer: Prayer, friday: Boolean): Int = when (prayer) {
     Prayer.ISHA -> R.string.prayer_isha
 }
 
-fun arabicPrayerName(prayer: Prayer, friday: Boolean): Int = when (prayer) {
-    Prayer.FAJR -> R.string.arabic_fajr
-    Prayer.SUNRISE -> R.string.arabic_sunrise
-    Prayer.DHUHR -> if (friday) R.string.arabic_jumuah else R.string.arabic_dhuhr
-    Prayer.ASR -> R.string.arabic_asr
-    Prayer.MAGHRIB -> R.string.arabic_maghrib
-    Prayer.ISHA -> R.string.arabic_isha
-}
-
 fun methodName(method: Method): Int = when (method) {
     Method.TUNISIA -> R.string.method_tunisia
     Method.ALGERIA -> R.string.method_algeria
@@ -109,23 +100,5 @@ fun eventName(id: String): Int? = when (id) {
     "arafah" -> R.string.event_arafah
     "eid_adha" -> R.string.event_eid_adha
     "tashriq" -> R.string.event_tashriq
-    else -> null
-}
-
-/** The Arabic name of an event, shown beside the translated one. */
-fun arabicEventName(id: String): Int? = when (id) {
-    "new_year" -> R.string.arabic_event_new_year
-    "tasua" -> R.string.arabic_event_tasua
-    "ashura" -> R.string.arabic_event_ashura
-    "mawlid" -> R.string.arabic_event_mawlid
-    "isra" -> R.string.arabic_event_isra
-    "mid_shaban" -> R.string.arabic_event_mid_shaban
-    "ramadan" -> R.string.arabic_event_ramadan
-    "qadr" -> R.string.arabic_event_qadr
-    "eid_fitr" -> R.string.arabic_event_eid_fitr
-    "dhul_hijjah" -> R.string.arabic_event_dhul_hijjah
-    "arafah" -> R.string.arabic_event_arafah
-    "eid_adha" -> R.string.arabic_event_eid_adha
-    "tashriq" -> R.string.arabic_event_tashriq
     else -> null
 }

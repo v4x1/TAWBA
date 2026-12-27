@@ -1,13 +1,12 @@
 package com.v4x1.tawba.ui.screens
 
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.os.LocaleListCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.BuildConfig
@@ -29,6 +27,7 @@ import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.domain.HighLatitude
 import com.v4x1.tawba.domain.Method
 import com.v4x1.tawba.domain.Prayer
+import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ChoiceRow
 import com.v4x1.tawba.ui.components.ScreenScaffold
@@ -215,18 +214,15 @@ private fun AdjustMinutesRow(settings: AppSettings, viewModel: SettingsViewModel
 
 @Composable
 fun LanguageRow() {
-    // An empty tag means "follow the phone language".
-    val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().substringBefore('-')
     ChoiceRow(
         label = stringResource(R.string.setting_language),
         options = listOf(
-            "" to stringResource(R.string.language_system),
+            "ar" to stringResource(R.string.language_ar),
             "en" to stringResource(R.string.language_en),
             "fr" to stringResource(R.string.language_fr),
-            "ar" to stringResource(R.string.language_ar),
         ),
-        selected = current,
-        onSelect = { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(it)) },
+        selected = AppLanguage.current,
+        onSelect = { AppLanguage.choose(it) },
     )
 }
 
@@ -261,7 +257,7 @@ private fun ResetButton(viewModel: SettingsViewModel) {
                 onClick = {
                     asking = false
                     viewModel.update { reset() }
-                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                    AppLanguage.choose(AppLanguage.DEFAULT)
                 },
             ) { Text(stringResource(R.string.action_reset)) }
         },

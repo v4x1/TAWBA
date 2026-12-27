@@ -3,15 +3,15 @@ package com.v4x1.tawba.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.core.content.ContextCompat
 import com.v4x1.tawba.R
+import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.domain.Alert
-import com.v4x1.tawba.data.ClockFormat
 import com.v4x1.tawba.domain.JUMUAH_LEAD_SECONDS
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.ReminderKind
+import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.use24Hour
@@ -60,7 +60,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
     private suspend fun show(context: Context, kind: ReminderKind, intent: Intent, at: Instant) {
         // Before Android 13 the chosen app language must be applied by hand outside activities.
-        val localized = ContextCompat.getContextForLanguage(context)
+        val localized = AppLanguage.context(context)
         Channels.create(localized)
         val current = settings.settings.first()
         val id = intent.data?.schemeSpecificPart.hashCode()

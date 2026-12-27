@@ -11,15 +11,14 @@
     <string name="qibla_subtitle">Direction de la Qibla</string>
     <string name="tasbih_subtitle">Compteur de tasbih</string>
     <string name="adhkar_subtitle">Invocations</string>
-    <string name="calendar_subtitle">Calendrier</string>
-    <string name="settings_subtitle">Réglages</string>
+    <string name="calendar_subtitle">Hégirien et grégorien</string>
+    <string name="settings_subtitle">Options de l’application</string>
 
     <string name="action_settings">Réglages</string>
     <string name="action_back">Retour</string>
 
     <string name="section_app">Application</string>
     <string name="setting_language">Langue</string>
-    <string name="language_system">Langue du téléphone</string>
 
     <string name="prayer_fajr">Fajr</string>
     <string name="prayer_sunrise">Chourouk</string>
@@ -203,8 +202,6 @@
     <string name="calendar_day_events">Ce jour-là</string>
     <string name="event_jumuah_note">La prière hebdomadaire du vendredi</string>
     <string name="fast_optional">Jeûne facultatif (non obligatoire)</string>
-    <string name="category_morning_short">Matin</string>
-    <string name="category_evening_short">Soir</string>
     <string name="iftar_in">Iftar dans</string>
     <string name="suhoor_ends">Fin du sahour à %1$s</string>
     <string name="zakat_note">Donnez la Zakat al-Fitr avant la prière de l’Aïd</string>
@@ -283,4 +280,12 @@
         <item quantity="many">%1$s adhkar</item>
         <item quantity="other">%1$s adhkar</item>
     </plurals>
+    <string name="wordmark">Tawba</string>
+    <string name="qibla_title">Qibla</string>
+    <string name="tasbih_title">Tasbih</string>
+    <string name="adhkar_title">Adhkar</string>
+    <string name="calendar_title">Calendrier</string>
+    <string name="settings_title">Réglages</string>
+    <string name="greeting_fitr">Aïd Moubarak</string>
+    <string name="greeting_adha">Aïd Moubarak</string>
 </resources>

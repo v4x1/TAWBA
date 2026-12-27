@@ -19,7 +19,6 @@
 
     <string name="section_app">التطبيق</string>
     <string name="setting_language">اللغة</string>
-    <string name="language_system">لغة الهاتف</string>
 
     <string name="prayer_fajr">الفجر</string>
     <string name="prayer_sunrise">الشروق</string>
@@ -171,7 +170,7 @@
     <string name="suggested_after_isha">مقترح بعد العشاء</string>
     <string name="suggested_now">مقترح الآن</string>
     <string name="category_after_prayer">بعد الصلاة</string>
-    <string name="category_sleep">النوم</string>
+    <string name="category_sleep">أذكار النوم</string>
     <string name="category_waking">الاستيقاظ</string>
     <string name="category_mosque">المسجد</string>
     <string name="category_home">المنزل</string>
@@ -203,8 +202,6 @@
     <string name="calendar_day_events">في هذا اليوم</string>
     <string name="event_jumuah_note">صلاة الجمعة الأسبوعية</string>
     <string name="fast_optional">صيام تطوع (ليس واجبًا)</string>
-    <string name="category_morning_short">الصباح</string>
-    <string name="category_evening_short">المساء</string>
     <string name="iftar_in">الإفطار بعد</string>
     <string name="suhoor_ends">ينتهي السحور على %1$s</string>
     <string name="zakat_note">أخرج زكاة الفطر قبل صلاة العيد</string>
@@ -290,4 +287,12 @@
         <item quantity="many">%1$s ذكرًا</item>
         <item quantity="other">%1$s ذكر</item>
     </plurals>
+    <string name="wordmark">توبة</string>
+    <string name="qibla_title">القبلة</string>
+    <string name="tasbih_title">التسبيح</string>
+    <string name="adhkar_title">الأذكار</string>
+    <string name="calendar_title">التقويم</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="greeting_fitr">عيد فطر مبارك</string>
+    <string name="greeting_adha">عيد أضحى مبارك</string>
 </resources>

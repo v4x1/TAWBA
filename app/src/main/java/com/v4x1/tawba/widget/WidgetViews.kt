@@ -26,8 +26,6 @@ import com.v4x1.tawba.domain.Skies
 import com.v4x1.tawba.domain.Sky
 import com.v4x1.tawba.domain.SunPath
 import com.v4x1.tawba.notifications.openAppIntent
-import com.v4x1.tawba.ui.arabicEventName
-import com.v4x1.tawba.ui.arabicPrayerName
 import com.v4x1.tawba.ui.countdown
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.eventName
@@ -78,7 +76,6 @@ class WidgetDay(
 
     private fun friday(at: Instant) = at.atZone(zone).dayOfWeek == DayOfWeek.FRIDAY
     fun name(prayer: Prayer, at: Instant): String = context.getString(prayerName(prayer, friday(at)))
-    fun arabicName(prayer: Prayer, at: Instant): String = context.getString(arabicPrayerName(prayer, friday(at)))
 
     fun time(at: Instant): String {
         val pattern = if (use24Hour(context, settings.clockFormat)) "HH:mm" else "h:mm a"
@@ -245,8 +242,8 @@ fun WidgetData.now(widthDp: Float, heightDp: Float): RemoteViews {
     val description = listOf(name, until, day.place.displayName(day.language)).joinToString(". ")
     val slot = card.drawNow(
         NowContent(
-            name = name.takeUnless { rtl },
-            arabicName = day.arabicName(current, period.startedAt),
+            name = name,
+            rtl = rtl,
             countdown = if (appFont) left(period.nextAt) else null,
             until = until,
             progress = period.progress(now),
@@ -272,16 +269,15 @@ fun WidgetData.prayers(widthDp: Float, heightDp: Float): RemoteViews {
         columns = FIVE.map { prayer ->
             val at = day.today.at(prayer)
             PrayerColumn(
-                arabicName = day.arabicName(prayer, at),
+                name = day.name(prayer, at),
                 time = day.time(at),
-                name = day.name(prayer, at).takeUnless { rtl },
                 current = day.period.current == prayer,
             )
         },
         rtl = rtl,
     )
     val slot = card.drawPrayers(content)
-    val spoken = content.columns.joinToString(". ") { "${it.name ?: it.arabicName} ${it.time}" }
+    val spoken = content.columns.joinToString(". ") { "${it.name} ${it.time}" }
     val description = "${content.title}. $next ${day.time(moment.nextAt)}. $spoken"
     if (appFont) return context.picture(card, description)
     val label = context.getString(R.string.widget_in, next, "%s")
@@ -297,7 +293,7 @@ fun WidgetData.sunPath(widthDp: Float, heightDp: Float): RemoteViews {
         time = day.time(moment.nextAt),
         names = FIVE.map { prayer ->
             val at = day.today.at(prayer)
-            if (rtl) day.arabicName(prayer, at) else day.name(prayer, at)
+            day.name(prayer, at)
         },
         sunX = SunPath.sunX(now, day.period),
         rtl = rtl,
@@ -358,7 +354,7 @@ fun WidgetData.hijri(widthDp: Float, heightDp: Float): RemoteViews {
             .firstOrNull()?.let { it to days }
     }
     val event = next?.let { (event, days) ->
-        val id = (if (rtl) arabicEventName(event.id) else eventName(event.id)) ?: return@let null
+        val id = eventName(event.id) ?: return@let null
         val name = context.getString(id)
         val line = if (days == 0) {
             context.getString(R.string.widget_event_today, name)

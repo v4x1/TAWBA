@@ -106,6 +106,10 @@ val ReemKufi = FontFamily(
 )
 val Amiri = FontFamily(Font(R.font.amiri))
 
+/** For headings: the calligraphy in Arabic, the plain display face in French and English. */
+val headingFont: FontFamily
+    @Composable get() = if (LocalConfiguration.current.locales[0].language == "ar") ArefRuqaa else ReemKufi
+
 /**
  * Reem Kufi's Arabic letters are decorative and hard to read at small sizes, so Arabic uses Tajawal
  * letters. Its digits are those of Reem Kufi (tools/make_arabic_font.py), to match the other languages.

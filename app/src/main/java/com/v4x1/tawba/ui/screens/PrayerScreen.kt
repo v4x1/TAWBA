@@ -47,7 +47,6 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Season
 import com.v4x1.tawba.ui.appLanguage
-import com.v4x1.tawba.ui.arabicPrayerName
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
 import com.v4x1.tawba.ui.countdown
@@ -57,13 +56,13 @@ import com.v4x1.tawba.ui.methodName
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.rememberTimeFormatter
 import com.v4x1.tawba.ui.theme.ArabicUi
-import com.v4x1.tawba.ui.theme.ArefRuqaa
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.Surface
+import com.v4x1.tawba.ui.theme.headingFont
 import com.v4x1.tawba.ui.time
 import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
@@ -134,7 +133,7 @@ private fun TopRow(onOpenSettings: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.wordmark), fontFamily = ArefRuqaa, fontSize = 26.sp, color = Cream)
+        Text(stringResource(R.string.wordmark), fontFamily = headingFont, fontSize = 26.sp, color = Cream)
         FilledIconButton(
             onClick = onOpenSettings,
             modifier = Modifier.size(48.dp),
@@ -178,8 +177,8 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
             val name = stringResource(if (fitr) R.string.event_eid_fitr else R.string.event_eid_adha)
             Text("$name · $hijriText", fontSize = 16.sp, textAlign = TextAlign.Center)
             Text(
-                stringResource(if (fitr) R.string.arabic_greeting_fitr else R.string.arabic_greeting_adha),
-                fontFamily = ArefRuqaa,
+                stringResource(if (fitr) R.string.greeting_fitr else R.string.greeting_adha),
+                fontFamily = headingFont,
                 fontSize = 40.sp,
                 color = Color.White,
                 textAlign = TextAlign.Center,
@@ -242,7 +241,7 @@ private fun HeaderInfo(state: PrayerUiState.Ready, onOpenLocation: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         Text(
-            state.place.displayName(appLanguage()) + if (friday) " · " + stringResource(R.string.arabic_jumuah) else "",
+            state.place.displayName(appLanguage()) + if (friday) " · " + stringResource(R.string.prayer_jumuah) else "",
             color = Gold,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
@@ -310,7 +309,6 @@ private fun PrayerList(state: PrayerUiState.Ready) {
     val friday = state.date.dayOfWeek == DayOfWeek.FRIDAY
     val formatter = rememberTimeFormatter(state.clockFormat)
     val shape = RoundedCornerShape(18.dp)
-    val largeText = LocalDensity.current.fontScale > 1.2f
     val timeWidth = with(LocalDensity.current) { 92.sp.toDp() }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -325,7 +323,6 @@ private fun PrayerList(state: PrayerUiState.Ready) {
             Prayer.entries.forEach { prayer ->
                 val current = state.moment?.current == prayer
                 val textColor = if (current) Night else Cream
-                val arabicColor = if (current) Night else Gold
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -343,46 +340,16 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val nameModifier = Modifier.testTag("name-${prayer.name}")
-                    if (arabic) {
-                        Text(
-                            stringResource(arabicPrayerName(prayer, friday)),
-                            fontSize = 20.sp,
-                            fontFamily = ArabicUi,
-                            color = textColor,
-                            modifier = nameModifier.weight(1f),
-                        )
-                    } else if (largeText) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                stringResource(prayerName(prayer, friday)),
-                                fontSize = 16.sp,
-                                color = textColor,
-                                modifier = nameModifier,
-                            )
-                            Text(
-                                stringResource(arabicPrayerName(prayer, friday)),
-                                fontSize = 18.sp,
-                                fontFamily = ArabicUi,
-                                color = arabicColor,
-                            )
-                        }
-                    } else {
-                        Text(
-                            stringResource(prayerName(prayer, friday)),
-                            fontSize = 16.sp,
-                            color = textColor,
-                            modifier = nameModifier.weight(1f),
-                        )
-                        Text(
-                            stringResource(arabicPrayerName(prayer, friday)),
-                            fontSize = 20.sp,
-                            fontFamily = ArabicUi,
-                            color = arabicColor,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+                    // One name, in the app's language. In Arabic it stays on the left, as the design asks.
+                    Text(
+                        stringResource(prayerName(prayer, friday)),
+                        fontSize = if (arabic) 20.sp else 17.sp,
+                        fontFamily = if (arabic) ArabicUi else null,
+                        color = textColor,
+                        modifier = Modifier
+                            .testTag("name-${prayer.name}")
+                            .weight(1f),
+                    )
                     Text(
                         formatter.time(day.at(prayer), state.zone),
                         fontSize = 20.sp,

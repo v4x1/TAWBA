@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.v4x1.tawba.R
+import com.v4x1.tawba.ui.AppLanguage
 
 private const val ACTION_STOP = "com.v4x1.tawba.STOP_ADHAN"
 private const val EXTRA_TITLE = "title"
@@ -34,7 +35,7 @@ class AdhanService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        val localized = ContextCompat.getContextForLanguage(this)
+        val localized = AppLanguage.context(this)
         Channels.create(localized)
         val stop = PendingIntent.getService(
             this,

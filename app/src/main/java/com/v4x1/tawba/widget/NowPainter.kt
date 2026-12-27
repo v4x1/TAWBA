@@ -7,9 +7,9 @@ import android.graphics.Typeface
 
 /** Everything written on the square widget. */
 data class NowContent(
-    /** The prayer's name in French or English; null in Arabic, where one name is enough. */
-    val name: String?,
-    val arabicName: String,
+    /** The prayer's name, in the app's language. */
+    val name: String,
+    val rtl: Boolean,
     /** Hours and minutes to the next prayer; null where the home screen counts them itself. */
     val countdown: String?,
     val until: String,
@@ -33,21 +33,14 @@ internal const val TIMER_FONT = "sans-serif-medium"
 fun Card.drawNow(content: NowContent): TimerSlot {
     val pad = 18 * unit
     val inside = width - 2 * pad
-    val rtl = content.name == null
+    val rtl = content.rtl
     // Where a line starts: on the right in Arabic.
     val start = if (rtl) width - pad else pad
     val startAlign = if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT
 
-    if (content.name == null) {
-        val title = paint(ruqaa, 29f, startAlign).fit(content.arabicName, inside)
-        canvas.drawText(content.arabicName, start, title.baselineFor(content.arabicName, 46 * unit), title)
-    } else {
-        val title = paint(ruqaa, 25f, Paint.Align.RIGHT).fit(content.arabicName, inside / 2)
-        canvas.drawText(content.arabicName, width - pad, title.baselineFor(content.arabicName, 41 * unit), title)
-        val free = inside - title.measureText(content.arabicName) - 8 * unit
-        val name = paint(kufiMedium, 18f).fit(content.name, free)
-        canvas.drawText(content.name, pad, 40 * unit, name)
-    }
+    // The calligraphy is for Arabic only.
+    val title = paint(if (rtl) ruqaa else kufiMedium, if (rtl) 29f else 23f, startAlign).fit(content.name, inside)
+    canvas.drawText(content.name, start, title.baselineFor(content.name, (if (rtl) 46 else 41) * unit), title)
 
     val slot = timer(rtl)
     content.countdown?.let { countdown(it, rtl) }
