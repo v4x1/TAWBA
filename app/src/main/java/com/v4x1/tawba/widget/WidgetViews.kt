@@ -316,7 +316,7 @@ fun WidgetData.chooseDua(duas: List<Dua>, sizes: List<Pair<Float, Float>>, taps:
 /** The duas that can be shown whole on a widget of each of these sizes. */
 fun WidgetData.fittingDuas(duas: List<Dua>, sizes: List<Pair<Float, Float>>): List<Dua> {
     val cards = sizes.map { card(context, WidgetKind.DUA, sky, it.first, it.second) }
-    return duas.filter { dua -> cards.all { it.fits(dua) } }
+    return duas.filter { dua -> cards.all { it.fits(dua, context.resources.configuration.locales[0].language) } }
 }
 
 /** [any] tells an empty file from a widget too small for every dua. */
@@ -327,11 +327,12 @@ fun WidgetData.dua(widgetId: Int, dua: Dua?, any: Boolean, widthDp: Float, heigh
         card.message(text)
         return context.picture(card, text)
     }
-    card.drawDua(DuaContent(text = dua.arabic, source = dua.source, rtl = rtl))
+    val source = dua.sourceIn(context.resources.configuration.locales[0].language)
+    card.drawDua(DuaContent(text = dua.arabic, source = source, rtl = rtl))
     val another = Intent(context, DuaWidget::class.java)
         .setAction(ACTION_NEXT_DUA)
         .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
-    return context.picture(card, "${dua.arabic}. ${dua.source}").apply {
+    return context.picture(card, "${dua.arabic}. $source").apply {
         setOnClickPendingIntent(
             android.R.id.background,
             PendingIntent.getBroadcast(

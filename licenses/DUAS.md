@@ -7,6 +7,8 @@ The 120 duas in `app/src/main/assets/duas.json` were copied by a program, not ty
 
 The names on the line under each dua (who said or taught it) were added by hand from the context of the verse or narration. Please have the list checked by someone with knowledge.
 
+In English and French the app shows the same line translated (`source_en` and `source_fr` in the file). The dua itself is always shown in Arabic.
+
 | Source | Line shown in the widget | Dua |
 |---|---|---|
 | Sahih al-Bukhari 6312 | من دعاء النبي ﷺ عند الاستيقاظ · متفق عليه | الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ |

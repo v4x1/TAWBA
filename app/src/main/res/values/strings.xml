@@ -290,4 +290,8 @@
     <string name="settings_title">Settings</string>
     <string name="greeting_fitr">Eid Mubarak</string>
     <string name="greeting_adha">Eid Mubarak</string>
+    <string name="compass_north">N</string>
+    <string name="compass_east">E</string>
+    <string name="compass_south">S</string>
+    <string name="compass_west">W</string>
 </resources>

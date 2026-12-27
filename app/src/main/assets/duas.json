@@ -2,601 +2,841 @@
  {
   "id": "bukhari-6312",
   "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
-  "source": "من دعاء النبي ﷺ عند الاستيقاظ · متفق عليه"
+  "source": "من دعاء النبي ﷺ عند الاستيقاظ · متفق عليه",
+  "source_en": "The Prophet ﷺ said it on waking · Al-Bukhari and Muslim",
+  "source_fr": "Le Prophète ﷺ la disait au réveil · Al-Boukhari et Mouslim"
  },
  {
   "id": "tirmidhi-3401",
   "arabic": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي وَرَدَّ عَلَىَّ رُوحِي وَأَذِنَ لِي بِذِكْرِهِ",
-  "source": "علَّمه النبي ﷺ عند الاستيقاظ · رواه الترمذي، وحسنه الألباني"
+  "source": "علَّمه النبي ﷺ عند الاستيقاظ · رواه الترمذي، وحسنه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for waking · At-Tirmidhi, hasan (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le réveil · At-Tirmidhi, hasan (Al-Albani)"
  },
  {
   "id": "abudawud-4020",
   "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
-  "source": "من دعاء النبي ﷺ عند لبس الثوب الجديد · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ عند لبس الثوب الجديد · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it for a new garment · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait pour un habit neuf · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-5094",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ أَوْ أَزِلَّ أَوْ أُزَلَّ أَوْ أَظْلِمَ أَوْ أُظْلَمَ أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَىَّ",
-  "source": "من دعاء النبي ﷺ عند الخروج من البيت · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ عند الخروج من البيت · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it on leaving home · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait en sortant de chez lui · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-466",
   "arabic": "أَعُوذُ بِاللَّهِ الْعَظِيمِ وَبِوَجْهِهِ الْكَرِيمِ وَسُلْطَانِهِ الْقَدِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-  "source": "من دعاء النبي ﷺ عند دخول المسجد · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ عند دخول المسجد · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it on entering the mosque · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait en entrant à la mosquée · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-794",
   "arabic": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
-  "source": "من دعاء النبي ﷺ في الركوع والسجود · متفق عليه"
+  "source": "من دعاء النبي ﷺ في الركوع والسجود · متفق عليه",
+  "source_en": "The Prophet ﷺ said it in bowing and prostration · Al-Bukhari and Muslim",
+  "source_fr": "Le Prophète ﷺ la disait en s’inclinant et se prosternant · Al-Boukhari et Mouslim"
  },
  {
   "id": "muslim-1812",
   "arabic": "اللَّهُمَّ لَكَ سَجَدْتُ وَبِكَ آمَنْتُ وَلَكَ أَسْلَمْتُ سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ تَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
-  "source": "من دعاء النبي ﷺ في السجود · رواه مسلم"
+  "source": "من دعاء النبي ﷺ في السجود · رواه مسلم",
+  "source_en": "The Prophet ﷺ said it in prostration · Muslim",
+  "source_fr": "Le Prophète ﷺ la disait en prosternation · Mouslim"
  },
  {
   "id": "muslim-1084",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ",
-  "source": "من دعاء النبي ﷺ في السجود · رواه مسلم"
+  "source": "من دعاء النبي ﷺ في السجود · رواه مسلم",
+  "source_en": "The Prophet ﷺ said it in prostration · Muslim",
+  "source_fr": "Le Prophète ﷺ la disait en prosternation · Mouslim"
  },
  {
   "id": "abudawud-1427",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنْكَ لاَ أُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
-  "source": "من دعاء النبي ﷺ في آخر الوتر · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ في آخر الوتر · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it at the end of witr · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait à la fin du witr · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-7387",
   "arabic": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مِنْ عِنْدِكَ مَغْفِرَةً، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
-  "source": "علَّمه النبي ﷺ لأبي بكر الصديق · رواه البخاري"
+  "source": "علَّمه النبي ﷺ لأبي بكر الصديق · رواه البخاري",
+  "source_en": "Taught by the Prophet ﷺ to Abu Bakr · Al-Bukhari",
+  "source_fr": "Enseignée par le Prophète ﷺ à Abou Bakr · Al-Boukhari"
  },
  {
   "id": "muslim-1812-part2",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ وَمَا أَسْرَفْتُ وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لاَ إِلَهَ إِلاَّ أَنْتَ",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "abudawud-1522",
   "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
-  "source": "علَّمه النبي ﷺ لمعاذ بن جبل · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ لمعاذ بن جبل · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ to Mu’adh ibn Jabal · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ à Mou’adh ibn Jabal · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-985",
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ يَا اللَّهُ الأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ أَنْ تَغْفِرَ لِي ذُنُوبِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
-  "source": "قاله رجل وأقرَّه النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "قاله رجل وأقرَّه النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "Said by a man and approved by the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Dite par un homme et approuvée par le Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-5088",
   "arabic": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
-  "source": "علَّمه النبي ﷺ في الصباح والمساء · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ في الصباح والمساء · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for morning and evening · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le matin et le soir · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-5050",
   "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
-  "source": "علَّمه النبي ﷺ عند النوم · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ عند النوم · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for bedtime · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le coucher · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "muslim-6888",
   "arabic": "اللَّهُمَّ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا لَكَ مَمَاتُهَا وَمَحْيَاهَا إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ",
-  "source": "علَّمه النبي ﷺ عند النوم · رواه مسلم"
+  "source": "علَّمه النبي ﷺ عند النوم · رواه مسلم",
+  "source_en": "Taught by the Prophet ﷺ for bedtime · Muslim",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le coucher · Mouslim"
  },
  {
   "id": "bukhari-6324",
   "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
-  "source": "من دعاء النبي ﷺ عند النوم · رواه البخاري"
+  "source": "من دعاء النبي ﷺ عند النوم · رواه البخاري",
+  "source_en": "The Prophet ﷺ said it at bedtime · Al-Bukhari",
+  "source_fr": "Le Prophète ﷺ la disait au coucher · Al-Boukhari"
  },
  {
   "id": "tirmidhi-3528",
   "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
-  "source": "علَّمه النبي ﷺ عند الفزع في النوم · رواه الترمذي، وحسنه الألباني"
+  "source": "علَّمه النبي ﷺ عند الفزع في النوم · رواه الترمذي، وحسنه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for fright in sleep · At-Tirmidhi, hasan (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ contre la frayeur nocturne · At-Tirmidhi, hasan (Al-Albani)"
  },
  {
   "id": "bukhari-2893",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
-  "source": "من دعاء النبي ﷺ · رواه البخاري"
+  "source": "من دعاء النبي ﷺ · رواه البخاري",
+  "source_en": "A supplication of the Prophet ﷺ · Al-Bukhari",
+  "source_fr": "Invocation du Prophète ﷺ · Al-Boukhari"
  },
  {
   "id": "bukhari-7431",
   "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
-  "source": "من دعاء النبي ﷺ عند الكرب · متفق عليه"
+  "source": "من دعاء النبي ﷺ عند الكرب · متفق عليه",
+  "source_en": "The Prophet ﷺ said it in distress · Al-Bukhari and Muslim",
+  "source_fr": "Le Prophète ﷺ la disait dans la détresse · Al-Boukhari et Mouslim"
  },
  {
   "id": "abudawud-5090",
   "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ",
-  "source": "علَّمه النبي ﷺ عند الكرب · رواه أبو داود، وحسنه الألباني"
+  "source": "علَّمه النبي ﷺ عند الكرب · رواه أبو داود، وحسنه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for distress · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ dans la détresse · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "tirmidhi-3505",
   "arabic": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-  "source": "دعوة يونس عليه السلام · رواه الترمذي، وصححه الألباني"
+  "source": "دعوة يونس عليه السلام · رواه الترمذي، وصححه الألباني",
+  "source_en": "The call of Yunus (peace be upon him) · At-Tirmidhi, sahih (al-Albani)",
+  "source_fr": "L’appel de Younous (paix sur lui) · At-Tirmidhi, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-1525",
   "arabic": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئًا",
-  "source": "علَّمه النبي ﷺ عند الكرب · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ عند الكرب · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for distress · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ dans la détresse · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-1537",
   "arabic": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
-  "source": "من دعاء النبي ﷺ إذا خاف قوماً · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ إذا خاف قوماً · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it when he feared a people · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait quand il craignait des gens · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-4563",
   "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
-  "source": "قالها إبراهيم عليه السلام ومحمد ﷺ · رواه البخاري"
+  "source": "قالها إبراهيم عليه السلام ومحمد ﷺ · رواه البخاري",
+  "source_en": "Said by Ibrahim (peace be upon him) and Muhammad ﷺ · Al-Bukhari",
+  "source_fr": "Dite par Ibrahim (paix sur lui) et Muhammad ﷺ · Al-Boukhari"
  },
  {
   "id": "muslim-7511",
   "arabic": "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ",
-  "source": "دعاء الغلام المؤمن في قصة أصحاب الأخدود · رواه مسلم"
+  "source": "دعاء الغلام المؤمن في قصة أصحاب الأخدود · رواه مسلم",
+  "source_en": "The believing boy, in the story of the Ditch · Muslim",
+  "source_fr": "Le jeune croyant, dans le récit du Fossé · Mouslim"
  },
  {
   "id": "tirmidhi-3563",
   "arabic": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
-  "source": "علَّمه النبي ﷺ لعلي · رواه الترمذي، وحسنه الألباني"
+  "source": "علَّمه النبي ﷺ لعلي · رواه الترمذي، وحسنه الألباني",
+  "source_en": "Taught by the Prophet ﷺ to Ali · At-Tirmidhi, hasan (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ à Ali · At-Tirmidhi, hasan (Al-Albani)"
  },
  {
   "id": "muslim-2126",
   "arabic": "اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
-  "source": "علَّمه النبي ﷺ عند المصيبة · رواه مسلم"
+  "source": "علَّمه النبي ﷺ عند المصيبة · رواه مسلم",
+  "source_en": "Taught by the Prophet ﷺ for hardship · Muslim",
+  "source_fr": "Enseignée par le Prophète ﷺ dans l’épreuve · Mouslim"
  },
  {
   "id": "muslim-2085",
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
-  "source": "من دعاء النبي ﷺ عند هبوب الريح · رواه مسلم"
+  "source": "من دعاء النبي ﷺ عند هبوب الريح · رواه مسلم",
+  "source_en": "The Prophet ﷺ said it when the wind blew · Muslim",
+  "source_fr": "Le Prophète ﷺ la disait quand le vent soufflait · Mouslim"
  },
  {
   "id": "abudawud-1169",
   "arabic": "اللَّهُمَّ اسْقِنَا غَيْثًا مُغِيثًا مَرِيئًا مَرِيعاً نَافِعًا غَيْرَ ضَارٍّ عَاجِلاً غَيْرَ آجِلٍ",
-  "source": "من دعاء النبي ﷺ في طلب المطر · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ في طلب المطر · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it asking for rain · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait pour demander la pluie · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-2357",
   "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
-  "source": "من دعاء النبي ﷺ عند الإفطار · رواه أبو داود، وحسنه الألباني"
+  "source": "من دعاء النبي ﷺ عند الإفطار · رواه أبو داود، وحسنه الألباني",
+  "source_en": "The Prophet ﷺ said it on breaking the fast · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait à la rupture du jeûne · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "abudawud-3729",
   "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
-  "source": "من دعاء النبي ﷺ لمن أطعمه · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ لمن أطعمه · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet’s ﷺ prayer for one who fed him · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ pour qui le nourrit · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-3854",
   "arabic": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ وَأَكَلَ طَعَامَكُمُ الأَبْرَارُ وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
-  "source": "من دعاء النبي ﷺ لمن أفطر عنده · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ لمن أفطر عنده · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet’s ﷺ prayer for his host at iftar · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ pour son hôte à l’iftar · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-2130",
   "arabic": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
-  "source": "من دعاء النبي ﷺ للمتزوج · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ للمتزوج · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet’s ﷺ prayer for the newly married · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ pour les mariés · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "ibnmajah-2825",
   "arabic": "أَسْتَوْدِعُكَ اللَّهَ الَّذِي لاَ تَضِيعُ وَدَائِعُهُ",
-  "source": "من دعاء النبي ﷺ عند توديع المسافر · رواه ابن ماجه، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ عند توديع المسافر · رواه ابن ماجه، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it to a departing traveller · Ibn Majah, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait au voyageur en partance · Ibn Majah, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-2600",
   "arabic": "أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ",
-  "source": "من دعاء النبي ﷺ عند توديع المسافر · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ عند توديع المسافر · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it to a departing traveller · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait au voyageur en partance · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "muslim-6900",
   "arabic": "سَمَّعَ سَامِعٌ بِحَمْدِ اللَّهِ وَحُسْنِ بَلاَئِهِ عَلَيْنَا رَبَّنَا صَاحِبْنَا وَأَفْضِلْ عَلَيْنَا عَائِذًا بِاللَّهِ مِنَ النَّارِ",
-  "source": "من دعاء النبي ﷺ في السفر وقت السحر · رواه مسلم"
+  "source": "من دعاء النبي ﷺ في السفر وقت السحر · رواه مسلم",
+  "source_en": "The Prophet ﷺ said it before dawn when travelling · Muslim",
+  "source_fr": "Le Prophète ﷺ la disait en voyage avant l’aube · Mouslim"
  },
  {
   "id": "muslim-6878",
   "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
-  "source": "علَّمه النبي ﷺ لمن نزل منزلاً · رواه مسلم"
+  "source": "علَّمه النبي ﷺ لمن نزل منزلاً · رواه مسلم",
+  "source_en": "Taught by the Prophet ﷺ for stopping at a place · Muslim",
+  "source_fr": "Enseignée par le Prophète ﷺ pour une halte · Mouslim"
  },
  {
   "id": "muslim-6850",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",
-  "source": "علَّمه النبي ﷺ · رواه مسلم"
+  "source": "علَّمه النبي ﷺ · رواه مسلم",
+  "source_en": "Taught by the Prophet ﷺ · Muslim",
+  "source_fr": "Enseignée par le Prophète ﷺ · Mouslim"
  },
  {
   "id": "abudawud-1516",
   "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَىَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-3730",
   "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْرًا مِنْهُ",
-  "source": "علَّمه النبي ﷺ عند الطعام · رواه أبو داود، وحسنه الألباني"
+  "source": "علَّمه النبي ﷺ عند الطعام · رواه أبو داود، وحسنه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for meals · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le repas · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "muslim-6904",
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "muslim-6944",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "muslim-6911",
   "arabic": "اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",
-  "source": "علَّمه النبي ﷺ لعلي · رواه مسلم"
+  "source": "علَّمه النبي ﷺ لعلي · رواه مسلم",
+  "source_en": "Taught by the Prophet ﷺ to Ali · Muslim",
+  "source_fr": "Enseignée par le Prophète ﷺ à Ali · Mouslim"
  },
  {
   "id": "muslim-6751",
   "arabic": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "tirmidhi-2140",
   "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
-  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · At-Tirmidhi, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · At-Tirmidhi, sahih (Al-Albani)"
  },
  {
   "id": "muslim-6896",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَشَرِّ مَا لَمْ أَعْمَلْ",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "abudawud-1554",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَمِنْ سَيِّئِ الأَسْقَامِ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "ibnmajah-3850",
   "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
-  "source": "علَّمه النبي ﷺ · رواه ابن ماجه، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ · رواه ابن ماجه، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ · Ibn Majah, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ · Ibn Majah, sahih (Al-Albani)"
  },
  {
   "id": "tirmidhi-3591",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الأَخْلاَقِ وَالأَعْمَالِ وَالأَهْوَاءِ",
-  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · At-Tirmidhi, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · At-Tirmidhi, sahih (Al-Albani)"
  },
  {
   "id": "ibnmajah-925",
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً",
-  "source": "من دعاء النبي ﷺ · رواه ابن ماجه، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه ابن ماجه، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Ibn Majah, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Ibn Majah, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-1544",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْفَقْرِ وَالْقِلَّةِ وَالذِّلَّةِ وَأَعُوذُ بِكَ مِنْ أَنْ أَظْلِمَ أَوْ أُظْلَمَ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-1547",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُوعِ فَإِنَّهُ بِئْسَ الضَّجِيعُ وَأَعُوذُ بِكَ مِنَ الْخِيَانَةِ فَإِنَّهَا بِئْسَتِ الْبِطَانَةُ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وحسنه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وحسنه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "abudawud-1551",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي وَمِنْ شَرِّ لِسَانِي وَمِنْ شَرِّ قَلْبِي وَمِنْ شَرِّ مَنِيِّي",
-  "source": "علَّمه النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-2823",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْهَرَمِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ",
-  "source": "من دعاء النبي ﷺ · رواه البخاري"
+  "source": "من دعاء النبي ﷺ · رواه البخاري",
+  "source_en": "A supplication of the Prophet ﷺ · Al-Bukhari",
+  "source_fr": "Invocation du Prophète ﷺ · Al-Boukhari"
  },
  {
   "id": "tirmidhi-3599",
   "arabic": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ وَأَعُوذُ بِاللَّهِ مِنْ حَالِ أَهْلِ النَّارِ",
-  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه الترمذي، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · At-Tirmidhi, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · At-Tirmidhi, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-6374",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَعَذَابِ الْقَبْرِ",
-  "source": "من دعاء النبي ﷺ · رواه البخاري"
+  "source": "من دعاء النبي ﷺ · رواه البخاري",
+  "source_en": "A supplication of the Prophet ﷺ · Al-Bukhari",
+  "source_fr": "Invocation du Prophète ﷺ · Al-Boukhari"
  },
  {
   "id": "abudawud-5067",
   "arabic": "اللَّهُمَّ فَاطِرَ السَّمَوَاتِ وَالأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ رَبَّ كُلِّ شَىْءٍ وَمَلِيكَهُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ",
-  "source": "علَّمه النبي ﷺ في الصباح والمساء · رواه أبو داود، وصححه الألباني"
+  "source": "علَّمه النبي ﷺ في الصباح والمساء · رواه أبو داود، وصححه الألباني",
+  "source_en": "Taught by the Prophet ﷺ for morning and evening · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Enseignée par le Prophète ﷺ pour le matin et le soir · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-5068",
   "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
-  "source": "من دعاء النبي ﷺ في الصباح · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ في الصباح · رواه أبو داود، وصححه الألباني",
+  "source_en": "The Prophet ﷺ said it in the morning · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait le matin · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-1549",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ صَلاَةٍ لاَ تَنْفَعُ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "abudawud-5090-part2",
   "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي لاَ إِلَهَ إِلاَّ أَنْتَ",
-  "source": "من دعاء النبي ﷺ في الصباح والمساء · رواه أبو داود، وحسنه الألباني"
+  "source": "من دعاء النبي ﷺ في الصباح والمساء · رواه أبو داود، وحسنه الألباني",
+  "source_en": "The Prophet ﷺ said it morning and evening · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait matin et soir · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "abudawud-1548",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الأَرْبَعِ مِنْ عِلْمٍ لاَ يَنْفَعُ وَمِنْ قَلْبٍ لاَ يَخْشَعُ وَمِنْ نَفْسٍ لاَ تَشْبَعُ وَمِنْ دُعَاءٍ لاَ يُسْمَعُ",
-  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه أبو داود، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · Abu Dawud, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · Abou Daoud, sahih (Al-Albani)"
  },
  {
   "id": "bukhari-4522",
   "arabic": "اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-  "source": "من دعاء النبي ﷺ · رواه البخاري"
+  "source": "من دعاء النبي ﷺ · رواه البخاري",
+  "source_en": "A supplication of the Prophet ﷺ · Al-Bukhari",
+  "source_fr": "Invocation du Prophète ﷺ · Al-Boukhari"
  },
  {
   "id": "muslim-6912",
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ",
-  "source": "من دعاء النبي ﷺ · رواه مسلم"
+  "source": "من دعاء النبي ﷺ · رواه مسلم",
+  "source_en": "A supplication of the Prophet ﷺ · Muslim",
+  "source_fr": "Invocation du Prophète ﷺ · Mouslim"
  },
  {
   "id": "bukhari-5743",
   "arabic": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا",
-  "source": "من دعاء النبي ﷺ للمريض · رواه البخاري"
+  "source": "من دعاء النبي ﷺ للمريض · رواه البخاري",
+  "source_en": "The Prophet’s ﷺ prayer for the sick · Al-Bukhari",
+  "source_fr": "Invocation du Prophète ﷺ pour le malade · Al-Boukhari"
  },
  {
   "id": "abudawud-5090-part3",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ لاَ إِلَهَ إِلاَّ أَنْتَ",
-  "source": "من دعاء النبي ﷺ في الصباح والمساء · رواه أبو داود، وحسنه الألباني"
+  "source": "من دعاء النبي ﷺ في الصباح والمساء · رواه أبو داود، وحسنه الألباني",
+  "source_en": "The Prophet ﷺ said it morning and evening · Abu Dawud, hasan (al-Albani)",
+  "source_fr": "Le Prophète ﷺ la disait matin et soir · Abou Daoud, hasan (Al-Albani)"
  },
  {
   "id": "nasai-5488",
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَشَمَاتَةِ الأَعْدَاءِ",
-  "source": "من دعاء النبي ﷺ · رواه النسائي، وصححه الألباني"
+  "source": "من دعاء النبي ﷺ · رواه النسائي، وصححه الألباني",
+  "source_en": "A supplication of the Prophet ﷺ · An-Nasa’i, sahih (al-Albani)",
+  "source_fr": "Invocation du Prophète ﷺ · An-Nassaï, sahih (Al-Albani)"
  },
  {
   "id": "quran-2-127",
   "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
-  "source": "دعاء إبراهيم وإسماعيل عليهما السلام · سورة البقرة 127"
+  "source": "دعاء إبراهيم وإسماعيل عليهما السلام · سورة البقرة 127",
+  "source_en": "Ibrahim and Isma’il (peace be upon them) · Quran, Al-Baqarah 127",
+  "source_fr": "Ibrahim et Ismaïl (paix sur eux) · Coran, Al-Baqarah 127"
  },
  {
   "id": "quran-2-128",
   "arabic": "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
-  "source": "دعاء إبراهيم وإسماعيل عليهما السلام · سورة البقرة 128"
+  "source": "دعاء إبراهيم وإسماعيل عليهما السلام · سورة البقرة 128",
+  "source_en": "Ibrahim and Isma’il (peace be upon them) · Quran, Al-Baqarah 128",
+  "source_fr": "Ibrahim et Ismaïl (paix sur eux) · Coran, Al-Baqarah 128"
  },
  {
   "id": "quran-2-250",
   "arabic": "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
-  "source": "دعاء أتباع طالوت · سورة البقرة 250"
+  "source": "دعاء أتباع طالوت · سورة البقرة 250",
+  "source_en": "The followers of Talut (Saul) · Quran, Al-Baqarah 250",
+  "source_fr": "Les compagnons de Talout (Saül) · Coran, Al-Baqarah 250"
  },
  {
   "id": "quran-2-285",
   "arabic": "سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ",
-  "source": "دعاء المؤمنين · سورة البقرة 285"
+  "source": "دعاء المؤمنين · سورة البقرة 285",
+  "source_en": "A supplication of the believers · Quran, Al-Baqarah 285",
+  "source_fr": "Invocation des croyants · Coran, Al-Baqarah 285"
  },
  {
   "id": "quran-3-8",
   "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ",
-  "source": "دعاء الراسخين في العلم · سورة آل عمران 8"
+  "source": "دعاء الراسخين في العلم · سورة آل عمران 8",
+  "source_en": "Those firmly rooted in knowledge · Quran, Al Imran 8",
+  "source_fr": "Les enracinés dans la science · Coran, Al Imran 8"
  },
  {
   "id": "quran-3-16",
   "arabic": "رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ",
-  "source": "دعاء المتقين · سورة آل عمران 16"
+  "source": "دعاء المتقين · سورة آل عمران 16",
+  "source_en": "A supplication of the God-fearing · Quran, Al Imran 16",
+  "source_fr": "Invocation des pieux · Coran, Al Imran 16"
  },
  {
   "id": "quran-3-38",
   "arabic": "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
-  "source": "دعاء زكريا عليه السلام · سورة آل عمران 38"
+  "source": "دعاء زكريا عليه السلام · سورة آل عمران 38",
+  "source_en": "Zakariyya (peace be upon him) · Quran, Al Imran 38",
+  "source_fr": "Zakariyya (paix sur lui) · Coran, Al Imran 38"
  },
  {
   "id": "quran-3-53",
   "arabic": "رَبَّنَا آمَنَّا بِمَا أَنْزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",
-  "source": "دعاء الحواريين · سورة آل عمران 53"
+  "source": "دعاء الحواريين · سورة آل عمران 53",
+  "source_en": "The disciples of ’Isa (peace be upon him) · Quran, Al Imran 53",
+  "source_fr": "Les apôtres de ’Issa (paix sur lui) · Coran, Al Imran 53"
  },
  {
   "id": "quran-3-147",
   "arabic": "رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
-  "source": "دعاء الربانيين مع أنبيائهم · سورة آل عمران 147"
+  "source": "دعاء الربانيين مع أنبيائهم · سورة آل عمران 147",
+  "source_en": "The devoted who stood with their prophets · Quran, Al Imran 147",
+  "source_fr": "Les dévoués aux côtés de leurs prophètes · Coran, Al Imran 147"
  },
  {
   "id": "quran-3-191",
   "arabic": "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
-  "source": "دعاء أولي الألباب · سورة آل عمران 191"
+  "source": "دعاء أولي الألباب · سورة آل عمران 191",
+  "source_en": "People of understanding · Quran, Al Imran 191",
+  "source_fr": "Les doués d’intelligence · Coran, Al Imran 191"
  },
  {
   "id": "quran-3-193",
   "arabic": "رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا ۚ رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
-  "source": "دعاء أولي الألباب · سورة آل عمران 193"
+  "source": "دعاء أولي الألباب · سورة آل عمران 193",
+  "source_en": "People of understanding · Quran, Al Imran 193",
+  "source_fr": "Les doués d’intelligence · Coran, Al Imran 193"
  },
  {
   "id": "quran-3-194",
   "arabic": "رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ",
-  "source": "دعاء أولي الألباب · سورة آل عمران 194"
+  "source": "دعاء أولي الألباب · سورة آل عمران 194",
+  "source_en": "People of understanding · Quran, Al Imran 194",
+  "source_fr": "Les doués d’intelligence · Coran, Al Imran 194"
  },
  {
   "id": "quran-5-83",
   "arabic": "رَبَّنَا آمَنَّا فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",
-  "source": "دعاء المؤمنين من أهل الكتاب · سورة المائدة 83"
+  "source": "دعاء المؤمنين من أهل الكتاب · سورة المائدة 83",
+  "source_en": "Believers among the People of the Book · Quran, Al-Ma’idah 83",
+  "source_fr": "Des croyants parmi les gens du Livre · Coran, Al-Ma’idah 83"
  },
  {
   "id": "quran-7-23",
   "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
-  "source": "دعاء آدم وحواء عليهما السلام · سورة الأعراف 23"
+  "source": "دعاء آدم وحواء عليهما السلام · سورة الأعراف 23",
+  "source_en": "Adam and Hawwa (peace be upon them) · Quran, Al-A’raf 23",
+  "source_fr": "Adam et Hawwa (paix sur eux) · Coran, Al-A’raf 23"
  },
  {
   "id": "quran-7-47",
   "arabic": "رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ",
-  "source": "دعاء أصحاب الأعراف · سورة الأعراف 47"
+  "source": "دعاء أصحاب الأعراف · سورة الأعراف 47",
+  "source_en": "The people of the Heights · Quran, Al-A’raf 47",
+  "source_fr": "Les gens d’Al-A’raf · Coran, Al-A’raf 47"
  },
  {
   "id": "quran-7-89",
   "arabic": "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنْتَ خَيْرُ الْفَاتِحِينَ",
-  "source": "دعاء شعيب عليه السلام · سورة الأعراف 89"
+  "source": "دعاء شعيب عليه السلام · سورة الأعراف 89",
+  "source_en": "Shu’ayb (peace be upon him) · Quran, Al-A’raf 89",
+  "source_fr": "Chou’ayb (paix sur lui) · Coran, Al-A’raf 89"
  },
  {
   "id": "quran-7-126",
   "arabic": "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ",
-  "source": "دعاء سحرة فرعون بعد إيمانهم · سورة الأعراف 126"
+  "source": "دعاء سحرة فرعون بعد إيمانهم · سورة الأعراف 126",
+  "source_en": "Pharaoh’s sorcerers, once they believed · Quran, Al-A’raf 126",
+  "source_fr": "Les magiciens de Pharaon devenus croyants · Coran, Al-A’raf 126"
  },
  {
   "id": "quran-7-151",
   "arabic": "رَبِّ اغْفِرْ لِي وَلِأَخِي وَأَدْخِلْنَا فِي رَحْمَتِكَ ۖ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ",
-  "source": "دعاء موسى عليه السلام · سورة الأعراف 151"
+  "source": "دعاء موسى عليه السلام · سورة الأعراف 151",
+  "source_en": "Musa (peace be upon him) · Quran, Al-A’raf 151",
+  "source_fr": "Moussa (paix sur lui) · Coran, Al-A’raf 151"
  },
  {
   "id": "quran-7-155",
   "arabic": "أَنْتَ وَلِيُّنَا فَاغْفِرْ لَنَا وَارْحَمْنَا ۖ وَأَنْتَ خَيْرُ الْغَافِرِينَ",
-  "source": "دعاء موسى عليه السلام · سورة الأعراف 155"
+  "source": "دعاء موسى عليه السلام · سورة الأعراف 155",
+  "source_en": "Musa (peace be upon him) · Quran, Al-A’raf 155",
+  "source_fr": "Moussa (paix sur lui) · Coran, Al-A’raf 155"
  },
  {
   "id": "quran-9-129",
   "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
-  "source": "مما أمر الله به نبيه ﷺ · سورة التوبة 129"
+  "source": "مما أمر الله به نبيه ﷺ · سورة التوبة 129",
+  "source_en": "Allah told His Prophet ﷺ to say it · Quran, At-Tawbah 129",
+  "source_fr": "Allah l’a ordonnée à Son Prophète ﷺ · Coran, At-Tawbah 129"
  },
  {
   "id": "quran-10-85",
   "arabic": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلْقَوْمِ الظَّالِمِينَ",
-  "source": "دعاء قوم موسى المؤمنين · سورة يونس 85"
+  "source": "دعاء قوم موسى المؤمنين · سورة يونس 85",
+  "source_en": "The believers among Musa’s people · Quran, Yunus 85",
+  "source_fr": "Les croyants du peuple de Moussa · Coran, Yunus 85"
  },
  {
   "id": "quran-11-47",
   "arabic": "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُنْ مِنَ الْخَاسِرِينَ",
-  "source": "دعاء نوح عليه السلام · سورة هود 47"
+  "source": "دعاء نوح عليه السلام · سورة هود 47",
+  "source_en": "Nuh (peace be upon him) · Quran, Hud 47",
+  "source_fr": "Nouh (paix sur lui) · Coran, Hud 47"
  },
  {
   "id": "quran-12-101",
   "arabic": "رَبِّ قَدْ آتَيْتَنِي مِنَ الْمُلْكِ وَعَلَّمْتَنِي مِنْ تَأْوِيلِ الْأَحَادِيثِ ۚ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ أَنْتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ ۖ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",
-  "source": "دعاء يوسف عليه السلام · سورة يوسف 101"
+  "source": "دعاء يوسف عليه السلام · سورة يوسف 101",
+  "source_en": "Yusuf (peace be upon him) · Quran, Yusuf 101",
+  "source_fr": "Youssouf (paix sur lui) · Coran, Yusuf 101"
  },
  {
   "id": "quran-14-40",
   "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
-  "source": "دعاء إبراهيم عليه السلام · سورة إبراهيم 40"
+  "source": "دعاء إبراهيم عليه السلام · سورة إبراهيم 40",
+  "source_en": "Ibrahim (peace be upon him) · Quran, Ibrahim 40",
+  "source_fr": "Ibrahim (paix sur lui) · Coran, Ibrahim 40"
  },
  {
   "id": "quran-14-41",
   "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
-  "source": "دعاء إبراهيم عليه السلام · سورة إبراهيم 41"
+  "source": "دعاء إبراهيم عليه السلام · سورة إبراهيم 41",
+  "source_en": "Ibrahim (peace be upon him) · Quran, Ibrahim 41",
+  "source_fr": "Ibrahim (paix sur lui) · Coran, Ibrahim 41"
  },
  {
   "id": "quran-17-24",
   "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-  "source": "مما أمر الله به في الدعاء للوالدين · سورة الإسراء 24"
+  "source": "مما أمر الله به في الدعاء للوالدين · سورة الإسراء 24",
+  "source_en": "Commanded by Allah, for one’s parents · Quran, Al-Isra 24",
+  "source_fr": "Ordonnée par Allah, pour les parents · Coran, Al-Isra 24"
  },
  {
   "id": "quran-17-80",
   "arabic": "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا",
-  "source": "مما أمر الله به نبيه ﷺ · سورة الإسراء 80"
+  "source": "مما أمر الله به نبيه ﷺ · سورة الإسراء 80",
+  "source_en": "Allah told His Prophet ﷺ to say it · Quran, Al-Isra 80",
+  "source_fr": "Allah l’a ordonnée à Son Prophète ﷺ · Coran, Al-Isra 80"
  },
  {
   "id": "quran-18-10",
   "arabic": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
-  "source": "دعاء أصحاب الكهف · سورة الكهف 10"
+  "source": "دعاء أصحاب الكهف · سورة الكهف 10",
+  "source_en": "The people of the Cave · Quran, Al-Kahf 10",
+  "source_fr": "Les gens de la Caverne · Coran, Al-Kahf 10"
  },
  {
   "id": "quran-20-25-28",
   "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي",
-  "source": "دعاء موسى عليه السلام · سورة طه 25-28"
+  "source": "دعاء موسى عليه السلام · سورة طه 25-28",
+  "source_en": "Musa (peace be upon him) · Quran, Ta-Ha 25-28",
+  "source_fr": "Moussa (paix sur lui) · Coran, Ta-Ha 25-28"
  },
  {
   "id": "quran-20-114",
   "arabic": "رَبِّ زِدْنِي عِلْمًا",
-  "source": "مما أمر الله به نبيه ﷺ · سورة طه 114"
+  "source": "مما أمر الله به نبيه ﷺ · سورة طه 114",
+  "source_en": "Allah told His Prophet ﷺ to say it · Quran, Ta-Ha 114",
+  "source_fr": "Allah l’a ordonnée à Son Prophète ﷺ · Coran, Ta-Ha 114"
  },
  {
   "id": "quran-21-83",
   "arabic": "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ",
-  "source": "دعاء أيوب عليه السلام · سورة الأنبياء 83"
+  "source": "دعاء أيوب عليه السلام · سورة الأنبياء 83",
+  "source_en": "Ayyub (peace be upon him) · Quran, Al-Anbiya 83",
+  "source_fr": "Ayyoub (paix sur lui) · Coran, Al-Anbiya 83"
  },
  {
   "id": "quran-21-89",
   "arabic": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ",
-  "source": "دعاء زكريا عليه السلام · سورة الأنبياء 89"
+  "source": "دعاء زكريا عليه السلام · سورة الأنبياء 89",
+  "source_en": "Zakariyya (peace be upon him) · Quran, Al-Anbiya 89",
+  "source_fr": "Zakariyya (paix sur lui) · Coran, Al-Anbiya 89"
  },
  {
   "id": "quran-23-29",
   "arabic": "رَبِّ أَنْزِلْنِي مُنْزَلًا مُبَارَكًا وَأَنْتَ خَيْرُ الْمُنْزِلِينَ",
-  "source": "مما أمر الله به نوحًا عليه السلام · سورة المؤمنون 29"
+  "source": "مما أمر الله به نوحًا عليه السلام · سورة المؤمنون 29",
+  "source_en": "Allah told Nuh (peace be upon him) to say it · Quran, Al-Mu’minun 29",
+  "source_fr": "Allah l’a ordonnée à Nouh (paix sur lui) · Coran, Al-Mu’minun 29"
  },
  {
   "id": "quran-23-97-98",
   "arabic": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ",
-  "source": "مما أمر الله به نبيه ﷺ · سورة المؤمنون 97-98"
+  "source": "مما أمر الله به نبيه ﷺ · سورة المؤمنون 97-98",
+  "source_en": "Allah told His Prophet ﷺ to say it · Quran, Al-Mu’minun 97-98",
+  "source_fr": "Allah l’a ordonnée à Son Prophète ﷺ · Coran, Al-Mu’minun 97-98"
  },
  {
   "id": "quran-23-109",
   "arabic": "رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ",
-  "source": "دعاء عباد الله المؤمنين · سورة المؤمنون 109"
+  "source": "دعاء عباد الله المؤمنين · سورة المؤمنون 109",
+  "source_en": "Allah’s believing servants · Quran, Al-Mu’minun 109",
+  "source_fr": "Les serviteurs croyants d’Allah · Coran, Al-Mu’minun 109"
  },
  {
   "id": "quran-23-118",
   "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ",
-  "source": "مما أمر الله به نبيه ﷺ · سورة المؤمنون 118"
+  "source": "مما أمر الله به نبيه ﷺ · سورة المؤمنون 118",
+  "source_en": "Allah told His Prophet ﷺ to say it · Quran, Al-Mu’minun 118",
+  "source_fr": "Allah l’a ordonnée à Son Prophète ﷺ · Coran, Al-Mu’minun 118"
  },
  {
   "id": "quran-25-65",
   "arabic": "رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا",
-  "source": "دعاء عباد الرحمن · سورة الفرقان 65"
+  "source": "دعاء عباد الرحمن · سورة الفرقان 65",
+  "source_en": "The servants of the Most Merciful · Quran, Al-Furqan 65",
+  "source_fr": "Les serviteurs du Tout Miséricordieux · Coran, Al-Furqan 65"
  },
  {
   "id": "quran-25-74",
   "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
-  "source": "دعاء عباد الرحمن · سورة الفرقان 74"
+  "source": "دعاء عباد الرحمن · سورة الفرقان 74",
+  "source_en": "The servants of the Most Merciful · Quran, Al-Furqan 74",
+  "source_fr": "Les serviteurs du Tout Miséricordieux · Coran, Al-Furqan 74"
  },
  {
   "id": "quran-26-83-85",
   "arabic": "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ وَاجْعَلْنِي مِنْ وَرَثَةِ جَنَّةِ النَّعِيمِ",
-  "source": "دعاء إبراهيم عليه السلام · سورة الشعراء 83-85"
+  "source": "دعاء إبراهيم عليه السلام · سورة الشعراء 83-85",
+  "source_en": "Ibrahim (peace be upon him) · Quran, Ash-Shu’ara 83-85",
+  "source_fr": "Ibrahim (paix sur lui) · Coran, Ash-Shu’ara 83-85"
  },
  {
   "id": "quran-27-19",
   "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ",
-  "source": "دعاء سليمان عليه السلام · سورة النمل 19"
+  "source": "دعاء سليمان عليه السلام · سورة النمل 19",
+  "source_en": "Sulayman (peace be upon him) · Quran, An-Naml 19",
+  "source_fr": "Soulayman (paix sur lui) · Coran, An-Naml 19"
  },
  {
   "id": "quran-28-16",
   "arabic": "رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي",
-  "source": "دعاء موسى عليه السلام · سورة القصص 16"
+  "source": "دعاء موسى عليه السلام · سورة القصص 16",
+  "source_en": "Musa (peace be upon him) · Quran, Al-Qasas 16",
+  "source_fr": "Moussa (paix sur lui) · Coran, Al-Qasas 16"
  },
  {
   "id": "quran-28-21",
   "arabic": "رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ",
-  "source": "دعاء موسى عليه السلام · سورة القصص 21"
+  "source": "دعاء موسى عليه السلام · سورة القصص 21",
+  "source_en": "Musa (peace be upon him) · Quran, Al-Qasas 21",
+  "source_fr": "Moussa (paix sur lui) · Coran, Al-Qasas 21"
  },
  {
   "id": "quran-28-24",
   "arabic": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
-  "source": "دعاء موسى عليه السلام · سورة القصص 24"
+  "source": "دعاء موسى عليه السلام · سورة القصص 24",
+  "source_en": "Musa (peace be upon him) · Quran, Al-Qasas 24",
+  "source_fr": "Moussa (paix sur lui) · Coran, Al-Qasas 24"
  },
  {
   "id": "quran-29-30",
   "arabic": "رَبِّ انْصُرْنِي عَلَى الْقَوْمِ الْمُفْسِدِينَ",
-  "source": "دعاء لوط عليه السلام · سورة العنكبوت 30"
+  "source": "دعاء لوط عليه السلام · سورة العنكبوت 30",
+  "source_en": "Lut (peace be upon him) · Quran, Al-’Ankabut 30",
+  "source_fr": "Lout (paix sur lui) · Coran, Al-’Ankabut 30"
  },
  {
   "id": "quran-37-100",
   "arabic": "رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",
-  "source": "دعاء إبراهيم عليه السلام · سورة الصافات 100"
+  "source": "دعاء إبراهيم عليه السلام · سورة الصافات 100",
+  "source_en": "Ibrahim (peace be upon him) · Quran, As-Saffat 100",
+  "source_fr": "Ibrahim (paix sur lui) · Coran, As-Saffat 100"
  },
  {
   "id": "quran-46-15",
   "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ",
-  "source": "دعاء الإنسان الشاكر · سورة الأحقاف 15"
+  "source": "دعاء الإنسان الشاكر · سورة الأحقاف 15",
+  "source_en": "A grateful person · Quran, Al-Ahqaf 15",
+  "source_fr": "L’homme reconnaissant · Coran, Al-Ahqaf 15"
  },
  {
   "id": "quran-59-10",
   "arabic": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ",
-  "source": "دعاء المؤمنين · سورة الحشر 10"
+  "source": "دعاء المؤمنين · سورة الحشر 10",
+  "source_en": "A supplication of the believers · Quran, Al-Hashr 10",
+  "source_fr": "Invocation des croyants · Coran, Al-Hashr 10"
  },
  {
   "id": "quran-60-4",
   "arabic": "رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ",
-  "source": "دعاء إبراهيم عليه السلام ومن معه · سورة الممتحنة 4"
+  "source": "دعاء إبراهيم عليه السلام ومن معه · سورة الممتحنة 4",
+  "source_en": "Ibrahim (peace be upon him) and those with him · Quran, Al-Mumtahanah 4",
+  "source_fr": "Ibrahim (paix sur lui) et ses compagnons · Coran, Al-Mumtahanah 4"
  },
  {
   "id": "quran-60-5",
   "arabic": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ",
-  "source": "دعاء إبراهيم عليه السلام ومن معه · سورة الممتحنة 5"
+  "source": "دعاء إبراهيم عليه السلام ومن معه · سورة الممتحنة 5",
+  "source_en": "Ibrahim (peace be upon him) and those with him · Quran, Al-Mumtahanah 5",
+  "source_fr": "Ibrahim (paix sur lui) et ses compagnons · Coran, Al-Mumtahanah 5"
  },
  {
   "id": "quran-66-8",
   "arabic": "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
-  "source": "دعاء المؤمنين يوم القيامة · سورة التحريم 8"
+  "source": "دعاء المؤمنين يوم القيامة · سورة التحريم 8",
+  "source_en": "The believers on the Day of Rising · Quran, At-Tahrim 8",
+  "source_fr": "Les croyants au Jour de la Résurrection · Coran, At-Tahrim 8"
  },
  {
   "id": "quran-66-11",
   "arabic": "رَبِّ ابْنِ لِي عِنْدَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِنْ فِرْعَوْنَ وَعَمَلِهِ وَنَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ",
-  "source": "دعاء امرأة فرعون · سورة التحريم 11"
+  "source": "دعاء امرأة فرعون · سورة التحريم 11",
+  "source_en": "The wife of Pharaoh · Quran, At-Tahrim 11",
+  "source_fr": "La femme de Pharaon · Coran, At-Tahrim 11"
  },
  {
   "id": "quran-71-28",
   "arabic": "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَلَا تَزِدِ الظَّالِمِينَ إِلَّا تَبَارًا",
-  "source": "دعاء نوح عليه السلام · سورة نوح 28"
+  "source": "دعاء نوح عليه السلام · سورة نوح 28",
+  "source_en": "Nuh (peace be upon him) · Quran, Nuh 28",
+  "source_fr": "Nouh (paix sur lui) · Coran, Nuh 28"
  },
  {
   "id": "quran-26-169",
   "arabic": "رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ",
-  "source": "دعاء لوط عليه السلام · سورة الشعراء 169"
+  "source": "دعاء لوط عليه السلام · سورة الشعراء 169",
+  "source_en": "Lut (peace be upon him) · Quran, Ash-Shu’ara 169",
+  "source_fr": "Lout (paix sur lui) · Coran, Ash-Shu’ara 169"
  }
 ]

@@ -17,12 +17,14 @@ private val SIZES = (32 downTo 22).map { it.toFloat() }
 private const val MAX_LINES = 3
 
 /** At most two lines under the dua. */
-private fun Card.sourceLayout(source: String): StaticLayout {
+private fun Card.sourceLayout(source: String, rtl: Boolean): StaticLayout {
+    fun at(size: Float) =
+        paragraph(source, paint(if (rtl) arabic else kufi, if (rtl) size else size - 1), width - 36 * unit, rtl)
     var size = 14f
-    var layout = paragraph(source, paint(arabic, size), width - 36 * unit, rtl = true)
+    var layout = at(size)
     while (layout.lineCount > 2 && size > 9f) {
         size -= 1f
-        layout = paragraph(source, paint(arabic, size), width - 36 * unit, rtl = true)
+        layout = at(size)
     }
     return layout
 }
@@ -37,11 +39,12 @@ private fun Card.duaLayout(dua: String, sourceHeight: Int): StaticLayout? {
 }
 
 /** Whether the whole of [dua] can be shown on this card. A dua is never cut off. */
-fun Card.fits(dua: Dua): Boolean = duaLayout(dua.arabic, sourceLayout(dua.source).height) != null
+fun Card.fits(dua: Dua, language: String): Boolean =
+    duaLayout(dua.arabic, sourceLayout(dua.sourceIn(language), language == "ar").height) != null
 
 /** The dua large in the middle and its source at the bottom. A tap anywhere shows another. */
 fun Card.drawDua(content: DuaContent) {
-    val source = sourceLayout(content.source)
+    val source = sourceLayout(content.source, content.rtl)
     val bottom = height - 10 * unit
     draw(source, (width - source.width) / 2f, bottom - source.height)
 

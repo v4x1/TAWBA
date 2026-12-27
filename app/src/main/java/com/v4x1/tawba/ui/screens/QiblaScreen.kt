@@ -134,6 +134,8 @@ private fun degreesText(degrees: Double): String =
 @Composable
 private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
+    val letters = listOf(R.string.compass_north, R.string.compass_east, R.string.compass_south, R.string.compass_west)
+        .map { stringResource(it) }
     Canvas(modifier) {
         val radius = size.minDimension / 2 - 14.dp.toPx()
 
@@ -170,7 +172,7 @@ private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: M
         }
 
         // Letters stay upright while they travel around the dial.
-        listOf("N" to 0.0, "E" to 90.0, "S" to 180.0, "W" to 270.0).forEach { (letter, angle) ->
+        letters.zip(listOf(0.0, 90.0, 180.0, 270.0)).forEach { (letter, angle) ->
             drawLetter(measurer, letter, point(angle - heading, radius - 30.dp.toPx()))
         }
 
