@@ -273,7 +273,7 @@ private fun Page(
                         color = Gold,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(16.dp))
                             .background(Gold.copy(alpha = 0.14f))
                             .padding(horizontal = 14.dp, vertical = 6.dp),
                     )

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.5.2 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.5.3 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.5.2 beta** (latest) | 15 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.2/Tawba-0.5.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.2) |
+| **0.5.3 beta** (latest) | 16 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.3/Tawba-0.5.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.3) |
+| 0.5.2 beta | 15 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.2/Tawba-0.5.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.2) |
 | 0.5.1 beta | 14 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.1/Tawba-0.5.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.1) |
 | 0.5.0 beta | 13 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.0/Tawba-0.5.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.0) |
 | 0.4.8 beta | 12 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.8/Tawba-0.4.8.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.8) |
@@ -104,6 +105,12 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.5.3
+
+- Adhkar: shorter lists, only the most important ones with strong sources (66 cards instead of 102)
+- Adhkar: put in the order of the Sunnah after the prayer, before sleep, around the adhan and on a journey
+- Adhkar: the blessings on the Prophet ﷺ after the adhan are added, and a few translation mistakes are fixed
 
 ### New in 0.5.2
 
