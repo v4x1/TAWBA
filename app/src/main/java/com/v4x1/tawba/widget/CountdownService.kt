@@ -108,6 +108,7 @@ class CountdownService : Service() {
     companion object {
         /** Whether the countdowns are being redrawn, so that they may be drawn as pictures. */
         @Volatile
+        @Volatile
         var running = false
             private set
 

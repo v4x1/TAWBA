@@ -1,8 +1,6 @@
 package com.v4x1.tawba.ui.screens
 
 import android.Manifest
-import android.content.Intent
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -17,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -49,7 +47,7 @@ fun LocationScreen(onDone: () -> Unit, viewModel: LocationViewModel = hiltViewMo
     val saved by viewModel.saved.collectAsStateWithLifecycle()
     val active by viewModel.active.collectAsStateWithLifecycle()
     val gps by viewModel.gps.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val guess by viewModel.guess.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { viewModel.done.collect { onDone() } }
 
@@ -76,21 +74,16 @@ fun LocationScreen(onDone: () -> Unit, viewModel: LocationViewModel = hiltViewMo
             textAlign = TextAlign.Center,
         )
 
-        when (gps) {
-            GpsStatus.SEARCHING -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            GpsStatus.DENIED -> Problem(R.string.gps_denied) {
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        android.net.Uri.fromParts("package", context.packageName, null),
-                    ),
-                )
+        if (gps == GpsStatus.SEARCHING) LinearProgressIndicator(Modifier.fillMaxWidth())
+        GpsProblem(gps)
+
+        // When the phone cannot say where it is, its time zone usually can, in one tap.
+        guess?.let { city ->
+            if (gps != GpsStatus.IDLE && gps != GpsStatus.SEARCHING) {
+                OutlinedButton(onClick = { viewModel.select(city) }) {
+                    Text(stringResource(R.string.action_use_city, city.displayName(appLanguage())))
+                }
             }
-            GpsStatus.DISABLED -> Problem(R.string.gps_disabled) {
-                context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-            }
-            GpsStatus.FAILED -> Text(stringResource(R.string.gps_failed), textAlign = TextAlign.Center)
-            GpsStatus.IDLE -> Unit
         }
 
         OutlinedTextField(
@@ -124,14 +117,6 @@ fun LocationScreen(onDone: () -> Unit, viewModel: LocationViewModel = hiltViewMo
             style = MaterialTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
         )
-    }
-}
-
-@Composable
-private fun Problem(message: Int, onFix: () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(message), textAlign = TextAlign.Center)
-        TextButton(onClick = onFix) { Text(stringResource(R.string.action_open_settings)) }
     }
 }
 

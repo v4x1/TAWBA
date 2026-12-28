@@ -24,6 +24,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +45,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
+import com.v4x1.tawba.data.ClockFormat
+import com.v4x1.tawba.domain.DayTimes
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Season
 import com.v4x1.tawba.ui.appLanguage
@@ -65,6 +68,7 @@ import com.v4x1.tawba.ui.theme.Surface
 import com.v4x1.tawba.ui.theme.headingFont
 import com.v4x1.tawba.ui.time
 import java.time.DayOfWeek
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -95,7 +99,14 @@ fun PrayerScreen(
                     Text(stringResource(R.string.times_unavailable), textAlign = TextAlign.Center)
                 } else {
                     NotificationBanner()
-                    PrayerList(current)
+                    // Only what the list shows, so that it is not redrawn at every second of the countdown.
+                    PrayerList(
+                        day = current.day,
+                        now = current.moment?.current,
+                        friday = current.date.dayOfWeek == DayOfWeek.FRIDAY,
+                        zoneId = current.zone.id,
+                        clockFormat = current.clockFormat,
+                    )
                     OutlinedButton(onClick = onOpenTimetable, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.timetable_title))
                     }
@@ -303,11 +314,10 @@ private fun NoPlaceCard(onOpenLocation: () -> Unit) {
  * as the design requires.
  */
 @Composable
-private fun PrayerList(state: PrayerUiState.Ready) {
-    val day = state.day ?: return
+private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: String, clockFormat: ClockFormat) {
     val arabic = appLanguage() == "ar"
-    val friday = state.date.dayOfWeek == DayOfWeek.FRIDAY
-    val formatter = rememberTimeFormatter(state.clockFormat)
+    val formatter = rememberTimeFormatter(clockFormat)
+    val zone = remember(zoneId) { ZoneId.of(zoneId) }
     val shape = RoundedCornerShape(18.dp)
     val timeWidth = with(LocalDensity.current) { 92.sp.toDp() }
 
@@ -321,7 +331,7 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                 .padding(6.dp),
         ) {
             Prayer.entries.forEach { prayer ->
-                val current = state.moment?.current == prayer
+                val current = now == prayer
                 val textColor = if (current) Night else Cream
                 Row(
                     modifier = Modifier
@@ -351,7 +361,7 @@ private fun PrayerList(state: PrayerUiState.Ready) {
                             .weight(1f),
                     )
                     Text(
-                        formatter.time(day.at(prayer), state.zone),
+                        formatter.time(day.at(prayer), zone),
                         fontSize = 20.sp,
                         color = textColor,
                         textAlign = TextAlign.End,

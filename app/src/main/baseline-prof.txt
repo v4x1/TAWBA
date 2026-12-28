@@ -1,0 +1,3 @@
+# Compiled ahead of time when the app is installed, so that screens open without a pause.
+HSPLcom/v4x1/tawba/**;->**(**)**
+Lcom/v4x1/tawba/**;

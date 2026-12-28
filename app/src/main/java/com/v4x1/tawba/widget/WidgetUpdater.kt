@@ -22,9 +22,11 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** Redraws the home screen widgets and sets the alarm for the next time they have to change. */
 @Singleton
@@ -49,7 +51,10 @@ class WidgetUpdater @Inject constructor(
         update()
     }
 
-    suspend fun update() = lock.withLock {
+    /** Painting the pictures takes long enough to make the screen stutter, so never on the main thread. */
+    suspend fun update() = withContext(Dispatchers.Default) { redraw() }
+
+    private suspend fun redraw() = lock.withLock {
         // Some devices have no home screen widgets at all.
         val manager = AppWidgetManager.getInstance(context) ?: return@withLock
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return@withLock

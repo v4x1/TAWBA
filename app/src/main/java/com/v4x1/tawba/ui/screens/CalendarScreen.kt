@@ -138,6 +138,8 @@ private fun MonthHeader(state: CalendarState, locale: Locale, viewModel: Calenda
 @Composable
 private fun MonthGrid(state: CalendarState, locale: Locale, onSelect: (LocalDate) -> Unit) {
     val style = if (locale.language == "ar") TextStyle.NARROW else TextStyle.SHORT
+    // Read once for all the days, not once in each of them.
+    val months = stringArrayResource(R.array.hijri_months)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -164,7 +166,7 @@ private fun MonthGrid(state: CalendarState, locale: Locale, onSelect: (LocalDate
                     if (date == null) {
                         Spacer(Modifier.weight(1f))
                     } else {
-                        DayCell(state, date, Modifier.weight(1f)) { onSelect(date) }
+                        DayCell(state, date, months, Modifier.weight(1f)) { onSelect(date) }
                     }
                 }
             }
@@ -173,7 +175,13 @@ private fun MonthGrid(state: CalendarState, locale: Locale, onSelect: (LocalDate
 }
 
 @Composable
-private fun DayCell(state: CalendarState, date: LocalDate, modifier: Modifier, onClick: () -> Unit) {
+private fun DayCell(
+    state: CalendarState,
+    date: LocalDate,
+    months: Array<String>,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     val hijri = Hijri.of(date, state.hijriAdjustment)
     val events = Events.on(date, state.events, state.hijriAdjustment)
     val isSelected = date == state.selected
@@ -185,7 +193,6 @@ private fun DayCell(state: CalendarState, date: LocalDate, modifier: Modifier, o
         else -> Color(0x14B08CFF)
     }
     val text = if (isSelected) Night else Cream
-    val months = stringArrayResource(R.array.hijri_months)
     val names = events.mapNotNull { eventName(it.id) }.map { stringResource(it) }
     val description = listOf("${date.dayOfMonth}, ${hijri.day} ${months[hijri.month - 1]}")
         .plus(names)

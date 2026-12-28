@@ -66,10 +66,15 @@ jobs:
               --prerelease \
               --target "$GITHUB_SHA"
           fi
-          gh release upload beta-latest app/build/outputs/apk/debug/app-debug.apk --clobber
+          # The optimised build: the debug one is several times slower on a phone. It is signed with
+          # the same test key, so it installs over an older beta. The second name keeps old links alive.
+          APK=app/build/outputs/apk/release/app-release.apk
+          cp "$APK" "$RUNNER_TEMP/Tawba.apk"
+          cp "$APK" "$RUNNER_TEMP/app-debug.apk"
+          gh release upload beta-latest "$RUNNER_TEMP/Tawba.apk" "$RUNNER_TEMP/app-debug.apk" --clobber
           # A release for each version number too, so that older versions stay downloadable.
           VERSION=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Tawba-$VERSION.apk"
+          cp "$APK" "$RUNNER_TEMP/Tawba-$VERSION.apk"
           if ! gh release view "v$VERSION" >/dev/null 2>&1; then
             gh release create "v$VERSION" \
               --title "Tawba $VERSION beta" \
