@@ -226,21 +226,9 @@
     <string name="about_times">Prayer times: Adhan library by Batoul Apps.</string>
     <string name="about_fonts">Fonts: Aref Ruqaa, Reem Kufi, Amiri and Tajawal, SIL Open Font License.</string>
     <string name="welcome_title">Welcome to Tawba</string>
-    <string name="welcome_language">Choose your language</string>
     <string name="welcome_location">Where are you?</string>
     <string name="welcome_location_text">Prayer times are calculated on your phone, without internet.</string>
-    <string name="welcome_method">Calculation method</string>
-    <string name="welcome_method_text">Check that the method matches your mosque. You can change it later.</string>
-    <string name="welcome_notifications">Notifications</string>
-    <string name="welcome_notifications_text">Allow notifications to hear the adhan and get reminders.</string>
-    <string name="welcome_allow_alarms">Allow exact alarms</string>
-    <string name="welcome_allowed">Allowed</string>
-    <string name="welcome_battery">Battery</string>
-    <string name="welcome_battery_text">Some phones stop apps to save battery, which can silence the adhan. Set Tawba to “Unrestricted” or “Don’t optimise”.</string>
-    <string name="welcome_battery_button">Open battery settings</string>
-    <string name="welcome_skip">Skip</string>
     <string name="welcome_finish">Start</string>
-    <string name="welcome_step">Step %1$s of %2$s</string>
 
     <string name="timetable_title">Monthly times</string>
     <string name="timetable_day">Day</string>
@@ -294,4 +282,7 @@
     <string name="compass_east">E</string>
     <string name="compass_south">S</string>
     <string name="compass_west">W</string>
+    <string name="from_time_zone">From your phone’s time zone</string>
+    <string name="action_use_city">Use %1$s</string>
+    <string name="welcome_note">Next, allow notifications so Tawba can call you to prayer. Everything can be changed later in Settings.</string>
 </resources>

@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/v4x1/TAWBA/releases/download/beta-latest/app-debug.apk">
+  <a href="https://github.com/v4x1/TAWBA/releases/download/beta-latest/Tawba.apk">
     <img src="docs/download.webp" width="320" alt="Download the beta — Android APK, free">
   </a>
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.5.3 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.5.4 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.5.3 beta** (latest) | 16 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.3/Tawba-0.5.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.3) |
+| **0.5.4 beta** (latest) | 17 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.4/Tawba-0.5.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.4) |
+| 0.5.3 beta | 16 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.3/Tawba-0.5.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.3) |
 | 0.5.2 beta | 15 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.2/Tawba-0.5.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.2) |
 | 0.5.1 beta | 14 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.1/Tawba-0.5.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.1) |
 | 0.5.0 beta | 13 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.0/Tawba-0.5.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.0) |
@@ -105,6 +106,13 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.5.4
+
+- Much faster and smoother: the download is now the optimised build (before, it was the slower test build). It installs over your current app and keeps your data
+- Switching tabs is instant, and opening a page no longer makes the screen behind it jump
+- Location: answers within seconds instead of searching for a long time, and offers the city from your phone’s time zone if it cannot find you
+- The first setup is one screen: Arabic already chosen, your city already filled in, and one Start button
 
 ### New in 0.5.3
 
@@ -188,7 +196,7 @@ The download button at the top of this page always gives the latest version. It 
 ## Install
 
 1. On an Android phone, tap the **Download the beta** image at the top of this page, or use the APK link in the Versions table.
-2. Open the downloaded `app-debug.apk`.
+2. Open the downloaded `Tawba.apk`.
 3. If Android asks, allow your browser or file manager to **install unknown apps**.
 4. Tap **Install**, then open Tawba.
 5. Allow notifications if you want to test prayer alerts. Grant location access only if you want Tawba to use your device's location; you can also search for a city manually.

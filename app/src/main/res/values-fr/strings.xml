@@ -223,21 +223,9 @@
     <string name="about_times">Horaires de prière : bibliothèque Adhan de Batoul Apps.</string>
     <string name="about_fonts">Polices : Aref Ruqaa, Reem Kufi, Amiri et Tajawal, SIL Open Font License.</string>
     <string name="welcome_title">Bienvenue dans Tawba</string>
-    <string name="welcome_language">Choisissez votre langue</string>
     <string name="welcome_location">Où êtes-vous ?</string>
     <string name="welcome_location_text">Les horaires de prière sont calculés sur votre téléphone, sans internet.</string>
-    <string name="welcome_method">Méthode de calcul</string>
-    <string name="welcome_method_text">Vérifiez que la méthode correspond à votre mosquée. Vous pourrez la changer.</string>
-    <string name="welcome_notifications">Notifications</string>
-    <string name="welcome_notifications_text">Autorisez les notifications pour entendre l’adhan et recevoir les rappels.</string>
-    <string name="welcome_allow_alarms">Autoriser les alarmes exactes</string>
-    <string name="welcome_allowed">Autorisé</string>
-    <string name="welcome_battery">Batterie</string>
-    <string name="welcome_battery_text">Certains téléphones arrêtent les applications pour économiser la batterie, ce qui peut couper l’adhan. Réglez Tawba sur « Sans restriction ».</string>
-    <string name="welcome_battery_button">Ouvrir les réglages de batterie</string>
-    <string name="welcome_skip">Passer</string>
     <string name="welcome_finish">Commencer</string>
-    <string name="welcome_step">Étape %1$s sur %2$s</string>
 
     <string name="timetable_title">Horaires du mois</string>
     <string name="timetable_day">Jour</string>
@@ -292,4 +280,7 @@
     <string name="compass_east">E</string>
     <string name="compass_south">S</string>
     <string name="compass_west">O</string>
+    <string name="from_time_zone">D’après le fuseau horaire du téléphone</string>
+    <string name="action_use_city">Utiliser %1$s</string>
+    <string name="welcome_note">Ensuite, autorisez les notifications pour que Tawba vous appelle à la prière. Tout peut être changé dans les réglages.</string>
 </resources>

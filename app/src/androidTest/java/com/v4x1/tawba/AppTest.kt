@@ -1,5 +1,6 @@
 package com.v4x1.tawba
 
+import android.Manifest
 import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -62,6 +64,24 @@ class AppTest {
 
     private fun waitForTag(tag: String) = compose.waitUntil(15_000) {
         compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    @Test
+    fun firstSetupNeedsOneTap() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            instrumentation.uiAutomation.grantRuntimePermission(
+                instrumentation.targetContext.packageName,
+                Manifest.permission.POST_NOTIFICATIONS,
+            )
+        }
+        ActivityScenario.launch<MainActivity>(
+            Intent(ApplicationProvider.getApplicationContext<Context>(), MainActivity::class.java),
+        ).use {
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("Start").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Start").performScrollTo().performClick()
+            waitForTag("time-FAJR")
+        }
     }
 
     @Test

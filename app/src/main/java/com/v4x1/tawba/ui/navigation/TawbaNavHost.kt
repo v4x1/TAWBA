@@ -2,20 +2,32 @@ package com.v4x1.tawba.ui.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -48,6 +60,22 @@ private const val LOCATION = "location"
 private const val READER = "reader"
 private const val WELCOME = "welcome"
 private const val TIMETABLE = "timetable"
+private const val FADE = 120
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs(): Boolean =
+    listOf(initialState, targetState).all { entry -> Tab.entries.any { it.route == entry.destination.route } }
+
+/** A tab's screen ends above the bottom bar, which is [bar] high. */
+@Composable
+private fun TabScreen(bar: Dp, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().padding(bottom = bar)) { content() }
+}
+
+/** A page without the bar still has to stay above the phone's own buttons. */
+@Composable
+private fun Page(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().navigationBarsPadding()) { content() }
+}
 
 @Composable
 fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortcut: String? = null) {
@@ -60,63 +88,56 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
             ?: if (needsWelcome) WELCOME else Tab.Prayer.route
     }
 
-    val hasBottomBar = route == null || Tab.entries.any { it.route == route }
+    val hasBottomBar = Tab.entries.any { it.route == (route ?: start) }
+    // The bar lies over the screens, so that opening or closing a page moves nothing on the one behind.
+    var barHeight by remember { mutableIntStateOf(0) }
+    val bar = with(LocalDensity.current) { barHeight.toDp() }
 
     var shortcutOpened by rememberSaveable { mutableStateOf(false) }
 
     val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
-    Scaffold(
-        // Each screen handles the status bar itself, so the header art can sit behind it.
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            if (hasBottomBar) {
-                BottomBar(
-                    current = Tab.entries.find { it.route == route },
-                    onSelect = { tab ->
-                        navController.navigate(tab.route) {
-                            popUpTo(Tab.Prayer.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                )
-            }
-        },
-    ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = start,
-            // Without the bottom bar, content must still stay above the phone's own buttons.
-            modifier = Modifier
-                .padding(padding)
-                .then(if (hasBottomBar) Modifier else Modifier.navigationBarsPadding()),
-            enterTransition = { fadeIn() },
-            exitTransition = { fadeOut() },
-        ) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Box {
+            NavHost(
+                navController = navController,
+                startDestination = start,
+                modifier = Modifier.fillMaxSize(),
+                // Tabs change at once; only a page opened on top of another fades, and briefly.
+                enterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(FADE)) },
+                exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(FADE)) },
+                popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(FADE)) },
+                popExitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(FADE)) },
+            ) {
             composable(WELCOME) {
-                WelcomeScreen(
-                    onOpenLocation = openLocation,
-                    onDone = {
-                        navController.navigate(Tab.Prayer.route) { popUpTo(WELCOME) { inclusive = true } }
-                    },
-                )
+                Page {
+                    WelcomeScreen(
+                        onOpenLocation = openLocation,
+                        onDone = {
+                            navController.navigate(Tab.Prayer.route) { popUpTo(WELCOME) { inclusive = true } }
+                        },
+                    )
+                }
             }
             composable(Tab.Prayer.route) {
-                PrayerScreen(
-                    onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
-                    onOpenLocation = openLocation,
-                    onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
-                )
+                TabScreen(bar) {
+                    PrayerScreen(
+                        onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
+                        onOpenLocation = openLocation,
+                        onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
+                    )
+                }
             }
-            composable(Tab.Qibla.route) { QiblaScreen(onOpenLocation = openLocation) }
-            composable(Tab.Tasbih.route) { TasbihScreen() }
+            composable(Tab.Qibla.route) { TabScreen(bar) { QiblaScreen(onOpenLocation = openLocation) } }
+            composable(Tab.Tasbih.route) { TabScreen(bar) { TasbihScreen() } }
             composable(Tab.Adhkar.route) {
-                AdhkarScreen(
-                    onOpen = { category, id ->
-                        navController.navigate("$READER/$category?id=${id.orEmpty()}") { launchSingleTop = true }
-                    },
-                )
+                TabScreen(bar) {
+                    AdhkarScreen(
+                        onOpen = { category, id ->
+                            navController.navigate("$READER/$category?id=${id.orEmpty()}") { launchSingleTop = true }
+                        },
+                    )
+                }
             }
             composable(
                 route = "$READER/{category}?id={id}",
@@ -125,18 +146,36 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                     navArgument("id") { defaultValue = "" },
                 ),
             ) { backStack ->
-                ReaderScreen(
-                    category = backStack.arguments?.getString("category").orEmpty(),
-                    startId = backStack.arguments?.getString("id"),
-                    onBack = { navController.popBackStack() },
+                Page {
+                    ReaderScreen(
+                        category = backStack.arguments?.getString("category").orEmpty(),
+                        startId = backStack.arguments?.getString("id"),
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+            }
+            composable(Tab.Calendar.route) { TabScreen(bar) { CalendarScreen() } }
+            composable(SETTINGS) {
+                Page { SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation) }
+            }
+            composable(TIMETABLE) { Page { TimetableScreen(onBack = { navController.popBackStack() }) } }
+            composable(LOCATION) { Page { LocationScreen(onDone = { navController.popBackStack() }) } }
+            }
+            if (hasBottomBar) {
+                BottomBar(
+                    current = Tab.entries.find { it.route == (route ?: start) },
+                    onSelect = { tab ->
+                        navController.navigate(tab.route) {
+                            popUpTo(Tab.Prayer.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .onSizeChanged { barHeight = it.height },
                 )
             }
-            composable(Tab.Calendar.route) { CalendarScreen() }
-            composable(SETTINGS) {
-                SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation)
-            }
-            composable(TIMETABLE) { TimetableScreen(onBack = { navController.popBackStack() }) }
-            composable(LOCATION) { LocationScreen(onDone = { navController.popBackStack() }) }
         }
         // Screenshot tests of debug builds may ask to open the reader directly. This runs after
         // NavHost, which has to set up the routes first.

@@ -223,21 +223,9 @@
     <string name="about_times">مواقيت الصلاة: مكتبة Adhan من Batoul Apps.</string>
     <string name="about_fonts">الخطوط: Aref Ruqaa وReem Kufi وAmiri وTajawal، رخصة SIL Open Font.</string>
     <string name="welcome_title">مرحبًا بك في توبة</string>
-    <string name="welcome_language">اختر اللغة</string>
     <string name="welcome_location">أين أنت؟</string>
     <string name="welcome_location_text">تُحسب مواقيت الصلاة على هاتفك دون إنترنت.</string>
-    <string name="welcome_method">طريقة الحساب</string>
-    <string name="welcome_method_text">تأكد أن الطريقة توافق مسجدك. يمكنك تغييرها لاحقًا.</string>
-    <string name="welcome_notifications">الإشعارات</string>
-    <string name="welcome_notifications_text">اسمح بالإشعارات لسماع الأذان وتلقي التذكيرات.</string>
-    <string name="welcome_allow_alarms">السماح بالمنبهات الدقيقة</string>
-    <string name="welcome_allowed">مسموح</string>
-    <string name="welcome_battery">البطارية</string>
-    <string name="welcome_battery_text">بعض الهواتف توقف التطبيقات لتوفير البطارية فلا يعمل الأذان. اضبط توبة على «غير مقيّد».</string>
-    <string name="welcome_battery_button">فتح إعدادات البطارية</string>
-    <string name="welcome_skip">تخطي</string>
     <string name="welcome_finish">ابدأ</string>
-    <string name="welcome_step">الخطوة %1$s من %2$s</string>
 
     <string name="timetable_title">مواقيت الشهر</string>
     <string name="timetable_day">اليوم</string>
@@ -299,4 +287,7 @@
     <string name="compass_east">ق</string>
     <string name="compass_south">ج</string>
     <string name="compass_west">غ</string>
+    <string name="from_time_zone">حسب التوقيت المضبوط في هاتفك</string>
+    <string name="action_use_city">استخدام %1$s</string>
+    <string name="welcome_note">بعدها اسمح بالإشعارات ليذكّرك التطبيق بالصلاة. ويمكنك تغيير كل شيء لاحقًا من الإعدادات.</string>
 </resources>

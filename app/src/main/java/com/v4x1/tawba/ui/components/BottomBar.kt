@@ -36,11 +36,11 @@ import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
 
 @Composable
-fun BottomBar(current: Tab?, onSelect: (Tab) -> Unit) {
+fun BottomBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
     val palette = LocalSeason.current
     val shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             // The page colour shows behind the rounded corners.
             .background(palette.backgroundBottom)

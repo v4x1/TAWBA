@@ -13,7 +13,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-private class City(val place: Place, val keys: List<String>)
+private class City(val place: Place, private val names: List<String>) {
+    /** Prepared on the first search only: finding the nearest city needs no names. */
+    val keys: List<String> by lazy { names.map { it.searchKey() } }
+}
 
 /**
  * The bundled city list, built from GeoNames cities15000 (https://www.geonames.org, CC BY 4.0).
@@ -47,7 +50,7 @@ class CityRepository @Inject constructor(@ApplicationContext private val context
             longitude = f[4].toDoubleOrNull() ?: return null,
             zoneId = f[5],
         )
-        return City(place, (listOf(f[0]) + arabic).map { it.searchKey() })
+        return City(place, listOf(f[0]) + arabic)
     }
 
     /** Cities whose Latin or Arabic name starts with, then contains, [query]. */
@@ -65,6 +68,12 @@ class CityRepository @Inject constructor(@ApplicationContext private val context
             (starts + contains).take(limit).map { it.place }
         }
     }
+
+    /**
+     * The largest city that keeps the same time as [zone], a likely home before the phone has said
+     * where it is. Null for zones named after no city in the list.
+     */
+    suspend fun guess(zone: ZoneId): Place? = cities().firstOrNull { it.place.zoneId == zone.id }?.place
 
     /** The place for a GPS position: named after the nearest city, in the phone's time zone. */
     suspend fun placeAt(latitude: Double, longitude: Double, zone: ZoneId): Place? {

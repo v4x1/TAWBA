@@ -6,6 +6,9 @@ OUT=ci-out
 mkdir -p "$OUT"
 
 adb install -r app/build/outputs/apk/debug/app-debug.apk || exit 1
+. .github/scripts/tap.sh
+# The first setup guesses the city from this.
+adb shell cmd alarm set-timezone Africa/Tunis
 adb logcat -c
 
 # language, screen, file name, then any extra options for the app
@@ -21,6 +24,7 @@ shot() {
 skip=(--ez skip_welcome true)
 
 shot en welcome en-welcome
+shot ar welcome ar-welcome
 shot en prayer en-no-place "${skip[@]}"
 shot en location en-location "${skip[@]}"
 # The first launch with a city saves it; the later screens then use it.
@@ -89,21 +93,6 @@ for lang in en ar fr; do
   done
 done
 
-# Taps the middle of the first thing on screen whose text or description matches the pattern.
-tap_text() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
-  adb shell cat /sdcard/ui.xml | python3 -c '
-import re, sys
-import xml.etree.ElementTree as ET
-for node in ET.fromstring(sys.stdin.buffer.read()).iter("node"):
-    if any(re.fullmatch(sys.argv[1], node.get(a, ""), re.I | re.S) for a in ("text", "content-desc")):
-        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
-' "$1" > "$OUT/tap.txt"
-  [ -s "$OUT/tap.txt" ] || return 1
-  adb shell input tap $(cat "$OUT/tap.txt")
-}
 # Put three of them on the home screen, as a person would.
 for kind in NOW PRAYERS DUA; do
   adb shell am force-stop $PKG
