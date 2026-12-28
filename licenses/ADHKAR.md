@@ -116,3 +116,7 @@ Some entries have no English or French meaning because no matching translation w
 | travel-5 | Saying goodbye to a traveller | 1 | Abu Dawud 2600 (al-Albani: Sahih) |
 | travel-6 | A traveller to those who stay | 1 | Ibn Majah 2825 (al-Albani: Sahih) |
 | travel-7 | At dawn while travelling | 1 | Sahih Muslim 6900 |
+
+## Pictures
+
+The pictures on the adhkar cards (`app/src/main/res/drawable-nodpi/adhkar_*.webp`) were made with an AI image model (GPT Image, through vidIQ) for this app. They are not photographs of real places.

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.5.1 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.5.2 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.5.1 beta** (latest) | 14 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.1/Tawba-0.5.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.1) |
+| **0.5.2 beta** (latest) | 15 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.2/Tawba-0.5.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.2) |
+| 0.5.1 beta | 14 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.1/Tawba-0.5.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.1) |
 | 0.5.0 beta | 13 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.0/Tawba-0.5.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.0) |
 | 0.4.8 beta | 12 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.8/Tawba-0.4.8.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.8) |
 | 0.4.7 beta | 11 | 2026-12-26 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.4.7/Tawba-0.4.7.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.4.7) |
@@ -103,6 +104,10 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.5.2
+
+- Adhkar: new photo-style pictures on all the cards
 
 ### New in 0.5.1
 

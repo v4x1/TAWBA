@@ -247,7 +247,7 @@ private fun Tile(category: Category, count: Int, modifier: Modifier, onClick: ()
             painterResource(category.art),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            alignment = Alignment.TopCenter,
+            alignment = Alignment.Center,
             modifier = Modifier.matchParentSize(),
         )
         Box(

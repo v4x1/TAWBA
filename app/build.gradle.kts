@@ -18,8 +18,8 @@ android {
         applicationId = "com.v4x1.tawba"
         minSdk = 26
         targetSdk = 37
-        versionCode = 14
-        versionName = "0.5.1"
+        versionCode = 15
+        versionName = "0.5.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
