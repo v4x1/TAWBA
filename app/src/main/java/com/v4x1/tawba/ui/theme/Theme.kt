@@ -25,6 +25,8 @@ val Gold = Color(0xFFD9AE73)
 /** Copper: the second colour beside the gold. */
 val Ember = Color(0xFFC9895C)
 val Cream = Color(0xFFEDE6DA)
+/** The soft violet of small pictures; menus and cards stay navy. */
+val Violet = Color(0xFFB9A2E0)
 
 /** The sky of a header and the two hills in front of it. */
 @Immutable
@@ -41,24 +43,36 @@ data class SkyArt(
 private fun sky(top: Long, middle: Long, horizon: Long) =
     listOf(0f to Color(top), 0.55f to Color(middle), 1f to Color(horizon))
 
+/** An everyday sky: navy above, then violet, then a rose glow over the warm horizon. */
+private fun sky(top: Long, violet: Long, rose: Long, horizon: Long) =
+    listOf(0f to Color(top), 0.42f to Color(violet), 0.72f to Color(rose), 1f to Color(horizon))
+
 /** Dusk, the colours of the app. */
 private val Dusk = SkyArt(
-    sky = sky(0xFF0B1022, 0xFF3D4366, 0xFFCF9A6B),
-    duneBack = Color(0xFF80604F),
-    duneFront = Color(0xFF2A3048),
+    sky = sky(0xFF0E1024, 0xFF3F3466, 0xFF85507A, 0xFFD6966B),
+    duneBack = Color(0xFF8A4E5C),
+    duneFront = Color(0xFF35254A),
 )
 
 /** The home screen's sky follows the prayer: the same calm colours, lighter or darker. */
 fun skyFor(prayer: Prayer): SkyArt = when (prayer) {
-    Prayer.FAJR -> Dusk.copy(sky = sky(0xFF0B1022, 0xFF374A6B, 0xFFC4A58A), duneBack = Color(0xFF5E6480))
-    Prayer.SUNRISE, Prayer.DHUHR ->
-        Dusk.copy(sky = sky(0xFF15233F, 0xFF3D5F84, 0xFFAFC0C4), duneBack = Color(0xFF9B7F63))
-    Prayer.ASR -> Dusk.copy(sky = sky(0xFF121A30, 0xFF4A5672, 0xFFD6A76C), duneBack = Color(0xFF8C634A))
+    Prayer.FAJR -> Dusk.copy(
+        sky = sky(0xFF0D0F26, 0xFF3A3670, 0xFF7D5C92, 0xFFD3A191),
+        duneBack = Color(0xFF6C5078),
+    )
+    Prayer.SUNRISE, Prayer.DHUHR -> Dusk.copy(
+        sky = sky(0xFF191F45, 0xFF45568F, 0xFF8579AE, 0xFFD6BBB4),
+        duneBack = Color(0xFF9E6B68),
+    )
+    Prayer.ASR -> Dusk.copy(
+        sky = sky(0xFF15132F, 0xFF4B4378, 0xFF9A637C, 0xFFDDA66E),
+        duneBack = Color(0xFF975852),
+    )
     Prayer.MAGHRIB -> Dusk
     Prayer.ISHA -> SkyArt(
-        sky = sky(0xFF090D1A, 0xFF121A33, 0xFF2C3A5E),
-        duneBack = Color(0xFF27304B),
-        duneFront = Color(0xFF1A2138),
+        sky = sky(0xFF0A0B1E, 0xFF1A1840, 0xFF2F2558, 0xFF4A3670),
+        duneBack = Color(0xFF342A55),
+        duneFront = Color(0xFF201A3B),
         moon = true,
     )
 }

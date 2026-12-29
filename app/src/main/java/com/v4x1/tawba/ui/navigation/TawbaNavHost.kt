@@ -3,6 +3,8 @@ package com.v4x1.tawba.ui.navigation
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -60,10 +62,17 @@ private const val LOCATION = "location"
 private const val READER = "reader"
 private const val WELCOME = "welcome"
 private const val TIMETABLE = "timetable"
-private const val FADE = 120
+private const val PAGE = 220
 
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs(): Boolean =
     listOf(initialState, targetState).all { entry -> Tab.entries.any { it.route == entry.destination.route } }
+
+/** From the side the text ends on, so that it is mirrored in Arabic. */
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageIn(): EnterTransition =
+    slideIntoContainer(SlideDirection.Start, tween(PAGE)) { it / 8 } + fadeIn(tween(PAGE))
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageOut(): ExitTransition =
+    slideOutOfContainer(SlideDirection.End, tween(PAGE)) { it / 8 } + fadeOut(tween(PAGE))
 
 /** A tab's screen ends above the bottom bar, which is [bar] high. */
 @Composable
@@ -103,11 +112,16 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 navController = navController,
                 startDestination = start,
                 modifier = Modifier.fillMaxSize(),
-                // Tabs change at once; only a page opened on top of another fades, and briefly.
-                enterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(FADE)) },
-                exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(FADE)) },
-                popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(FADE)) },
-                popExitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(FADE)) },
+                // Tabs change at once. A page slides a short way in over the other, and back out.
+                enterTransition = { if (betweenTabs()) EnterTransition.None else pageIn() },
+                exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(PAGE)) },
+                popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(PAGE)) },
+                popExitTransition = { if (betweenTabs()) ExitTransition.None else pageOut() },
+                // The same for the back swipe; left unset, the page would shrink under the finger.
+                predictivePopEnterTransition = {
+                    if (betweenTabs()) EnterTransition.None else fadeIn(tween(PAGE))
+                },
+                predictivePopExitTransition = { if (betweenTabs()) ExitTransition.None else pageOut() },
             ) {
             composable(WELCOME) {
                 Page {
@@ -161,7 +175,13 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
             composable(TIMETABLE) { Page { TimetableScreen(onBack = { navController.popBackStack() }) } }
             composable(LOCATION) { Page { LocationScreen(onDone = { navController.popBackStack() }) } }
             }
-            if (hasBottomBar) {
+            // The bar fades with the page, so that it does not jump in over a page that is leaving.
+            AnimatedVisibility(
+                visible = hasBottomBar,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = fadeIn(tween(PAGE)),
+                exit = fadeOut(tween(PAGE)),
+            ) {
                 BottomBar(
                     current = Tab.entries.find { it.route == (route ?: start) },
                     onSelect = { tab ->
@@ -171,9 +191,7 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                             restoreState = true
                         }
                     },
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .onSizeChanged { barHeight = it.height },
+                    modifier = Modifier.onSizeChanged { barHeight = it.height },
                 )
             }
         }
