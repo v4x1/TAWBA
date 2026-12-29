@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -49,7 +48,6 @@ import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.ReemKufi
-import com.v4x1.tawba.ui.theme.Rose
 import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -139,9 +137,9 @@ private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: M
     Canvas(modifier) {
         val radius = size.minDimension / 2 - 14.dp.toPx()
 
-        drawCircle(Night, radius, center)
+        drawCircle(Color(0xFF141A2C), radius, center)
         drawCircle(
-            Brush.radialGradient(listOf(Color(0xFF4A2246), Color.Transparent), center, radius),
+            Brush.radialGradient(listOf(Color(0xFF232C47), Color.Transparent), center, radius),
             radius,
             center,
         )
@@ -177,7 +175,7 @@ private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: M
         }
 
         rotate((bearing - heading).toFloat()) {
-            needle(radius * 0.72f, Brush.verticalGradient(listOf(Rose, Ember)))
+            needle(radius * 0.72f, Brush.verticalGradient(listOf(Color(0xFFE0A87A), Ember)))
             rotate(180f) { needle(radius * 0.5f, Brush.verticalGradient(listOf(Cream.copy(alpha = 0.5f), Cream.copy(alpha = 0.3f)))) }
         }
         drawCircle(Gold, 9.dp.toPx(), center)
@@ -225,11 +223,24 @@ private fun DrawScope.drawLetter(measurer: TextMeasurer, letter: String, at: Off
     drawText(layout, topLeft = at - Offset(layout.size.width / 2f, layout.size.height / 2f))
 }
 
+/** The Ka'bah on its golden disc: a cube seen from a corner, with its band of gold. */
 private fun DrawScope.drawKaaba(at: Offset) {
-    val half = 9.dp.toPx()
-    drawCircle(Gold, 18.dp.toPx(), at)
-    drawCircle(Night, 18.dp.toPx(), at, style = Stroke(1.5.dp.toPx()))
-    drawRect(Color(0xFF14100F), at - Offset(half, half), Size(half * 2, half * 2))
-    drawRect(Color(0xFFF2B84C), at - Offset(half, half * 0.5f), Size(half * 2, half * 0.22f))
-    drawRect(Color(0xFFF2B84C), at + Offset(half * 0.15f, half * 0.15f), Size(half * 0.42f, half * 0.85f))
+    drawCircle(Gold, 19.dp.toPx(), at)
+    drawCircle(Night, 19.dp.toPx(), at, style = Stroke(1.5.dp.toPx()))
+    val unit = 1.dp.toPx()
+
+    fun face(color: Color, vararg corners: Pair<Float, Float>) {
+        val path = Path()
+        corners.forEachIndexed { index, (x, y) ->
+            val point = at + Offset(x * unit, y * unit)
+            if (index == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+        }
+        path.close()
+        drawPath(path, color)
+    }
+    face(Color(0xFF332C28), 0f to -11f, 10f to -6f, 0f to -1f, -10f to -6f)
+    face(Color(0xFF171311), -10f to -6f, 0f to -1f, 0f to 11f, -10f to 6f)
+    face(Color(0xFF0D0B0A), 0f to -1f, 10f to -6f, 10f to 6f, 0f to 11f)
+    face(Gold, -10f to -2.5f, 0f to 2.5f, 0f to 4.8f, -10f to -0.2f)
+    face(Gold, 0f to 2.5f, 10f to -2.5f, 10f to -0.2f, 0f to 4.8f)
 }

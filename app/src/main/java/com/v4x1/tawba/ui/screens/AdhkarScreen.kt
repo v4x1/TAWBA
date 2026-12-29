@@ -2,7 +2,7 @@ package com.v4x1.tawba.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,16 +10,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -31,18 +30,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,40 +57,46 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AdhkarRepository
 import com.v4x1.tawba.domain.Adhkar
 import com.v4x1.tawba.domain.Dhikr
+import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Suggestion
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
+import com.v4x1.tawba.ui.components.TitleHeader
 import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
-import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.headingFont
+import com.v4x1.tawba.ui.theme.skyFor
 
-/** One group of adhkar, with its own picture. */
+/** One group of adhkar; [short] is its name on the timeline of the day. */
 data class Category(
     val id: String,
     @StringRes val label: Int,
-    @DrawableRes val art: Int,
+    @DrawableRes val icon: Int,
+    @StringRes val short: Int = label,
 )
 
-/** In the order of the grid, two to a row. */
 val Categories = listOf(
-    Category("morning", R.string.category_morning, R.drawable.adhkar_morning),
-    Category("after_prayer", R.string.category_after_prayer, R.drawable.adhkar_after_prayer),
-    Category("sleep", R.string.category_sleep, R.drawable.adhkar_sleep),
-    Category("waking", R.string.category_waking, R.drawable.adhkar_waking),
-    Category("mosque", R.string.category_mosque, R.drawable.adhkar_mosque),
-    Category("home", R.string.category_home, R.drawable.adhkar_home),
-    Category("food", R.string.category_food, R.drawable.adhkar_food),
-    Category("travel", R.string.category_travel, R.drawable.adhkar_travel),
-    Category("evening", R.string.category_evening, R.drawable.adhkar_evening),
-    Category(
-        AdhkarRepository.FAVOURITES,
-        R.string.category_favourites,
-        R.drawable.adhkar_favourites,
-    ),
+    Category("waking", R.string.category_waking, R.drawable.ic_sun),
+    Category("morning", R.string.category_morning, R.drawable.ic_rise, R.string.day_morning),
+    Category("after_prayer", R.string.category_after_prayer, R.drawable.ic_prayer),
+    Category("evening", R.string.category_evening, R.drawable.ic_moon, R.string.day_evening),
+    Category("sleep", R.string.category_sleep, R.drawable.ic_moon, R.string.day_sleep),
+    Category("mosque", R.string.category_mosque, R.drawable.ic_prayer),
+    Category("home", R.string.category_home, R.drawable.ic_home),
+    Category("food", R.string.category_food, R.drawable.ic_food),
+    Category("travel", R.string.category_travel, R.drawable.ic_travel),
+    Category(AdhkarRepository.FAVOURITES, R.string.category_favourites, R.drawable.ic_heart),
 )
+
+/** The groups that have their time in the day, in its order. */
+private val Day = listOf("waking", "morning", "after_prayer", "evening", "sleep")
+
+/** The groups that belong to a place or an act. */
+private val Places = listOf("mosque", "home", "food", "travel")
+
+private fun category(id: String) = Categories.first { it.id == id }
 
 @Composable
 fun AdhkarScreen(
@@ -97,189 +105,268 @@ fun AdhkarScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val suggested by viewModel.suggested.collectAsStateWithLifecycle()
+    var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
 
     ScreenScaffold(
         header = {
-            Hero(suggested, state) { category -> onOpen(category, null) }
+            Box {
+                TitleHeader(stringResource(R.string.adhkar_title), stringResource(R.string.adhkar_subtitle))
+                IconButton(
+                    onClick = {
+                        searching = !searching
+                        query = ""
+                    },
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .statusBarsPadding()
+                        .padding(8.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_search),
+                        contentDescription = stringResource(R.string.search_adhkar),
+                        tint = Gold,
+                    )
+                }
+            }
         },
     ) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text(stringResource(R.string.search_adhkar)) },
-            leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = Gold) },
-            singleLine = true,
-            shape = CircleShape,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        if (query.isNotBlank()) {
-            val results = Adhkar.search(state.all, query)
-            if (results.isEmpty()) Text(stringResource(R.string.search_none))
-            results.forEach { dhikr -> Result(dhikr) { onOpen(dhikr.category, dhikr.id) } }
-            return@ScreenScaffold
-        }
-
-        // Very large text gets one card to a row, so that names are not squeezed.
-        val perRow = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
-        Categories.chunked(perRow).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { category ->
-                    Tile(
-                        category = category,
-                        count = state.category(category.id).size,
-                        modifier = Modifier
-                            .weight(1f)
-                            .aspectRatio(if (perRow == 1) 1.7f else 0.95f),
-                    ) { onOpen(category.id, null) }
-                }
+        if (searching) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(stringResource(R.string.search_adhkar)) },
+                singleLine = true,
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (query.isNotBlank()) {
+                val results = Adhkar.search(state.all, query)
+                if (results.isEmpty()) Text(stringResource(R.string.search_none))
+                results.forEach { dhikr -> Result(dhikr) { onOpen(dhikr.category, dhikr.id) } }
+                return@ScreenScaffold
             }
         }
-    }
-}
 
-/** The large picture at the top: what is best said now. */
-@Composable
-private fun Hero(suggested: Suggested?, state: AdhkarState, onOpen: (String) -> Unit) {
-    val suggestion = suggested?.suggestion
-    val category = Categories.first { it.id == (suggestion ?: Suggestion.MORNING).category }
-    val art = when (suggestion) {
-        Suggestion.EVENING -> R.drawable.adhkar_hero_evening
-        Suggestion.SLEEP -> R.drawable.adhkar_hero_sleep
-        else -> R.drawable.adhkar_hero_morning
-    }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val page = LocalSeason.current.backgroundTop
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
-            .clickable(enabled = suggestion != null, role = Role.Button) { onOpen(category.id) },
-    ) {
-        Image(
-            painterResource(art),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            // The sun or the moon stays on the side away from the words.
-            modifier = Modifier
-                .matchParentSize()
-                .graphicsLayer { scaleX = if (rtl) -1f else 1f },
-        )
-        Box(
-            Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to page.copy(alpha = 0.35f),
-                        0.3f to Color.Transparent,
-                        0.55f to page.copy(alpha = 0.15f),
-                        1f to page.copy(alpha = 0.92f),
-                    ),
-                ),
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .heightIn(min = 300.dp)
-                .padding(horizontal = 22.dp)
-                .padding(top = 8.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    stringResource(R.string.adhkar_title),
-                    fontFamily = headingFont,
-                    fontSize = 34.sp,
-                    color = Cream,
-                    modifier = Modifier.semantics { heading() },
-                )
-            }
-            if (suggested == null) return@Column
-            Column {
-                Spacer(Modifier.height(24.dp))
-                val reason = when (suggested.suggestion) {
-                    Suggestion.MORNING -> R.string.suggested_after_fajr
-                    Suggestion.EVENING -> R.string.suggested_after_asr
-                    Suggestion.SLEEP -> R.string.suggested_after_isha
-                }
-                Text(
-                    stringResource(if (suggested.fromPrayerTimes) reason else R.string.suggested_now),
-                    color = Gold,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(stringResource(category.label), color = Cream, fontFamily = headingFont, fontSize = 32.sp)
-                val count = state.category(category.id).size
-                val words = pluralStringResource(R.plurals.adhkar_count, count, count.toString())
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        words,
-                        color = Cream,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        stringResource(R.string.adhkar_start),
-                        color = Night,
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(Gold)
-                            .padding(horizontal = 28.dp, vertical = 10.dp),
-                    )
-                }
-            }
-        }
-    }
-}
+        val now = suggested?.suggestion?.category
+        suggested?.let { SuggestionCard(it, state) { onOpen(it.suggestion.category, null) } }
 
-@Composable
-private fun Tile(category: Category, count: Int, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(26.dp)
-    Box(
-        modifier
-            .clip(shape)
-            .border(1.dp, Color.White.copy(alpha = 0.1f), shape)
-            .clickable(role = Role.Button, onClick = onClick),
-    ) {
-        Image(
-            painterResource(category.art),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.Center,
-            modifier = Modifier.matchParentSize(),
-        )
-        Box(
-            Modifier
-                .matchParentSize()
-                .background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color(0xF2140D26))),
-        )
         Row(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .padding(start = 14.dp, end = 10.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.Bottom,
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                stringResource(category.label),
-                color = Cream,
-                fontFamily = headingFont,
-                fontSize = 19.sp,
-                modifier = Modifier.weight(1f),
+                stringResource(R.string.your_day),
+                color = Gold,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
             )
-            Text(
-                count.toString(),
-                color = Cream,
-                style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier
-                    .padding(bottom = 2.dp)
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.18f))
-                    .padding(horizontal = 9.dp, vertical = 3.dp),
-            )
+            FavouritesChip { onOpen(AdhkarRepository.FAVOURITES, null) }
         }
+
+        Column(Modifier.fillMaxWidth()) {
+            Day.forEachIndexed { index, id ->
+                Moment(
+                    category = category(id),
+                    count = if (state.loading) "" else state.category(id).size.toString(),
+                    done = id in state.done,
+                    now = id == now,
+                    first = index == 0,
+                    last = index == Day.lastIndex,
+                ) { onOpen(id, null) }
+            }
+        }
+
+        // Very large text gets two tiles to a row, so that names are not squeezed.
+        val perRow = if (LocalDensity.current.fontScale > 1.3f) 2 else 4
+        Places.chunked(perRow).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { id -> PlaceTile(category(id), Modifier.weight(1f)) { onOpen(id, null) } }
+            }
+        }
+    }
+}
+
+/** What is best said now, with a small picture of the sky at that time. */
+@Composable
+private fun SuggestionCard(suggested: Suggested, state: AdhkarState, onClick: () -> Unit) {
+    val category = category(suggested.suggestion.category)
+    val shape = RoundedCornerShape(26.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(LocalSeason.current.surface)
+            .border(1.dp, Gold.copy(alpha = 0.4f), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SkyWindow(suggested.suggestion)
+        Column(Modifier.weight(1f)) {
+            val reason = when (suggested.suggestion) {
+                Suggestion.MORNING -> R.string.suggested_after_fajr
+                Suggestion.EVENING -> R.string.suggested_after_asr
+                Suggestion.SLEEP -> R.string.suggested_after_isha
+            }
+            Text(
+                stringResource(if (suggested.fromPrayerTimes) reason else R.string.suggested_now),
+                color = Gold,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(stringResource(category.label), color = Cream, fontFamily = headingFont, fontSize = 24.sp)
+            if (!state.loading) {
+                val count = state.category(category.id).size
+                Text(
+                    pluralStringResource(R.plurals.adhkar_count, count, count.toString()),
+                    color = Cream.copy(alpha = 0.7f),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+        // Points on towards the end of the line, to the left in Arabic.
+        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = Gold)
+    }
+}
+
+/** The sky of the suggested time in an arched window. */
+@Composable
+private fun SkyWindow(suggestion: Suggestion) {
+    val art = skyFor(
+        when (suggestion) {
+            Suggestion.MORNING -> Prayer.FAJR
+            Suggestion.EVENING -> Prayer.ASR
+            Suggestion.SLEEP -> Prayer.ISHA
+        },
+    )
+    Canvas(
+        Modifier
+            .size(width = 76.dp, height = 96.dp)
+            .clip(RoundedCornerShape(topStart = 38.dp, topEnd = 38.dp, bottomStart = 14.dp, bottomEnd = 14.dp)),
+    ) {
+        val w = size.width
+        val h = size.height
+        drawRect(Brush.verticalGradient(colorStops = art.sky.toTypedArray()))
+        val sun = Offset(w * 0.68f, h * 0.52f)
+        val radius = w * 0.14f
+        if (art.moon) {
+            val moon = Path().apply { addOval(Rect(sun, radius)) }
+            val shade = Path().apply { addOval(Rect(sun + Offset(radius * 0.55f, -radius * 0.3f), radius * 0.85f)) }
+            drawPath(Path.combine(PathOperation.Difference, moon, shade), art.sun)
+        } else {
+            drawCircle(art.sun, radius, sun)
+        }
+        val back = Path().apply {
+            moveTo(0f, h * 0.66f)
+            cubicTo(w * 0.3f, h * 0.56f, w * 0.55f, h * 0.80f, w, h * 0.64f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        drawPath(back, art.duneBack)
+        val front = Path().apply {
+            moveTo(0f, h * 0.82f)
+            cubicTo(w * 0.35f, h * 0.90f, w * 0.65f, h * 0.70f, w, h * 0.80f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        drawPath(front, art.duneFront)
+    }
+}
+
+@Composable
+private fun FavouritesChip(onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(LocalSeason.current.surface)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 40.dp)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(painterResource(R.drawable.ic_heart), contentDescription = null, tint = Gold, modifier = Modifier.size(18.dp))
+        Text(stringResource(R.string.category_favourites), style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/**
+ * One moment of the day on the line that joins them: a full dot once its adhkar are finished today,
+ * a halo around the one for now.
+ */
+@Composable
+private fun Moment(
+    category: Category,
+    count: String,
+    done: Boolean,
+    now: Boolean,
+    first: Boolean,
+    last: Boolean,
+    onClick: () -> Unit,
+) {
+    val page = LocalSeason.current.backgroundTop
+    val finished = stringResource(R.string.repeat_done)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) { if (done) stateDescription = finished }
+            .drawBehind {
+                val x = if (layoutDirection == LayoutDirection.Ltr) 20.dp.toPx() else size.width - 20.dp.toPx()
+                val middle = size.height / 2
+                drawLine(
+                    Gold.copy(alpha = 0.35f),
+                    Offset(x, if (first) middle else 0f),
+                    Offset(x, if (last) middle else size.height),
+                    strokeWidth = 1.5.dp.toPx(),
+                )
+                val dot = Offset(x, middle)
+                if (now) drawCircle(Gold.copy(alpha = 0.25f), 13.dp.toPx(), dot)
+                if (done || now) {
+                    drawCircle(Gold, 7.dp.toPx(), dot)
+                } else {
+                    drawCircle(page, 7.dp.toPx(), dot)
+                    drawCircle(Gold, 7.dp.toPx(), dot, style = Stroke(1.8.dp.toPx()))
+                }
+            }
+            .heightIn(min = 54.dp)
+            .padding(start = 48.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(category.short),
+            color = if (now) Gold else Cream,
+            fontFamily = headingFont,
+            fontSize = 21.sp,
+            modifier = Modifier.weight(1f),
+        )
+        Text(count, color = Cream.copy(alpha = 0.55f), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun PlaceTile(category: Category, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(22.dp))
+            .background(LocalSeason.current.surface)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 88.dp)
+            .padding(horizontal = 4.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(painterResource(category.icon), contentDescription = null, tint = Gold, modifier = Modifier.size(28.dp))
+        Text(
+            stringResource(category.label),
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

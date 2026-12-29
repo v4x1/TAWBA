@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.5.4 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.6.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -73,7 +73,7 @@ The screenshots below are captured from the Android app in the project's automat
 | 🔔 **Adhan and reminders** | Per-prayer alerts, Islamic dates, Jumu’ah and adhkar reminders |
 | 🧭 **Qibla** | A live compass that shows your direction and which way to turn |
 | 📿 **Tasbih** | Nine phrases, 33 times each; tap anywhere or swipe the large beads |
-| 📖 **Adhkar** | Morning, evening, sleep, prayer, mosque, home, food and travel adhkar, each with its source; search, favourites and a tap counter |
+| 📖 **Adhkar** | A timeline of your day, plus mosque, home, food and travel adhkar, each with its source; one dhikr at a time with a tap counter; search and favourites |
 | 🗓️ **Calendar** | Gregorian and Hijri month view with Islamic events |
 | 🌙 **Seasons** | Special looks for Ramadan, Eid al-Fitr and Eid al-Adha |
 | 📍 **Location** | Search for a city, or use the device’s location |
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.5.4 beta** (latest) | 17 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.4/Tawba-0.5.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.4) |
+| **0.6.0 beta** (latest) | 18 | 2026-12-29 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.6.0/Tawba-0.6.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.6.0) |
+| 0.5.4 beta | 17 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.4/Tawba-0.5.4.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.4) |
 | 0.5.3 beta | 16 | 2026-12-28 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.3/Tawba-0.5.3.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.3) |
 | 0.5.2 beta | 15 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.2/Tawba-0.5.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.2) |
 | 0.5.1 beta | 14 | 2026-12-27 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.5.1/Tawba-0.5.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.5.1) |
@@ -106,6 +107,15 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.6.0
+
+- A new look: deep navy, gold and copper, with no pink or purple, and a sky that follows the prayer
+- Adhkar: “Your day” shows waking, morning, after prayer, evening and sleep on one line, and marks what you finished today
+- Adhkar: one dhikr at a time in a large card, with one big button to count
+- Prayer screen: each prayer on its own card with its own picture of the sky
+- Settings: prayer alerts as six tiles; a new compass and monthly table
+- Tasbih keeps the same large beads, in the new colours
 
 ### New in 0.5.4
 

@@ -17,11 +17,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.ZoneId
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -31,6 +32,8 @@ data class AdhkarState(
     val loading: Boolean = true,
     val all: List<Dhikr> = emptyList(),
     val favourites: Set<String> = emptySet(),
+    /** The categories finished today. */
+    val done: Set<String> = emptySet(),
 ) {
     fun category(name: String): List<Dhikr> =
         if (name == AdhkarRepository.FAVOURITES) {
@@ -49,19 +52,28 @@ class AdhkarViewModel @Inject constructor(
     private val clock: Clock,
 ) : ViewModel() {
 
-    val state = repository.favourites.map { favourites ->
-        AdhkarState(loading = false, all = repository.builtIn(), favourites = favourites)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AdhkarState())
-
-    val settings = settingsRepository.settings
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
-
     private val minutes = flow {
         while (true) {
             emit(clock.instant())
             delay(30_000)
         }
     }
+
+    val state = combine(repository.favourites, settingsRepository.adhkarDone, minutes) { favourites, done, now ->
+        val today = "@" + now.atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
+        AdhkarState(
+            loading = false,
+            all = repository.builtIn(),
+            favourites = favourites,
+            done = done.filter { it.endsWith(today) }.map { it.substringBefore('@') }.toSet(),
+        )
+    }
+        // The texts are read from the file on their first use, off the main thread.
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AdhkarState())
+
+    val settings = settingsRepository.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
 
     val suggested = combine(places.active, settingsRepository.settings, minutes) { place, settings, now ->
         val zone = place?.let { runCatching { ZoneId.of(it.zoneId) }.getOrNull() } ?: ZoneId.systemDefault()
@@ -78,6 +90,14 @@ class AdhkarViewModel @Inject constructor(
         viewModelScope.launch {
             val current = settings.value
             feedback.play(if (done) Cue.TARGET else Cue.BEAD, current.soundEffects, current.vibration)
+        }
+    }
+
+    /** Every dhikr of [category] has been said. */
+    fun finished(category: String) {
+        viewModelScope.launch {
+            val today = clock.instant().atZone(ZoneId.systemDefault()).toLocalDate()
+            settingsRepository.markAdhkarDone(category, today)
         }
     }
 

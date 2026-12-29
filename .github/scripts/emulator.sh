@@ -24,7 +24,7 @@ adb exec-out screencap -p > "$OUT/release-first-run.png"
 # Go through the first setup and every tab, as a person would, in Arabic.
 . .github/scripts/tap.sh
 step() { tap_text "$1" || echo "Not on screen: $1" >> "$OUT/release-walk.txt"; sleep "$2"; adb exec-out screencap -p > "$OUT/$3.png"; }
-step 'تحديد موقعي.*' 14 release-location
+step 'استعمال موقعي.*' 14 release-location
 step 'ابدأ' 5 release-home
 step 'القبلة' 3 release-qibla
 step 'التسبيح|السبحة' 3 release-tasbih

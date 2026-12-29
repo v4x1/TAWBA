@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,7 +22,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -64,6 +67,8 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
     // In Tunisia, Algeria and Morocco the Arabic month names differ, so keep the place's region.
     val locale = if (language == "ar" && state != null) Locale("ar", state.place.country) else appLocale
 
+    // The month arrows sit on a shade, so that they read against the sky.
+    val arrows = IconButtonDefaults.iconButtonColors(containerColor = Night.copy(alpha = 0.45f))
     ScreenScaffold(
         header = {
             SunsetHeader(minHeight = 165.dp) {
@@ -81,7 +86,7 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
                     )
                     if (state != null) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            IconButton(onClick = { viewModel.move(-1) }) {
+                                            IconButton(onClick = { viewModel.move(-1) }, colors = arrows) {
                                 Icon(
                                     painterResource(R.drawable.ic_chevron_left),
                                     contentDescription = stringResource(R.string.calendar_previous),
@@ -97,7 +102,7 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
                                     .weight(1f)
                                     .semantics { heading() },
                             )
-                            IconButton(onClick = { viewModel.move(1) }) {
+                            IconButton(onClick = { viewModel.move(1) }, colors = arrows) {
                                 Icon(
                                     painterResource(R.drawable.ic_chevron_right),
                                     contentDescription = stringResource(R.string.calendar_next),
@@ -147,17 +152,23 @@ private fun Table(state: TimetableState) {
             Cell(stringResource(R.string.timetable_day), dayWidth, Gold, 10)
             headings.forEachIndexed { column, name -> Cell(name, widths[column], Gold, 10) }
         }
-        state.days.forEach { day ->
+        state.days.forEachIndexed { row, day ->
             val today = day.date == state.today
             val friday = day.date.dayOfWeek == DayOfWeek.FRIDAY
             val color = if (today) Night else Cream
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (today) Gold else Color.Transparent)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(
+                        when {
+                            today -> Brush.horizontalGradient(listOf(Gold, Ember))
+                            row % 2 == 1 -> SolidColor(Cream.copy(alpha = 0.05f))
+                            else -> SolidColor(Color.Transparent)
+                        },
+                    )
                     .then(if (today) Modifier.testTag("today-row") else Modifier)
                     .semantics(mergeDescendants = true) {}
-                    .heightIn(min = 28.dp),
+                    .heightIn(min = 30.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Fridays are marked in the day column.

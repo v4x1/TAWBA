@@ -9,14 +9,31 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AppSettings
@@ -28,12 +45,15 @@ import com.v4x1.tawba.notifications.baseNotification
 import com.v4x1.tawba.notifications.canPostNotifications
 import com.v4x1.tawba.notifications.post
 import com.v4x1.tawba.ui.AppLanguage
-import com.v4x1.tawba.ui.components.ChoiceRow
+import com.v4x1.tawba.ui.components.ChoiceDialog
+import com.v4x1.tawba.ui.components.PrayerIcon
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.SwitchRow
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.rememberTimeFormatter
+import com.v4x1.tawba.ui.theme.Gold
+import com.v4x1.tawba.ui.theme.Raised
 
 fun Context.openNotificationSettings() {
     startActivity(
@@ -75,24 +95,33 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
     val reminders = settings.reminders
     val fix = rememberNotificationFix()
 
-    SettingsSection(R.string.section_notifications) {
+    SettingsSection(R.string.section_alerts) {
         if (fix != null) {
             SettingsRow(stringResource(R.string.notifications_blocked), stringResource(R.string.action_allow), fix)
         }
         SwitchRow(stringResource(R.string.setting_all_notifications), reminders.enabled) { on ->
             viewModel.update { setNotifications(on) }
         }
-        if (!reminders.enabled) return@SettingsSection
-
-        Prayer.entries.forEach { prayer ->
-            val choices = Alert.entries.filter { it != Alert.ADHAN || prayer != Prayer.SUNRISE }
-            ChoiceRow(
-                label = stringResource(prayerName(prayer, friday = false)),
-                options = choices.map { it to stringResource(alertName(it)) },
-                selected = reminders.alert(prayer),
-                onSelect = { alert -> viewModel.update { setAlert(prayer, alert) } },
-            )
+        // Very large text gets two tiles to a row, so that names are not cut.
+        val perRow = if (LocalDensity.current.fontScale > 1.3f) 2 else 3
+        Column(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Prayer.entries.chunked(perRow).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { prayer ->
+                        AlertTile(prayer, reminders.alert(prayer), reminders.enabled, Modifier.weight(1f)) { alert ->
+                            viewModel.update { setAlert(prayer, alert) }
+                        }
+                    }
+                }
+            }
         }
+    }
+
+    if (!reminders.enabled) return
+    SettingsSection(R.string.section_reminders) {
         SwitchRow(stringResource(R.string.reminder_day_before), reminders.eventsDayBefore) { on ->
             viewModel.update { setEventsDayBefore(on) }
         }
@@ -139,6 +168,47 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
             )
         }
     }
+}
+
+/** One prayer with how it announces itself; a tap changes that. */
+@Composable
+private fun AlertTile(
+    prayer: Prayer,
+    alert: Alert,
+    enabled: Boolean,
+    modifier: Modifier,
+    onSelect: (Alert) -> Unit,
+) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val name = stringResource(prayerName(prayer, friday = false))
+    Column(
+        modifier = modifier
+            .alpha(if (enabled && alert != Alert.OFF) 1f else 0.5f)
+            .clip(RoundedCornerShape(20.dp))
+            .background(Raised)
+            .clickable(enabled = enabled, role = Role.Button) { choosing = true }
+            .padding(horizontal = 4.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        PrayerIcon(prayer, size = 40.dp)
+        Text(name, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        Text(
+            stringResource(alertName(alert)),
+            color = Gold,
+            style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+        )
+    }
+    if (!choosing) return
+    val choices = Alert.entries.filter { it != Alert.ADHAN || prayer != Prayer.SUNRISE }
+    ChoiceDialog(
+        title = name,
+        options = choices.map { it to stringResource(alertName(it)) },
+        selected = alert,
+        onDismiss = { choosing = false },
+        onSelect = onSelect,
+    )
 }
 
 private fun alertName(alert: Alert): Int = when (alert) {

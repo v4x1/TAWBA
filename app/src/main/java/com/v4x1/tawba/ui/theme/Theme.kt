@@ -14,76 +14,92 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.v4x1.tawba.R
+import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Season
 
-val Night = Color(0xFF17122E)
-val Plum = Color(0xFF4A2246)
-val Rose = Color(0xFFC25558)
-val Ember = Color(0xFFF09A5C)
-val Gold = Color(0xFFFFD9A0)
-val Cream = Color(0xFFF4EAD5)
-val Surface = Color(0xFF221638)
+val Night = Color(0xFF0D111D)
+val Surface = Color(0xFF171D2E)
+/** A step lighter than [Surface], for tiles inside a card. */
+val Raised = Color(0xFF212940)
+val Gold = Color(0xFFD9AE73)
+/** Copper: the second colour beside the gold. */
+val Ember = Color(0xFFC9895C)
+val Cream = Color(0xFFEDE6DA)
+
+/** The sky of a header and the two hills in front of it. */
+@Immutable
+data class SkyArt(
+    /** Gradient stops of the sky, top to bottom. */
+    val sky: List<Pair<Float, Color>>,
+    val duneBack: Color,
+    val duneFront: Color,
+    val sun: Color = Color(0xFFF3DBAE),
+    /** A crescent in place of the sun. */
+    val moon: Boolean = false,
+)
+
+private fun sky(top: Long, middle: Long, horizon: Long) =
+    listOf(0f to Color(top), 0.55f to Color(middle), 1f to Color(horizon))
+
+/** Dusk, the colours of the app. */
+private val Dusk = SkyArt(
+    sky = sky(0xFF0B1022, 0xFF3D4366, 0xFFCF9A6B),
+    duneBack = Color(0xFF80604F),
+    duneFront = Color(0xFF2A3048),
+)
+
+/** The home screen's sky follows the prayer: the same calm colours, lighter or darker. */
+fun skyFor(prayer: Prayer): SkyArt = when (prayer) {
+    Prayer.FAJR -> Dusk.copy(sky = sky(0xFF0B1022, 0xFF374A6B, 0xFFC4A58A), duneBack = Color(0xFF5E6480))
+    Prayer.SUNRISE, Prayer.DHUHR ->
+        Dusk.copy(sky = sky(0xFF15233F, 0xFF3D5F84, 0xFFAFC0C4), duneBack = Color(0xFF9B7F63))
+    Prayer.ASR -> Dusk.copy(sky = sky(0xFF121A30, 0xFF4A5672, 0xFFD6A76C), duneBack = Color(0xFF8C634A))
+    Prayer.MAGHRIB -> Dusk
+    Prayer.ISHA -> SkyArt(
+        sky = sky(0xFF090D1A, 0xFF121A33, 0xFF2C3A5E),
+        duneBack = Color(0xFF27304B),
+        duneFront = Color(0xFF1A2138),
+        moon = true,
+    )
+}
 
 /** Everything a seasonal theme may change. Screens read these values and never hard-code them. */
 @Immutable
 data class SeasonPalette(
-    /** Sky gradient stops of the header, top to bottom. */
-    val sky: List<Pair<Float, Color>>,
-    val duneBack: Color,
-    val duneFront: Color,
-    val sun: Color,
-    val backgroundTop: Color,
-    val backgroundBottom: Color,
-    val surface: Color,
+    val art: SkyArt,
+    val backgroundTop: Color = Night,
+    val backgroundBottom: Color = Night,
+    val surface: Color = Surface,
     /** Decides the art of the header and the greeting on the home screen. */
     val season: Season = Season.NONE,
 )
 
-val DefaultPalette = SeasonPalette(
-    sky = listOf(
-        0f to Color(0xFF2F2350),
-        0.32f to Color(0xFF603257),
-        0.63f to Color(0xFF94435B),
-        1f to Color(0xFFD9724C),
-    ),
-    duneBack = Color(0xFF8C3B3A),
-    duneFront = Color(0xFF4C2138),
-    sun = Color(0xFFFFE6AE),
-    backgroundTop = Night,
-    backgroundBottom = Color(0xFF35214F),
-    surface = Surface,
-)
+val DefaultPalette = SeasonPalette(art = Dusk)
 
 private val RamadanPalette = SeasonPalette(
-    sky = listOf(0f to Color(0xFF071A33), 0.55f to Color(0xFF113C65), 1f to Color(0xFF2A7A8C)),
-    duneBack = Color(0xFF15455C),
-    duneFront = Color(0xFF0C2A44),
-    sun = Color(0xFFFFE6AE),
-    backgroundTop = Color(0xFF081428),
-    backgroundBottom = Color(0xFF132642),
-    surface = Color(0xFF12223E),
+    art = SkyArt(
+        sky = sky(0xFF081225, 0xFF15355A, 0xFF3F7380),
+        duneBack = Color(0xFF1C4A5C),
+        duneFront = Color(0xFF122B45),
+    ),
     season = Season.RAMADAN,
 )
 
 private val FitrPalette = SeasonPalette(
-    sky = listOf(0f to Color(0xFF0E3B3A), 0.55f to Color(0xFF1D695F), 1f to Color(0xFFC8953C)),
-    duneBack = Color(0xFF2F6B52),
-    duneFront = Color(0xFF16443A),
-    sun = Color(0xFFFFE6AE),
-    backgroundTop = Color(0xFF0B2321),
-    backgroundBottom = Color(0xFF14372F),
-    surface = Color(0xFF12302C),
+    art = SkyArt(
+        sky = sky(0xFF0B2A2C, 0xFF245C55, 0xFFC49A55),
+        duneBack = Color(0xFF356552),
+        duneFront = Color(0xFF173D36),
+    ),
     season = Season.EID_FITR,
 )
 
 private val AdhaPalette = SeasonPalette(
-    sky = listOf(0f to Color(0xFF1F2A1C), 0.5f to Color(0xFF576437), 1f to Color(0xFFD8A760)),
-    duneBack = Color(0xFF7C6A3A),
-    duneFront = Color(0xFF3F3A22),
-    sun = Color(0xFFF2DBA8),
-    backgroundTop = Color(0xFF181810),
-    backgroundBottom = Color(0xFF2B2718),
-    surface = Color(0xFF262418),
+    art = SkyArt(
+        sky = sky(0xFF141C16, 0xFF4B5638, 0xFFC9A066),
+        duneBack = Color(0xFF75653C),
+        duneFront = Color(0xFF353322),
+    ),
     season = Season.EID_ADHA,
 )
 
@@ -145,13 +161,13 @@ private val Colors = darkColorScheme(
     onPrimary = Night,
     secondary = Ember,
     onSecondary = Night,
-    tertiary = Rose,
+    tertiary = Ember,
     background = Night,
     onBackground = Cream,
     surface = Surface,
     onSurface = Cream,
     surfaceContainer = Surface,
-    surfaceContainerHigh = Color(0xFF2B1D44),
+    surfaceContainerHigh = Raised,
     onSurfaceVariant = Cream,
     outline = Gold.copy(alpha = 0.3f),
 )
@@ -165,7 +181,7 @@ fun TawbaTheme(palette: SeasonPalette = DefaultPalette, content: @Composable () 
                 background = palette.backgroundTop,
                 surface = palette.surface,
                 surfaceContainer = palette.surface,
-                surfaceContainerHigh = palette.surface,
+                surfaceContainerHigh = Raised,
             ),
             typography = Typography().withFamily(if (arabic) ArabicUi else ReemKufi),
             content = content,

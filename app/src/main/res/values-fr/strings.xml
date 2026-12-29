@@ -124,7 +124,6 @@
     <string name="category_evening">Adhkar du soir</string>
     <string name="reminder_monday_thursday">Jeûne du lundi et du jeudi</string>
     <string name="reminder_shawwal">Six jours de Chawwal</string>
-    <string name="section_notifications">Notifications</string>
     <string name="notifications_blocked">Les notifications de Tawba sont désactivées.</string>
     <string name="action_allow">Autoriser</string>
     <string name="setting_all_notifications">Toutes les notifications</string>
@@ -165,10 +164,10 @@
     <string name="tap_beads">Touchez l’écran ou glissez les perles pour compter</string>
     <string name="action_reset">Réinitialiser</string>
     <string name="choose_dhikr">Choisir le dhikr</string>
-    <string name="suggested_after_fajr">Suggéré après le Fajr</string>
-    <string name="suggested_after_asr">Suggéré après l’Asr</string>
-    <string name="suggested_after_isha">Suggéré après l’Icha</string>
-    <string name="suggested_now">Suggéré maintenant</string>
+    <string name="suggested_after_fajr">Maintenant · après le Fajr</string>
+    <string name="suggested_after_asr">Maintenant · après l’Asr</string>
+    <string name="suggested_after_isha">Maintenant · après l’Icha</string>
+    <string name="suggested_now">Maintenant</string>
     <string name="category_after_prayer">Après la prière</string>
     <string name="category_sleep">Sommeil</string>
     <string name="category_waking">Réveil</string>
@@ -260,7 +259,6 @@
     <string name="channel_countdown">Compte à rebours du widget</string>
     <string name="countdown_notice_title">Compte à rebours du widget actif</string>
     <string name="countdown_notice_text">Garde à jour le temps restant sur l’écran d’accueil. Vous pouvez le désactiver dans les réglages.</string>
-    <string name="adhkar_start">Commencer</string>
     <string name="adhkar_all_done">Vous les avez tous terminés</string>
     <string name="about_adhkar">Adhkar : tirés de La Citadelle du Musulman et des recueils sunnites de hadiths ; versets du Coran du projet Tanzil (tanzil.net). Chacun cite sa source.</string>
     <plurals name="adhkar_count">
@@ -283,4 +281,11 @@
     <string name="from_time_zone">D’après le fuseau horaire du téléphone</string>
     <string name="action_use_city">Utiliser %1$s</string>
     <string name="welcome_note">Ensuite, autorisez les notifications pour que Tawba vous appelle à la prière. Tout peut être changé dans les réglages.</string>
+    <string name="your_day">Votre journée</string>
+    <string name="day_morning">Matin</string>
+    <string name="day_evening">Soir</string>
+    <string name="day_sleep">Sommeil</string>
+    <string name="reader_hint">Touchez pour compter · glissez pour la suite</string>
+    <string name="section_alerts">Alertes de prière</string>
+    <string name="section_reminders">Rappels</string>
 </resources>

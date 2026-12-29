@@ -1,18 +1,22 @@
 package com.v4x1.tawba.ui.components
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -22,10 +26,12 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.Switch
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -36,7 +42,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -47,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.v4x1.tawba.R
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
+import kotlin.math.roundToInt
 
 @Composable
 fun SettingsSection(@StringRes title: Int, content: @Composable () -> Unit) {
@@ -89,6 +98,13 @@ fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
             textAlign = TextAlign.End,
             modifier = Modifier.weight(1f, fill = false),
         )
+        // Points towards the end of the line, to the left in Arabic.
+        Icon(
+            painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = Gold,
+            modifier = Modifier.size(16.dp),
+        )
     }
 }
 
@@ -97,12 +113,23 @@ fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
 fun <T> ChoiceRow(label: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     SettingsRow(label, options.firstOrNull { it.first == selected }?.second.orEmpty()) { open = true }
-    if (!open) return
+    if (open) ChoiceDialog(label, options, selected, onDismiss = { open = false }, onSelect = onSelect)
+}
+
+/** A list of exclusive choices; picking one closes it. */
+@Composable
+fun <T> ChoiceDialog(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onDismiss: () -> Unit,
+    onSelect: (T) -> Unit,
+) {
     AlertDialog(
-        onDismissRequest = { open = false },
-        title = { Text(label) },
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
         text = {
             Column(
                 Modifier
@@ -115,7 +142,7 @@ fun <T> ChoiceRow(label: String, options: List<Pair<T, String>>, selected: T, on
                             .fillMaxWidth()
                             .selectable(selected = option == selected, role = Role.RadioButton) {
                                 onSelect(option)
-                                open = false
+                                onDismiss()
                             }
                             .heightIn(min = 48.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -164,6 +191,33 @@ fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Uni
     }
 }
 
+/** The switch of the design. It only shows the state; the line around it takes the touch. */
+@Composable
+fun GoldSwitch(checked: Boolean) {
+    val place by animateFloatAsState(if (checked) 1f else 0f, label = "switch")
+    val track = if (checked) {
+        Brush.horizontalGradient(listOf(Gold, Ember))
+    } else {
+        SolidColor(Cream.copy(alpha = 0.22f))
+    }
+    Box(
+        Modifier
+            .size(width = 52.dp, height = 30.dp)
+            .clip(CircleShape)
+            .background(track)
+            .padding(3.dp),
+    ) {
+        Box(
+            Modifier
+                // Moves towards the end of the line when on.
+                .offset { IntOffset((22.dp.toPx() * place).roundToInt(), 0) }
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(Color.White),
+        )
+    }
+}
+
 /** A settings line with an on/off switch; the whole line is the touch target. */
 @Composable
 fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
@@ -177,10 +231,6 @@ fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(label, modifier = Modifier.weight(1f))
-        Switch(
-            checked = checked,
-            onCheckedChange = null,
-            colors = SwitchDefaults.colors(checkedTrackColor = Ember, checkedThumbColor = Color.White),
-        )
+        GoldSwitch(checked)
     }
 }

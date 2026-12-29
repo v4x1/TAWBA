@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -65,6 +65,7 @@ import com.v4x1.tawba.data.AdhkarRepository
 import com.v4x1.tawba.data.ArabicTextSize
 import com.v4x1.tawba.domain.Dhikr
 import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.components.SunsetHeader
 import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
@@ -92,37 +93,31 @@ fun ReaderScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(palette.backgroundTop, palette.backgroundBottom)))
-            .statusBarsPadding()
-            .padding(horizontal = 16.dp),
+            .background(palette.backgroundTop),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.action_back))
-            }
-            Text(
-                text = info?.let { stringResource(it.label) }.orEmpty(),
-                fontFamily = headingFont,
-                fontSize = 24.sp,
-                textAlign = TextAlign.Center,
+        SunsetHeader(minHeight = 112.dp) {
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .semantics { heading() },
-            )
-            val size = settings.arabicTextSize
-            TextButton(
-                enabled = size.ordinal > 0,
-                onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal - 1]) },
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                val label = stringResource(R.string.text_smaller)
-                Text("A−", modifier = Modifier.semantics { contentDescription = label })
-            }
-            TextButton(
-                enabled = size.ordinal < ArabicTextSize.entries.lastIndex,
-                onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal + 1]) },
-            ) {
-                val label = stringResource(R.string.text_larger)
-                Text("A+", modifier = Modifier.semantics { contentDescription = label })
+                IconButton(onClick = onBack) {
+                    Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.action_back))
+                }
+                Text(
+                    text = info?.let { stringResource(it.label) }.orEmpty(),
+                    fontFamily = headingFont,
+                    fontSize = 28.sp,
+                    color = Cream,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { heading() },
+                )
+                // As wide as the back button, so that the title stays in the middle.
+                Spacer(Modifier.width(48.dp))
             }
         }
 
@@ -141,12 +136,20 @@ fun ReaderScreen(
             return@Column
         }
 
-        Pages(items, startId, state.favourites, settings.arabicTextSize, viewModel)
+        Column(
+            Modifier
+                .widthIn(max = 560.dp)
+                .fillMaxSize()
+                .padding(horizontal = 16.dp),
+        ) {
+            Pages(category, items, startId, state.favourites, settings.arabicTextSize, viewModel)
+        }
     }
 }
 
 @Composable
 private fun Pages(
+    category: String,
     items: List<Dhikr>,
     startId: String?,
     favourites: Set<String>,
@@ -159,7 +162,7 @@ private fun Pages(
     val done = remember { mutableStateMapOf<String, Int>() }
     val index = pager.currentPage.coerceIn(0, items.lastIndex)
     val dhikr = items[index]
-    val left = (dhikr.repeat - (done[dhikr.id] ?: 0)).coerceAtLeast(0)
+    val said = (done[dhikr.id] ?: 0).coerceAtMost(dhikr.repeat)
 
     val count by rememberUpdatedState {
         val before = dhikr.repeat - (done[dhikr.id] ?: 0)
@@ -176,49 +179,70 @@ private fun Pages(
         }
     }
 
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Progress(index, items.size)
-        HorizontalPager(state = pager, modifier = Modifier.weight(1f), pageSpacing = 16.dp) { page ->
-            val item = items.getOrNull(page) ?: return@HorizontalPager
-            Page(
-                dhikr = item,
-                size = size,
-                favourite = item.id in favourites,
-                onFavourite = { viewModel.setFavourite(item.id, item.id !in favourites) },
-                onTap = { if (page == pager.currentPage) count() },
+    val allDone = items.all { (done[it.id] ?: 0) >= it.repeat }
+    // Marked on the timeline of the day.
+    LaunchedEffect(allDone) { if (allDone) viewModel.finished(category) }
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Progress(index, items.size, Modifier.weight(1f))
+        TextSize(size, viewModel)
+        val favourite = dhikr.id in favourites
+        IconButton(onClick = { viewModel.setFavourite(dhikr.id, !favourite) }) {
+            Icon(
+                painterResource(if (favourite) R.drawable.ic_heart_filled else R.drawable.ic_heart),
+                contentDescription = stringResource(
+                    if (favourite) R.string.favourite_remove else R.string.favourite_add,
+                ),
+                tint = Gold,
+                modifier = Modifier.size(24.dp),
             )
         }
+    }
 
-        if (items.all { (done[it.id] ?: 0) >= it.repeat }) {
-            Text(stringResource(R.string.adhkar_all_done), color = Gold, style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        HorizontalPager(state = pager, modifier = Modifier.weight(1f), pageSpacing = 16.dp) { page ->
+            val item = items.getOrNull(page) ?: return@HorizontalPager
+            Page(dhikr = item, size = size, onTap = { if (page == pager.currentPage) count() })
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Step(R.drawable.ic_chevron_left, R.string.action_previous, enabled = index > 0) {
-                scope.launch { pager.animateScrollToPage(index - 1) }
-            }
-            Counter(left, dhikr.repeat) { count() }
-            Step(R.drawable.ic_chevron_right, R.string.action_next, enabled = index < items.lastIndex) {
-                scope.launch { pager.animateScrollToPage(index + 1) }
-            }
-        }
+
+        Counter(said, dhikr.repeat) { count() }
+        Text(
+            stringResource(if (allDone) R.string.adhkar_all_done else R.string.reader_hint),
+            color = if (allDone) Gold else Cream.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(bottom = 10.dp),
+        )
+    }
+}
+
+@Composable
+private fun TextSize(size: ArabicTextSize, viewModel: AdhkarViewModel) {
+    TextButton(
+        enabled = size.ordinal > 0,
+        onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal - 1]) },
+    ) {
+        val label = stringResource(R.string.text_smaller)
+        Text("A−", modifier = Modifier.semantics { contentDescription = label })
+    }
+    TextButton(
+        enabled = size.ordinal < ArabicTextSize.entries.lastIndex,
+        onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal + 1]) },
+    ) {
+        val label = stringResource(R.string.text_larger)
+        Text("A+", modifier = Modifier.semantics { contentDescription = label })
     }
 }
 
 /** How far into the category: a thin line and "3 of 19". */
 @Composable
-private fun Progress(index: Int, size: Int) {
+private fun Progress(index: Int, size: Int, modifier: Modifier) {
     val part by animateFloatAsState((index + 1f) / size, label = "progress")
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier
                 .weight(1f)
-                .height(5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(Cream.copy(alpha = 0.15f)),
         ) {
@@ -239,107 +263,85 @@ private fun Progress(index: Int, size: Int) {
     }
 }
 
-/** The card of one dhikr; a tap anywhere on it counts. */
+/** One dhikr in an arched card; a tap anywhere on it counts. */
 @Composable
-private fun Page(
-    dhikr: Dhikr,
-    size: ArabicTextSize,
-    favourite: Boolean,
-    onFavourite: () -> Unit,
-    onTap: () -> Unit,
-) {
+private fun Page(dhikr: Dhikr, size: ArabicTextSize, onTap: () -> Unit) {
     val language = appLanguage()
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(topStart = 110.dp, topEnd = 110.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
     val tap by rememberUpdatedState(onTap)
     val scroll = rememberScrollState()
-    Column(
+    // A short dhikr sits in the middle of the card; a long one scrolls.
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = 10.dp)
             .clip(shape)
             .background(LocalSeason.current.surface)
-            .border(1.dp, Gold.copy(alpha = 0.2f), shape)
-            .pointerInput(Unit) { detectTapGestures { tap() } },
+            .border(1.dp, Gold.copy(alpha = 0.3f), shape)
+            .pointerInput(Unit) { detectTapGestures { tap() } }
+            .padding(top = 36.dp, bottom = 8.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(
-            modifier = Modifier.padding(start = 18.dp, end = 8.dp, top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(scroll)
+                .padding(horizontal = 22.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            Box(Modifier.weight(1f)) {
-                val title = dhikr.title(language)
-                if (title.isNotEmpty()) {
-                    Text(
-                        title,
-                        color = Gold,
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Gold.copy(alpha = 0.14f))
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
-                    )
-                }
-            }
-            IconButton(onClick = onFavourite) {
-                Icon(
-                    painterResource(if (favourite) R.drawable.ic_heart_filled else R.drawable.ic_heart),
-                    contentDescription = stringResource(
-                        if (favourite) R.string.favourite_remove else R.string.favourite_add,
-                    ),
-                    tint = Gold,
-                    modifier = Modifier.size(26.dp),
-                )
-            }
-        }
-        // A short dhikr sits in the middle of the card; a long one scrolls.
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(scroll)
-                    .padding(horizontal = 22.dp, vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-            ) {
+            val title = dhikr.title(language)
+            if (title.isNotEmpty()) {
                 Text(
-                    dhikr.arabic,
-                    style = TextStyle(
-                        fontFamily = Amiri,
-                        fontSize = size.sp.sp,
-                        lineHeight = (size.sp * 1.9f).sp,
-                        textDirection = TextDirection.Rtl,
-                    ),
+                    title,
+                    color = Gold,
+                    style = MaterialTheme.typography.labelLarge,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Gold.copy(alpha = 0.14f))
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
                 )
-                val translation = dhikr.translation(language)
-                if (translation.isNotEmpty()) {
-                    Box(
-                        Modifier
-                            .width(48.dp)
-                            .height(2.dp)
-                            .clip(CircleShape)
-                            .background(Gold.copy(alpha = 0.5f)),
-                    )
-                    Text(translation, textAlign = TextAlign.Center, color = Cream.copy(alpha = 0.9f))
-                }
-                val source = dhikr.source(language)
-                if (source.isNotEmpty()) {
-                    Text(
-                        stringResource(R.string.dhikr_source, source),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Gold.copy(alpha = 0.8f),
-                        textAlign = TextAlign.Center,
-                    )
-                }
+            }
+            Text(
+                dhikr.arabic,
+                style = TextStyle(
+                    fontFamily = Amiri,
+                    fontSize = size.sp.sp,
+                    lineHeight = (size.sp * 1.9f).sp,
+                    textDirection = TextDirection.Rtl,
+                ),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            val translation = dhikr.translation(language)
+            if (translation.isNotEmpty()) {
+                Box(
+                    Modifier
+                        .width(48.dp)
+                        .height(2.dp)
+                        .clip(CircleShape)
+                        .background(Gold.copy(alpha = 0.5f)),
+                )
+                Text(translation, textAlign = TextAlign.Center, color = Cream.copy(alpha = 0.9f))
+            }
+            val source = dhikr.source(language)
+            if (source.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.dhikr_source, source),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Gold,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }
 }
 
-/** The large round button: what is left to say, inside a ring that fills. */
+/** The large round button: how often it has been said, inside a ring that fills. */
 @Composable
-private fun Counter(left: Int, repeat: Int, onCount: () -> Unit) {
-    val part by animateFloatAsState((repeat - left).toFloat() / repeat, label = "count")
+private fun Counter(said: Int, repeat: Int, onCount: () -> Unit) {
+    val part by animateFloatAsState(said.toFloat() / repeat, label = "count")
+    val left = repeat - said
     val spoken = if (left > 0) {
         stringResource(R.string.repeat_left, left.toString())
     } else {
@@ -347,7 +349,8 @@ private fun Counter(left: Int, repeat: Int, onCount: () -> Unit) {
     }
     Box(
         modifier = Modifier
-            .size(104.dp)
+            .padding(vertical = 12.dp)
+            .size(132.dp)
             .clip(CircleShape)
             .background(if (left > 0) LocalSeason.current.surface else Gold)
             .clickable(enabled = left > 0, role = Role.Button, onClick = onCount)
@@ -355,39 +358,28 @@ private fun Counter(left: Int, repeat: Int, onCount: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            val width = 7.dp.toPx()
-            val corner = Offset(width, width)
-            val arc = Size(size.width - 2 * width, size.height - 2 * width)
+            val width = 8.dp.toPx()
+            val corner = Offset(width / 2, width / 2)
+            val arc = Size(size.width - width, size.height - width)
             val stroke = Stroke(width, cap = StrokeCap.Round)
-            drawArc(Cream.copy(alpha = 0.15f), 0f, 360f, useCenter = false, corner, arc, style = stroke)
+            drawArc(Cream.copy(alpha = 0.12f), 0f, 360f, useCenter = false, corner, arc, style = stroke)
             if (part > 0f) {
-                val color: Color = if (left > 0) Ember else Night
+                val color: Color = if (left > 0) Gold else Night
                 drawArc(color, -90f, 360f * part, useCenter = false, corner, arc, style = stroke)
             }
         }
         if (left > 0) {
-            Text(left.toString(), fontSize = 34.sp, color = Cream)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(said.toString(), fontSize = 42.sp, lineHeight = 48.sp, color = Cream)
+                Text(stringResource(R.string.of_target, repeat.toString()), fontSize = 14.sp, color = Gold)
+            }
         } else {
             Icon(
                 painterResource(R.drawable.ic_check),
                 contentDescription = null,
                 tint = Night,
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(48.dp),
             )
         }
-    }
-}
-
-@Composable
-private fun Step(icon: Int, label: Int, enabled: Boolean, onClick: () -> Unit) {
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .size(56.dp)
-            .clip(CircleShape)
-            .background(Cream.copy(alpha = if (enabled) 0.12f else 0.04f)),
-    ) {
-        Icon(painterResource(icon), contentDescription = stringResource(label))
     }
 }

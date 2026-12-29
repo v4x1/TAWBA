@@ -124,7 +124,6 @@
     <string name="category_evening">أذكار المساء</string>
     <string name="reminder_monday_thursday">صيام الإثنين والخميس</string>
     <string name="reminder_shawwal">ستة أيام من شوال</string>
-    <string name="section_notifications">الإشعارات</string>
     <string name="notifications_blocked">إشعارات توبة معطلة.</string>
     <string name="action_allow">السماح</string>
     <string name="setting_all_notifications">كل الإشعارات</string>
@@ -165,10 +164,10 @@
     <string name="tap_beads">اضغط في أي مكان أو اسحب الخرز للعدّ</string>
     <string name="action_reset">تصفير</string>
     <string name="choose_dhikr">اختيار الذكر</string>
-    <string name="suggested_after_fajr">مقترح بعد الفجر</string>
-    <string name="suggested_after_asr">مقترح بعد العصر</string>
-    <string name="suggested_after_isha">مقترح بعد العشاء</string>
-    <string name="suggested_now">مقترح الآن</string>
+    <string name="suggested_after_fajr">الآن · بعد الفجر</string>
+    <string name="suggested_after_asr">الآن · بعد العصر</string>
+    <string name="suggested_after_isha">الآن · بعد العشاء</string>
+    <string name="suggested_now">الآن</string>
     <string name="category_after_prayer">بعد الصلاة</string>
     <string name="category_sleep">أذكار النوم</string>
     <string name="category_waking">الاستيقاظ</string>
@@ -264,7 +263,6 @@
     <string name="channel_countdown">العدّ التنازلي للأداة</string>
     <string name="countdown_notice_title">العدّ التنازلي للأداة يعمل</string>
     <string name="countdown_notice_text">يبقي الوقت المتبقي على الشاشة الرئيسية محدَّثاً. يمكنك إيقافه من الإعدادات.</string>
-    <string name="adhkar_start">ابدأ</string>
     <string name="adhkar_all_done">أتممتها كلها</string>
     <string name="about_adhkar">الأذكار: من حصن المسلم وكتب الحديث المعتمدة، وآيات القرآن من مشروع تنزيل (tanzil.net). مع كل ذكر مصدره.</string>
     <plurals name="adhkar_count">
@@ -290,4 +288,11 @@
     <string name="from_time_zone">حسب التوقيت المضبوط في هاتفك</string>
     <string name="action_use_city">استخدام %1$s</string>
     <string name="welcome_note">بعدها اسمح بالإشعارات ليذكّرك التطبيق بالصلاة. ويمكنك تغيير كل شيء لاحقًا من الإعدادات.</string>
+    <string name="your_day">يومك</string>
+    <string name="day_morning">الصباح</string>
+    <string name="day_evening">المساء</string>
+    <string name="day_sleep">النوم</string>
+    <string name="reader_hint">المس للعدّ · اسحب للتالي</string>
+    <string name="section_alerts">تنبيهات الصلاة</string>
+    <string name="section_reminders">التذكيرات</string>
 </resources>

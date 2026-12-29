@@ -60,7 +60,7 @@ fun Context.openAppIntent(): PendingIntent = PendingIntent.getActivity(
 fun Context.baseNotification(channel: String, title: String, text: String): NotificationCompat.Builder =
     NotificationCompat.Builder(this, channel)
         .setSmallIcon(R.drawable.ic_notification)
-        .setColor(0xFFF09A5C.toInt())
+        .setColor(0xFFC9895C.toInt())
         .setContentTitle(title)
         .setContentText(text)
         .setStyle(NotificationCompat.BigTextStyle().bigText(text))

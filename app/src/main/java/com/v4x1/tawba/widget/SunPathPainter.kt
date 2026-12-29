@@ -65,7 +65,7 @@ fun Card.drawSunPath(content: SunContent) {
     }
 
     // The sun is golden, but white where the card itself is golden.
-    dot.color = if (sky.text == Skies.WHITE) 0xFFFFDCA0.toInt() else Skies.WHITE
+    dot.color = if (sky.text == Skies.WHITE) 0xFFF3DBAE.toInt() else Skies.WHITE
     val sunY = y(SunPath.y(content.sunX))
     canvas.drawCircle(x(content.sunX), sunY, 9 * unit, dot)
     if (sky.text != Skies.WHITE) {

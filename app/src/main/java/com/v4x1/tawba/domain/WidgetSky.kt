@@ -66,14 +66,14 @@ object Skies {
     /** Text is never drawn on less contrast than this, also half-way between two colours. */
     const val CONTRAST = 3.0
 
-    private val FAJR = 0xFFE9A92A.toInt() to 0xFFFFE9A8.toInt()
-    private val DHUHR = 0xFF0C3A60.toInt() to 0xFF368EBF.toInt()
-    private val ASR = 0xFF632607.toInt() to 0xFFC96A20.toInt()
-    private val MAGHRIB = 0xFF3F1033.toInt() to 0xFFBC5368.toInt()
-    private val ISHA = 0xFF050920.toInt() to 0xFF35529E.toInt()
+    private val FAJR = 0xFFD9AE73.toInt() to 0xFFF2E3C6.toInt()
+    private val DHUHR = 0xFF172A45.toInt() to 0xFF4C7391.toInt()
+    private val ASR = 0xFF4A2C1E.toInt() to 0xFFB47648.toInt()
+    private val MAGHRIB = 0xFF1C2140.toInt() to 0xFFA67854.toInt()
+    private val ISHA = 0xFF090D1A.toInt() to 0xFF2C3A66.toInt()
 
-    private const val VIOLET = 0xFF5A4A7A.toInt()
-    private val DAWN = mix(VIOLET, BLACK, 0.25f) to mix(VIOLET, WHITE, 0.15f)
+    private const val SLATE = 0xFF4A5672.toInt()
+    private val DAWN = mix(SLATE, BLACK, 0.25f) to mix(SLATE, WHITE, 0.15f)
 
     private fun of(prayer: Prayer): Pair<Int, Int> = when (prayer) {
         // Between sunrise and noon the morning colour stays.
@@ -86,7 +86,7 @@ object Skies {
 
     /**
      * The colours in the period of [current], [minutesLeft] minutes before [next]. In the last
-     * half hour they move a small step every three minutes; before Fajr by way of dawn violet.
+     * half hour they move a small step every three minutes; before Fajr by way of dawn slate.
      */
     fun at(current: Prayer, next: Prayer, minutesLeft: Long): Sky {
         var colors = of(current)

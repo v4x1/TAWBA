@@ -95,7 +95,7 @@ class CountdownService : Service() {
         getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(0xFFF09A5C.toInt())
+            .setColor(0xFFC9895C.toInt())
             .setContentTitle(text.getString(R.string.countdown_notice_title))
             .setContentText(text.getString(R.string.countdown_notice_text))
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.getString(R.string.countdown_notice_text)))

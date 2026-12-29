@@ -52,11 +52,11 @@ class WidgetSkyTest {
 
     @Test
     fun restingColoursAreTheDesignedOnes() {
-        assertEquals(Sky(0xFFE9A92A.toInt(), 0xFFFFE9A8.toInt(), Skies.DARK), Skies.at(Prayer.FAJR, Prayer.SUNRISE, 60))
-        assertEquals(Sky(0xFF0C3A60.toInt(), 0xFF368EBF.toInt(), Skies.WHITE), Skies.at(Prayer.DHUHR, Prayer.ASR, 100))
-        assertEquals(Sky(0xFF632607.toInt(), 0xFFC96A20.toInt(), Skies.WHITE), Skies.at(Prayer.ASR, Prayer.MAGHRIB, 31))
-        assertEquals(Sky(0xFF3F1033.toInt(), 0xFFBC5368.toInt(), Skies.WHITE), Skies.at(Prayer.MAGHRIB, Prayer.ISHA, 80))
-        assertEquals(Sky(0xFF050920.toInt(), 0xFF35529E.toInt(), Skies.WHITE), Skies.at(Prayer.ISHA, Prayer.FAJR, 400))
+        assertEquals(Sky(0xFFD9AE73.toInt(), 0xFFF2E3C6.toInt(), Skies.DARK), Skies.at(Prayer.FAJR, Prayer.SUNRISE, 60))
+        assertEquals(Sky(0xFF172A45.toInt(), 0xFF4C7391.toInt(), Skies.WHITE), Skies.at(Prayer.DHUHR, Prayer.ASR, 100))
+        assertEquals(Sky(0xFF4A2C1E.toInt(), 0xFFB47648.toInt(), Skies.WHITE), Skies.at(Prayer.ASR, Prayer.MAGHRIB, 31))
+        assertEquals(Sky(0xFF1C2140.toInt(), 0xFFA67854.toInt(), Skies.WHITE), Skies.at(Prayer.MAGHRIB, Prayer.ISHA, 80))
+        assertEquals(Sky(0xFF090D1A.toInt(), 0xFF2C3A66.toInt(), Skies.WHITE), Skies.at(Prayer.ISHA, Prayer.FAJR, 400))
     }
 
     private val changes = listOf(

@@ -90,7 +90,7 @@ class AppTest {
             compose.onNodeWithText("Tasbih").performClick()
             compose.onNodeWithText("Tap anywhere or swipe the beads to count").assertIsDisplayed()
             compose.onNodeWithText("Adhkar").performClick()
-            compose.onNodeWithText("Search adhkar").assertIsDisplayed()
+            compose.onNodeWithText("Your day").assertIsDisplayed()
             compose.onNodeWithText("Calendar").performClick()
             compose.onNodeWithText("Today").assertIsDisplayed()
         }

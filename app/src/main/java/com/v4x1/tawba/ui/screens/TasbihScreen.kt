@@ -1,8 +1,9 @@
 package com.v4x1.tawba.ui.screens
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -316,7 +317,7 @@ private fun Beads(count: Int, onCount: () -> Unit) {
         last = count
         if (counted) {
             slide.snapTo(0f)
-            slide.animateTo(1f, tween(340, easing = FastOutSlowInEasing))
+            slide.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow))
         } else {
             slide.snapTo(1f)
         }
@@ -379,9 +380,11 @@ private fun Beads(count: Int, onCount: () -> Unit) {
 
 /** One polished bead; [counted] goes from 0 (still to say) to 1 (said). */
 private fun DrawScope.bead(center: Offset, radius: Float, counted: Float) {
-    val light = lerp(Color(0xFFC98A63), Color(0xFFFFF1D2), counted)
-    val body = lerp(Color(0xFF7A3B46), Color(0xFFF3A862), counted)
-    val edge = lerp(Color(0xFF341530), Color(0xFFB85F3E), counted)
+    // The spring carries the bead a little past its place; the colour stays in range.
+    val shade = counted.coerceIn(0f, 1f)
+    val light = lerp(Color(0xFFB9825A), Color(0xFFFFF0CF), shade)
+    val body = lerp(Color(0xFF6E4630), Color(0xFFD9AE73), shade)
+    val edge = lerp(Color(0xFF2A1A12), Color(0xFF8A6538), shade)
 
     val shadow = center + Offset(0f, radius * 0.28f)
     drawCircle(

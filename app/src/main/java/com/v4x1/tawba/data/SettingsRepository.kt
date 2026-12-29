@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.v4x1.tawba.domain.Alert
 import com.v4x1.tawba.domain.CalculationSettings
@@ -22,6 +23,7 @@ import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.ReminderSettings
 import com.v4x1.tawba.domain.Tasbih
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.LocalDate
 import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -66,6 +68,7 @@ private object Keys {
     val seasonal = booleanPreferencesKey("seasonal_themes")
     val widgetAppFont = booleanPreferencesKey("widget_app_font")
     val onboarded = booleanPreferencesKey("onboarded")
+    val adhkarDone = stringSetPreferencesKey("adhkar_done")
     val tasbihCount = intPreferencesKey("tasbih_count")
     val tasbihDhikr = stringPreferencesKey("tasbih_dhikr")
     val method = stringPreferencesKey("method")
@@ -198,6 +201,14 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setSeasonalThemes(on: Boolean) = edit { it[Keys.seasonal] = on }
 
     suspend fun setWidgetAppFont(on: Boolean) = edit { it[Keys.widgetAppFont] = on }
+
+    /** Each finished group of adhkar with the day it was last finished, as "category@epochDay". */
+    val adhkarDone: Flow<Set<String>> get() = context.settingsStore.data.map { it[Keys.adhkarDone].orEmpty() }
+
+    suspend fun markAdhkarDone(category: String, day: LocalDate) = edit { preferences ->
+        val others = preferences[Keys.adhkarDone].orEmpty().filterNot { it.startsWith("$category@") }
+        preferences[Keys.adhkarDone] = (others + "$category@${day.toEpochDay()}").toSet()
+    }
 
     val onboarded: Flow<Boolean> get() = context.settingsStore.data.map { it[Keys.onboarded] ?: false }
 

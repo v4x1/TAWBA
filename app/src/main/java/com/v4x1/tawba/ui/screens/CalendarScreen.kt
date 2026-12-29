@@ -56,7 +56,6 @@ import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
-import com.v4x1.tawba.ui.theme.Rose
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -189,10 +188,10 @@ private fun DayCell(
     val shape = RoundedCornerShape(12.dp)
     val background = when {
         isSelected -> Gold
-        isToday -> Rose
-        else -> Color(0x14B08CFF)
+        isToday -> Ember
+        else -> Color.Transparent
     }
-    val text = if (isSelected) Night else Cream
+    val text = if (isSelected || isToday) Night else Cream
     val names = events.mapNotNull { eventName(it.id) }.map { stringResource(it) }
     val description = listOf("${date.dayOfMonth}, ${hijri.day} ${months[hijri.month - 1]}")
         .plus(names)
@@ -202,7 +201,7 @@ private fun DayCell(
         modifier = modifier
             .clip(shape)
             .background(background)
-            .then(if (date.dayOfWeek == DayOfWeek.FRIDAY) Modifier.border(2.dp, Ember, shape) else Modifier)
+            .then(if (date.dayOfWeek == DayOfWeek.FRIDAY) Modifier.border(1.5.dp, Ember, shape) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = description
@@ -218,7 +217,7 @@ private fun DayCell(
             Modifier
                 .size(5.dp)
                 .clip(CircleShape)
-                .background(if (events.isEmpty()) Color.Transparent else if (isSelected) Night else Gold),
+                .background(if (events.isEmpty()) Color.Transparent else if (isSelected || isToday) Night else Gold),
         )
     }
 }
