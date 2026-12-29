@@ -66,6 +66,7 @@ import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
+import com.v4x1.tawba.ui.theme.Violet
 import com.v4x1.tawba.ui.theme.headingFont
 import com.v4x1.tawba.ui.theme.skyFor
 
@@ -361,7 +362,7 @@ private fun PlaceTile(category: Category, modifier: Modifier, onClick: () -> Uni
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(painterResource(category.icon), contentDescription = null, tint = Gold, modifier = Modifier.size(28.dp))
+        Icon(painterResource(category.icon), contentDescription = null, tint = Violet, modifier = Modifier.size(28.dp))
         Text(
             stringResource(category.label),
             style = MaterialTheme.typography.labelLarge,

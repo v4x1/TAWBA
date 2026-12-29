@@ -9,16 +9,20 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,10 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.v4x1.tawba.R
@@ -50,6 +55,7 @@ import com.v4x1.tawba.ui.components.PrayerIcon
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.SwitchRow
+import com.v4x1.tawba.ui.components.prayerFade
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.rememberTimeFormatter
 import com.v4x1.tawba.ui.theme.Gold
@@ -102,19 +108,13 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
         SwitchRow(stringResource(R.string.setting_all_notifications), reminders.enabled) { on ->
             viewModel.update { setNotifications(on) }
         }
-        // Very large text gets two tiles to a row, so that names are not cut.
-        val perRow = if (LocalDensity.current.fontScale > 1.3f) 2 else 3
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Prayer.entries.chunked(perRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { prayer ->
-                        AlertTile(prayer, reminders.alert(prayer), reminders.enabled, Modifier.weight(1f)) { alert ->
-                            viewModel.update { setAlert(prayer, alert) }
-                        }
-                    }
+            Prayer.entries.forEach { prayer ->
+                AlertBar(prayer, reminders.alert(prayer), reminders.enabled) { alert ->
+                    viewModel.update { setAlert(prayer, alert) }
                 }
             }
         }
@@ -170,35 +170,35 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
     }
 }
 
-/** One prayer with how it announces itself; a tap changes that. */
+/** One prayer's bar with how it announces itself; a tap changes that. */
 @Composable
-private fun AlertTile(
-    prayer: Prayer,
-    alert: Alert,
-    enabled: Boolean,
-    modifier: Modifier,
-    onSelect: (Alert) -> Unit,
-) {
+private fun AlertBar(prayer: Prayer, alert: Alert, enabled: Boolean, onSelect: (Alert) -> Unit) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     val name = stringResource(prayerName(prayer, friday = false))
-    Column(
-        modifier = modifier
-            .alpha(if (enabled && alert != Alert.OFF) 1f else 0.5f)
-            .clip(RoundedCornerShape(20.dp))
-            .background(Raised)
-            .clickable(enabled = enabled, role = Role.Button) { choosing = true }
-            .padding(horizontal = 4.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        PrayerIcon(prayer, size = 40.dp)
-        Text(name, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-        Text(
-            stringResource(alertName(alert)),
-            color = Gold,
-            style = MaterialTheme.typography.labelMedium,
-            textAlign = TextAlign.Center,
-        )
+    // Laid out like the prayer screen: the picture and the colour start on the left in every language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .alpha(if (enabled && alert != Alert.OFF) 1f else 0.5f)
+                .clip(RoundedCornerShape(18.dp))
+                .prayerFade(prayer, Raised)
+                .clickable(enabled = enabled, role = Role.Button) { choosing = true }
+                .heightIn(min = 52.dp)
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            PrayerIcon(prayer)
+            Text(name, modifier = Modifier.weight(1f))
+            Text(stringResource(alertName(alert)), color = Gold, style = MaterialTheme.typography.bodyMedium)
+            Icon(
+                painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = Gold,
+                modifier = Modifier.size(16.dp),
+            )
+        }
     }
     if (!choosing) return
     val choices = Alert.entries.filter { it != Alert.ADHAN || prayer != Prayer.SUNRISE }

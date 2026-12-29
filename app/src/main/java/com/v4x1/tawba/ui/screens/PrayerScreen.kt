@@ -54,6 +54,7 @@ import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.PrayerIcon
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
+import com.v4x1.tawba.ui.components.prayerFade
 import com.v4x1.tawba.ui.countdown
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.hijriText
@@ -332,6 +333,7 @@ private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: Str
     val zone = remember(zoneId) { ZoneId.of(zoneId) }
     val timeWidth = with(LocalDensity.current) { 92.sp.toDp() }
 
+    val surface = LocalSeason.current.surface
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Prayer.entries.forEach { prayer ->
@@ -345,16 +347,16 @@ private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: Str
                             if (current) {
                                 Modifier.background(Brush.horizontalGradient(listOf(Gold, Ember)))
                             } else {
-                                Modifier.background(LocalSeason.current.surface)
+                                Modifier.prayerFade(prayer, surface)
                             },
                         )
                         .semantics(mergeDescendants = true) { selected = current }
                         .heightIn(min = 52.dp)
-                        .padding(start = 8.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    PrayerIcon(prayer, size = 40.dp)
+                    PrayerIcon(prayer, textColor)
                     // One name, in the app's language. In Arabic it stays on the left, as the design asks.
                     Text(
                         stringResource(prayerName(prayer, friday)),

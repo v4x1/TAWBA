@@ -66,7 +66,7 @@ private val Stars = listOf(
 )
 
 /** The colour of the mosque against the hills. */
-private val Silhouette = Color(0xFF141A2B)
+private val Silhouette = Color(0xFF1B1434)
 
 /** The shapes are made once for a size, so that scrolling and counting down cost nothing. */
 private fun CacheDrawScope.sunset(art: SkyArt, season: Season, ground: Color): DrawResult {

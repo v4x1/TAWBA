@@ -66,13 +66,13 @@ object Skies {
     /** Text is never drawn on less contrast than this, also half-way between two colours. */
     const val CONTRAST = 3.0
 
-    private val FAJR = 0xFFD9AE73.toInt() to 0xFFF2E3C6.toInt()
-    private val DHUHR = 0xFF172A45.toInt() to 0xFF4C7391.toInt()
-    private val ASR = 0xFF4A2C1E.toInt() to 0xFFB47648.toInt()
-    private val MAGHRIB = 0xFF1C2140.toInt() to 0xFFA67854.toInt()
-    private val ISHA = 0xFF090D1A.toInt() to 0xFF2C3A66.toInt()
+    private val FAJR = 0xFFC3A8CF.toInt() to 0xFFF1DCCB.toInt()
+    private val DHUHR = 0xFF1F2352.toInt() to 0xFF56609C.toInt()
+    private val ASR = 0xFF45254A.toInt() to 0xFFAE6A58.toInt()
+    private val MAGHRIB = 0xFF2A1E4C.toInt() to 0xFFA45F76.toInt()
+    private val ISHA = 0xFF0E0B22.toInt() to 0xFF3C2F6A.toInt()
 
-    private const val SLATE = 0xFF4A5672.toInt()
+    private const val SLATE = 0xFF4A4672.toInt()
     private val DAWN = mix(SLATE, BLACK, 0.25f) to mix(SLATE, WHITE, 0.15f)
 
     private fun of(prayer: Prayer): Pair<Int, Int> = when (prayer) {
