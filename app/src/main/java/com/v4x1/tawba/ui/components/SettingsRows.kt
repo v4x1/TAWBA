@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -96,7 +97,7 @@ fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
             color = Gold,
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.End,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.widthIn(max = 170.dp),
         )
         // Points towards the end of the line, to the left in Arabic.
         Icon(

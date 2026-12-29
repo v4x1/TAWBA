@@ -109,8 +109,9 @@ private fun CacheDrawScope.sunset(art: SkyArt, season: Season, ground: Color): D
     val unit = duneHeight / 88f
     val mosque = mosque(Offset(x(0.19f), y(0.94f)), unit)
 
-    val sunRadius = duneHeight * 0.40f
-    val sunAt = Offset(x(0.76f), y(0.12f))
+    val low = h < 240.dp.toPx()
+    val sunRadius = duneHeight * if (low) 0.30f else 0.40f
+    val sunAt = if (low) Offset(x(0.88f), y(0.26f)) else Offset(x(0.76f), y(0.12f))
     val crescent = if (art.moon) {
         val moon = Path().apply { addOval(Rect(sunAt, sunRadius * 0.7f)) }
         val shade = Path().apply {

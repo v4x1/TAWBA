@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -223,14 +224,14 @@ private fun TextSize(size: ArabicTextSize, viewModel: AdhkarViewModel) {
         onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal - 1]) },
     ) {
         val label = stringResource(R.string.text_smaller)
-        Text("A−", modifier = Modifier.semantics { contentDescription = label })
+        Text("A−", style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr), modifier = Modifier.semantics { contentDescription = label })
     }
     TextButton(
         enabled = size.ordinal < ArabicTextSize.entries.lastIndex,
         onClick = { viewModel.setTextSize(ArabicTextSize.entries[size.ordinal + 1]) },
     ) {
         val label = stringResource(R.string.text_larger)
-        Text("A+", modifier = Modifier.semantics { contentDescription = label })
+        Text("A+", style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr), modifier = Modifier.semantics { contentDescription = label })
     }
 }
 

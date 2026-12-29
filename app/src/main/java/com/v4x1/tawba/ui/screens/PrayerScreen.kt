@@ -85,7 +85,7 @@ fun PrayerScreen(
 
     ScreenScaffold(
         header = {
-            SunsetHeader(minHeight = 340.dp, art = ready?.moment?.current?.let(::skyFor)) {
+            SunsetHeader(minHeight = 300.dp, art = ready?.moment?.current?.let(::skyFor)) {
                 Column(Modifier.fillMaxWidth()) {
                     TopRow(ready?.place?.displayName(appLanguage()), onOpenLocation, onOpenSettings)
                     if (ready != null) HeaderInfo(ready)
@@ -188,7 +188,7 @@ private fun HeaderInfo(state: PrayerUiState.Ready) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, bottom = 100.dp),
+            .padding(start = 24.dp, end = 24.dp, bottom = 78.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val season = LocalSeason.current.season
@@ -333,7 +333,7 @@ private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: Str
     val timeWidth = with(LocalDensity.current) { 92.sp.toDp() }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Prayer.entries.forEach { prayer ->
                 val current = now == prayer
                 val textColor = if (current) Night else Cream
@@ -349,12 +349,12 @@ private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: Str
                             },
                         )
                         .semantics(mergeDescendants = true) { selected = current }
-                        .heightIn(min = 60.dp)
-                        .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                        .heightIn(min = 52.dp)
+                        .padding(start = 8.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PrayerIcon(prayer)
+                    PrayerIcon(prayer, size = 40.dp)
                     // One name, in the app's language. In Arabic it stays on the left, as the design asks.
                     Text(
                         stringResource(prayerName(prayer, friday)),
