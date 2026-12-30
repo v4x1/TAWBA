@@ -112,7 +112,7 @@ private fun CacheDrawScope.sunset(art: SkyArt, season: Season, ground: Color): D
     val low = h < 240.dp.toPx()
     // The sun sits out to the side, clear of the titles and the date; lower in the low headers.
     val sunRadius = duneHeight * if (low) 0.30f else 0.34f
-    val sunAt = Offset(x(0.87f), y(if (low) 0.26f else 0.12f))
+    val sunAt = Offset(x(0.91f), y(if (low) 0.26f else 0.12f))
     val crescent = if (art.moon) {
         val moon = Path().apply { addOval(Rect(sunAt, sunRadius * 0.7f)) }
         val shade = Path().apply {
