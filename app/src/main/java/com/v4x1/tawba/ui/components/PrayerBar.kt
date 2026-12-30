@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.v4x1.tawba.R
@@ -40,10 +41,10 @@ fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier {
     val color = hourColor(prayer)
     val fade = Brush.horizontalGradient(
         0f to color,
-        0.45f to color.copy(alpha = 0.45f),
-        0.9f to Color.Transparent,
+        0.45f to lerp(base, color, 0.45f),
+        0.9f to base,
     )
-    return background(base).background(fade)
+    return background(fade)
 }
 
 @Composable
