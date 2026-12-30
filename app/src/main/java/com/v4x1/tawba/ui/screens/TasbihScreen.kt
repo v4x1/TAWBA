@@ -7,6 +7,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.DragInteraction
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -44,8 +46,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -59,9 +63,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -103,11 +109,11 @@ fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
             edgeToEdge = true,
             header = {
                 DhikrHeader(
-                    dhikr = chosen,
-                    number = place + 1,
-                    total = viewModel.dhikr.size,
+                    dhikr = viewModel.dhikr,
+                    place = place,
+                    onChoose = viewModel::choose,
                     onMove = viewModel::move,
-                    onChoose = { choosing = true },
+                    onPick = { choosing = true },
                 )
             },
         ) {
@@ -180,65 +186,117 @@ fun TasbihScreen(viewModel: TasbihViewModel = hiltViewModel()) {
     }
 }
 
-/** The phrase to say, with the arrows that switch to the one before or after it. */
+/**
+ * The phrase to say. A finger moves to the one before or after it, and so do the arrows; the phrases
+ * go round at both ends, so a swipe here never leaves the tab.
+ */
 @Composable
 private fun DhikrHeader(
-    dhikr: TasbihDhikr?,
-    number: Int,
-    total: Int,
+    dhikr: List<TasbihDhikr>,
+    place: Int,
+    onChoose: (String) -> Unit,
     onMove: (Int) -> Unit,
-    onChoose: () -> Unit,
+    onPick: () -> Unit,
 ) {
+    val total = dhikr.size.coerceAtLeast(1)
+    // So many rounds of the list on both sides that no end is ever reached.
+    val pager = rememberPagerState(initialPage = total * 500 + place) { total * 1000 }
+    val choose by rememberUpdatedState(onChoose)
+    val chosen by rememberUpdatedState(place)
+    var swiped by remember { mutableStateOf(false) }
+
+    LaunchedEffect(pager) {
+        pager.interactionSource.interactions.collect { if (it is DragInteraction.Start) swiped = true }
+    }
+    // Only a finger chooses; following a choice made elsewhere must not choose again.
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.settledPage }.collect { page ->
+            if (swiped) {
+                swiped = false
+                if (page % total != chosen) dhikr.getOrNull(page % total)?.let { choose(it.id) }
+            }
+        }
+    }
+    LaunchedEffect(place) {
+        // The shorter way round to the chosen phrase.
+        var step = Math.floorMod(place - pager.currentPage % total, total)
+        if (step > total / 2) step -= total
+        if (step == 1 || step == -1) {
+            pager.animateScrollToPage(pager.currentPage + step)
+        } else if (step != 0) {
+            pager.scrollToPage(pager.currentPage + step)
+        }
+    }
+
     SunsetHeader(minHeight = 180.dp) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 48.dp),
+                .padding(horizontal = 4.dp),
         ) {
-            IconButton(onClick = { onMove(-1) }) {
+            val arrow = Modifier.padding(bottom = 40.dp)
+            IconButton(onClick = { onMove(-1) }, modifier = arrow) {
                 Icon(
                     painterResource(R.drawable.ic_chevron_left),
                     contentDescription = stringResource(R.string.action_previous),
                     tint = Gold,
                 )
             }
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(16.dp))
-                    .clickable(onClickLabel = stringResource(R.string.choose_dhikr), onClick = onChoose)
-                    .padding(vertical = 4.dp),
-            ) {
-                Text(
-                    text = dhikr?.arabic ?: stringResource(R.string.tasbih_title),
-                    fontFamily = Amiri,
-                    fontSize = 32.sp,
-                    lineHeight = 52.sp,
-                    textAlign = TextAlign.Center,
-                    style = TextStyle(textDirection = TextDirection.Rtl),
-                )
-                if (dhikr != null && dhikr.latin.isNotEmpty() && appLanguage() != "ar") {
-                    Text(dhikr.latin, color = Gold, fontSize = 14.sp, textAlign = TextAlign.Center)
+            Box(Modifier.weight(1f).testTag("tasbih-phrases")) {
+                // Unseen, every phrase holds the room of the longest one, so nothing jumps.
+                dhikr.forEachIndexed { index, item ->
+                    Phrase(item, index + 1, total, Modifier.alpha(0f).clearAndSetSemantics {})
                 }
-                if (total > 1) {
-                    // Kept left to right, so that Arabic does not turn "1 / 9" around.
-                    Text(
-                        "$number / $total",
-                        style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
-                        modifier = Modifier.padding(top = 2.dp),
+                HorizontalPager(state = pager, modifier = Modifier.matchParentSize()) { page ->
+                    val index = page % total
+                    Phrase(
+                        dhikr.getOrNull(index),
+                        index + 1,
+                        total,
+                        Modifier.fillMaxSize().clickable(
+                            onClickLabel = stringResource(R.string.choose_dhikr),
+                            onClick = onPick,
+                        ),
                     )
                 }
             }
-            IconButton(onClick = { onMove(1) }) {
+            IconButton(onClick = { onMove(1) }, modifier = arrow) {
                 Icon(
                     painterResource(R.drawable.ic_chevron_right),
                     contentDescription = stringResource(R.string.action_next),
                     tint = Gold,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun Phrase(dhikr: TasbihDhikr?, number: Int, total: Int, modifier: Modifier) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.padding(top = 12.dp, bottom = 52.dp),
+    ) {
+        Text(
+            text = dhikr?.arabic ?: stringResource(R.string.tasbih_title),
+            fontFamily = Amiri,
+            fontSize = 32.sp,
+            lineHeight = 52.sp,
+            textAlign = TextAlign.Center,
+            style = TextStyle(textDirection = TextDirection.Rtl),
+        )
+        if (dhikr != null && dhikr.latin.isNotEmpty() && appLanguage() != "ar") {
+            Text(dhikr.latin, color = Gold, fontSize = 14.sp, textAlign = TextAlign.Center)
+        }
+        if (total > 1) {
+            // Kept left to right, so that Arabic does not turn "1 / 9" around.
+            Text(
+                "$number / $total",
+                style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+                modifier = Modifier.padding(top = 2.dp),
+            )
         }
     }
 }

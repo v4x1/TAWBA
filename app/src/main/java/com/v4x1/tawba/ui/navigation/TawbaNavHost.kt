@@ -2,6 +2,7 @@ package com.v4x1.tawba.ui.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
@@ -14,6 +15,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -21,7 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -48,6 +52,7 @@ import com.v4x1.tawba.ui.screens.SettingsScreen
 import com.v4x1.tawba.ui.screens.TasbihScreen
 import com.v4x1.tawba.ui.screens.TimetableScreen
 import com.v4x1.tawba.ui.screens.WelcomeScreen
+import kotlinx.coroutines.launch
 
 enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
     Prayer("prayer", R.string.tab_prayer, R.drawable.ic_prayer),
@@ -64,8 +69,8 @@ private const val WELCOME = "welcome"
 private const val TIMETABLE = "timetable"
 private const val PAGE = 220
 
-private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs(): Boolean =
-    listOf(initialState, targetState).all { entry -> Tab.entries.any { it.route == entry.destination.route } }
+/** The five tabs lie side by side in one destination. */
+private const val TABS = "tabs"
 
 /** From the side the text ends on, so that it is mirrored in Arabic. */
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageIn(): EnterTransition =
@@ -74,10 +79,36 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageIn(): EnterTra
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageOut(): ExitTransition =
     slideOutOfContainer(SlideDirection.End, tween(PAGE)) { it / 8 } + fadeOut(tween(PAGE))
 
-/** A tab's screen ends above the bottom bar, which is [bar] high. */
+/** The tabs, side by side: a finger moves from one to the next. Each ends above the bottom bar, which is [bar] high. */
 @Composable
-private fun TabScreen(bar: Dp, content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize().padding(bottom = bar)) { content() }
+private fun Tabs(
+    pager: PagerState,
+    bar: Dp,
+    onOpenSettings: () -> Unit,
+    onOpenLocation: () -> Unit,
+    onOpenTimetable: () -> Unit,
+    onOpenReader: (String, String?) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    // Back leads to the prayer screen before it leaves the app.
+    BackHandler(enabled = pager.currentPage != Tab.Prayer.ordinal) {
+        scope.launch { pager.scrollToPage(Tab.Prayer.ordinal) }
+    }
+    HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+        Box(Modifier.fillMaxSize().padding(bottom = bar)) {
+            when (Tab.entries[page]) {
+                Tab.Prayer -> PrayerScreen(
+                    onOpenSettings = onOpenSettings,
+                    onOpenLocation = onOpenLocation,
+                    onOpenTimetable = onOpenTimetable,
+                )
+                Tab.Qibla -> QiblaScreen(onOpenLocation = onOpenLocation)
+                Tab.Tasbih -> TasbihScreen()
+                Tab.Adhkar -> AdhkarScreen(onOpen = onOpenReader)
+                Tab.Calendar -> CalendarScreen()
+            }
+        }
+    }
 }
 
 /** A page without the bar still has to stay above the phone's own buttons. */
@@ -93,16 +124,21 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
     val route = entry?.destination?.route
     // Decided once: finishing the welcome steps must not rebuild the screens.
     val start = remember {
-        startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || s == TIMETABLE || Tab.entries.any { it.route == s } }
-            ?: if (needsWelcome) WELCOME else Tab.Prayer.route
+        startTab?.takeIf { s -> s == SETTINGS || s == LOCATION || s == TIMETABLE }
+            ?: if (needsWelcome && Tab.entries.none { it.route == startTab }) WELCOME else TABS
     }
+    // A shortcut opens on its own tab; Back leads from there to the prayer screen.
+    val firstTab = remember {
+        val wanted = startTab ?: shortcut?.takeIf { !needsWelcome }
+        Tab.entries.find { it.route == wanted } ?: Tab.Prayer
+    }
+    val pager = rememberPagerState(initialPage = firstTab.ordinal) { Tab.entries.size }
+    val scope = rememberCoroutineScope()
 
-    val hasBottomBar = Tab.entries.any { it.route == (route ?: start) }
+    val hasBottomBar = (route ?: start) == TABS
     // The bar lies over the screens, so that opening or closing a page moves nothing on the one behind.
     var barHeight by remember { mutableIntStateOf(0) }
     val bar = with(LocalDensity.current) { barHeight.toDp() }
-
-    var shortcutOpened by rememberSaveable { mutableStateOf(false) }
 
     val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
@@ -112,46 +148,36 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 navController = navController,
                 startDestination = start,
                 modifier = Modifier.fillMaxSize(),
-                // Tabs change at once. A page slides a short way in over the other, and back out.
-                enterTransition = { if (betweenTabs()) EnterTransition.None else pageIn() },
-                exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(PAGE)) },
-                popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(PAGE)) },
-                popExitTransition = { if (betweenTabs()) ExitTransition.None else pageOut() },
+                // A page slides a short way in over the other, and back out.
+                enterTransition = { pageIn() },
+                exitTransition = { fadeOut(tween(PAGE)) },
+                popEnterTransition = { fadeIn(tween(PAGE)) },
+                popExitTransition = { pageOut() },
                 // The same for the back swipe; left unset, the page would shrink under the finger.
-                predictivePopEnterTransition = {
-                    if (betweenTabs()) EnterTransition.None else fadeIn(tween(PAGE))
-                },
-                predictivePopExitTransition = { if (betweenTabs()) ExitTransition.None else pageOut() },
+                predictivePopEnterTransition = { fadeIn(tween(PAGE)) },
+                predictivePopExitTransition = { pageOut() },
             ) {
             composable(WELCOME) {
                 Page {
                     WelcomeScreen(
                         onOpenLocation = openLocation,
                         onDone = {
-                            navController.navigate(Tab.Prayer.route) { popUpTo(WELCOME) { inclusive = true } }
+                            navController.navigate(TABS) { popUpTo(WELCOME) { inclusive = true } }
                         },
                     )
                 }
             }
-            composable(Tab.Prayer.route) {
-                TabScreen(bar) {
-                    PrayerScreen(
-                        onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
-                        onOpenLocation = openLocation,
-                        onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
-                    )
-                }
-            }
-            composable(Tab.Qibla.route) { TabScreen(bar) { QiblaScreen(onOpenLocation = openLocation) } }
-            composable(Tab.Tasbih.route) { TabScreen(bar) { TasbihScreen() } }
-            composable(Tab.Adhkar.route) {
-                TabScreen(bar) {
-                    AdhkarScreen(
-                        onOpen = { category, id ->
-                            navController.navigate("$READER/$category?id=${id.orEmpty()}") { launchSingleTop = true }
-                        },
-                    )
-                }
+            composable(TABS) {
+                Tabs(
+                    pager = pager,
+                    bar = bar,
+                    onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
+                    onOpenLocation = openLocation,
+                    onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
+                    onOpenReader = { category, id ->
+                        navController.navigate("$READER/$category?id=${id.orEmpty()}") { launchSingleTop = true }
+                    },
+                )
             }
             composable(
                 route = "$READER/{category}?id={id}",
@@ -168,7 +194,6 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                     )
                 }
             }
-            composable(Tab.Calendar.route) { TabScreen(bar) { CalendarScreen() } }
             composable(SETTINGS) {
                 Page { SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation) }
             }
@@ -183,14 +208,9 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 exit = fadeOut(tween(PAGE)),
             ) {
                 BottomBar(
-                    current = Tab.entries.find { it.route == (route ?: start) },
-                    onSelect = { tab ->
-                        navController.navigate(tab.route) {
-                            popUpTo(Tab.Prayer.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
+                    current = Tab.entries[pager.currentPage],
+                    // A tap goes straight there, without running past the tabs between.
+                    onSelect = { tab -> scope.launch { pager.scrollToPage(tab.ordinal) } },
                     modifier = Modifier.onSizeChanged { barHeight = it.height },
                 )
             }
@@ -199,11 +219,6 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
         // NavHost, which has to set up the routes first.
         LaunchedEffect(Unit) {
             if (startTab?.startsWith("$READER/") == true) navController.navigate(startTab)
-            // A shortcut opens its tab above the prayer screen, so that Back leads there.
-            if (shortcut != null && !needsWelcome && !shortcutOpened) {
-                shortcutOpened = true
-                navController.navigate(shortcut) { launchSingleTop = true }
-            }
         }
     }
 }

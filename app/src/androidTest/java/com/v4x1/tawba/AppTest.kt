@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.LocaleList
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -19,6 +20,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.core.os.LocaleListCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -27,6 +31,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.v4x1.tawba.data.AppSettings
 import com.v4x1.tawba.data.Dua
 import com.v4x1.tawba.data.EventRepository
+import com.v4x1.tawba.data.TasbihRepository
 import com.v4x1.tawba.domain.Place
 import com.v4x1.tawba.widget.WidgetData
 import com.v4x1.tawba.widget.dua
@@ -146,6 +151,35 @@ class AppTest {
             compose.waitUntil(15_000) {
                 compose.onAllNodesWithContentDescription("1 of 33").fetchSemanticsNodes().isNotEmpty()
             }
+        }
+    }
+
+    @Test
+    fun aFingerMovesBetweenPhrasesAndTabs() {
+        val total = TasbihRepository(ApplicationProvider.getApplicationContext<Context>()).dhikr.size
+        fun waitForText(text: String) = compose.waitUntil(15_000) {
+            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
+        launch("tasbih").use {
+            waitForText("1 / $total")
+            compose.onNodeWithTag("tasbih-phrases").performTouchInput { swipeLeft() }
+            waitForText("2 / $total")
+            compose.onNodeWithTag("tasbih-phrases").performTouchInput { swipeRight() }
+            waitForText("1 / $total")
+            // Past the first phrase comes the last one, on the same tab.
+            compose.onNodeWithTag("tasbih-phrases").performTouchInput { swipeRight() }
+            waitForText("$total / $total")
+            compose.onNodeWithTag("tasbih-phrases").performTouchInput { swipeLeft() }
+            waitForText("1 / $total")
+            // Elsewhere on the screen the finger changes the tab.
+            compose.onNodeWithText("Tap anywhere or swipe the beads to count").performTouchInput { swipeLeft() }
+            waitForText("Your day")
+            compose.onNodeWithText("Your day").performTouchInput {
+                down(centerLeft)
+                moveBy(Offset(700f, 0f), delayMillis = 100)
+                up()
+            }
+            waitForText("Tap anywhere or swipe the beads to count")
         }
     }
 
