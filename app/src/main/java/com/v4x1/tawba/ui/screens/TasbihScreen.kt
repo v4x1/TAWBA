@@ -256,6 +256,8 @@ private fun DhikrHeader(
                         index + 1,
                         total,
                         Modifier.fillMaxSize().clickable(
+                            interactionSource = null,
+                            indication = null,
                             onClickLabel = stringResource(R.string.choose_dhikr),
                             onClick = onPick,
                         ),
@@ -320,7 +322,13 @@ private fun Counter(count: Int, onCount: () -> Unit) {
         modifier = Modifier
             .size(184.dp)
             .clip(CircleShape)
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.action_count), onClick = onCount)
+            .clickable(
+                interactionSource = null,
+                indication = null,
+                role = Role.Button,
+                onClickLabel = stringResource(R.string.action_count),
+                onClick = onCount,
+            )
             .semantics { contentDescription = description },
     ) {
         Canvas(Modifier.size(172.dp)) {
@@ -387,7 +395,9 @@ private fun Beads(count: Int, onCount: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(172.dp)
-            .clickable(onClickLabel = label, role = Role.Button) { countNow() }
+            .clickable(interactionSource = null, indication = null, onClickLabel = label, role = Role.Button) {
+                countNow()
+            }
             .pointerInput(Unit) {
                 var moved = 0f
                 detectHorizontalDragGestures(
@@ -440,9 +450,10 @@ private fun Beads(count: Int, onCount: () -> Unit) {
 private fun DrawScope.bead(center: Offset, radius: Float, counted: Float) {
     // The spring carries the bead a little past its place; the colour stays in range.
     val shade = counted.coerceIn(0f, 1f)
-    val light = lerp(Color(0xFFB9825A), Color(0xFFFFF0CF), shade)
-    val body = lerp(Color(0xFF6E4630), Color(0xFFD9AE73), shade)
-    val edge = lerp(Color(0xFF2A1A12), Color(0xFF8A6538), shade)
+    // Deep plum while still to say, bright amber once said.
+    val light = lerp(Color(0xFFD9788C), Color(0xFFFFE9A8), shade)
+    val body = lerp(Color(0xFF86285A), Color(0xFFF59B2C), shade)
+    val edge = lerp(Color(0xFF340D2E), Color(0xFFAD4A14), shade)
 
     val shadow = center + Offset(0f, radius * 0.28f)
     drawCircle(
