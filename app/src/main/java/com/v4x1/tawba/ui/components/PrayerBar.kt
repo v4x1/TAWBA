@@ -38,12 +38,7 @@ private fun picture(prayer: Prayer): Int = when (prayer) {
 /** A prayer's bar: the colour of its hour from the left, fading into [base] towards the right. */
 fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier {
     val color = hourColor(prayer)
-    val fade = Brush.horizontalGradient(
-        0f to color,
-        0.45f to color.copy(alpha = 0.45f),
-        0.9f to Color.Transparent,
-    )
-    return background(base).background(fade)
+    return background(base)
 }
 
 @Composable
