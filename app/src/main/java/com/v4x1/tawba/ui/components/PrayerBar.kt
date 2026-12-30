@@ -48,5 +48,5 @@ fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier {
 
 @Composable
 fun PrayerIcon(prayer: Prayer, tint: Color = Cream) {
-    Icon(painterResource(picture(prayer)), contentDescription = null, tint = tint, modifier = Modifier.size(26.dp))
+    androidx.compose.foundation.layout.Spacer(Modifier.size(26.dp))
 }
