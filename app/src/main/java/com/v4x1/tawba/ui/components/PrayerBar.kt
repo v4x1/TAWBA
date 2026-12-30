@@ -35,16 +35,12 @@ private fun picture(prayer: Prayer): Int = when (prayer) {
     Prayer.ISHA -> R.drawable.ic_isha
 }
 
-/** A prayer's bar: the colour of its hour from the left, fading into [base] towards the right. */
-fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier {
-    val color = hourColor(prayer)
-    val fade = Brush.horizontalGradient(
-        0f to color,
-        0.45f to color.copy(alpha = 0.45f),
-        0.9f to Color.Transparent,
-    )
-    return background(base).background(fade)
-}
+/**
+ * A prayer's bar: the colour of its hour on the left, fading away into [base] towards the right.
+ * Two colours only: a fade with a middle step brought down the graphics of the CI virtual phone.
+ */
+fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier =
+    background(Brush.horizontalGradient(listOf(hourColor(prayer), base)))
 
 @Composable
 fun PrayerIcon(prayer: Prayer, tint: Color = Cream) {
