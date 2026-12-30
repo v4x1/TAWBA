@@ -116,6 +116,7 @@ The download button at the top of this page always gives the latest version. It 
 
 - Tasbih: richer bead colours, deep plum and bright amber
 - Tasbih: no grey flash when you tap
+- The compass runs only while the Qibla page is on screen
 
 ### New in 0.7.0
 

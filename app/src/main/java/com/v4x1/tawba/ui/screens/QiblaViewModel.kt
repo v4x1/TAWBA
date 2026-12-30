@@ -12,6 +12,7 @@ import com.v4x1.tawba.domain.Qibla
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.math.abs
+import kotlin.math.roundToLong
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -45,6 +46,9 @@ class QiblaViewModel @Inject constructor(
         .flatMapLatest { place -> if (place == null) flowOf(QiblaState()) else track(place) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), QiblaState(loading = true))
 
+    /** What was last shown, for a screen that is not listening to the compass. */
+    val latest: QiblaState get() = state.value
+
     private fun track(place: Place): Flow<QiblaState> = flow {
         val start = QiblaState(
             place = place,
@@ -73,7 +77,9 @@ class QiblaViewModel @Inject constructor(
                 feedback.play(Cue.ALIGNED, current.soundEffects, current.vibration)
             }
             aligned = now
-            emit(start.copy(heading = smoothed, aligned = aligned, needsCalibration = reading.needsCalibration))
+            // To a tenth of a degree, so that a phone lying still redraws nothing.
+            val shown = (smoothed * 10).roundToLong() / 10.0
+            emit(start.copy(heading = shown, aligned = aligned, needsCalibration = reading.needsCalibration))
         }
     }
 }

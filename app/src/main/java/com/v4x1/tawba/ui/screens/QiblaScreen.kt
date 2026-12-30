@@ -13,6 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,8 +56,9 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 @Composable
-fun QiblaScreen(onOpenLocation: () -> Unit, viewModel: QiblaViewModel = hiltViewModel()) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: QiblaViewModel = hiltViewModel()) {
+    // The compass runs only while this tab is the one on screen, not while it waits beside another.
+    val state by if (shown) viewModel.state.collectAsStateWithLifecycle() else remember { mutableStateOf(viewModel.latest) }
 
     ScreenScaffold(
         header = { TitleHeader(stringResource(R.string.qibla_title), stringResource(R.string.qibla_subtitle)) },

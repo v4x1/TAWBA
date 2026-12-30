@@ -102,7 +102,7 @@ private fun Tabs(
                     onOpenLocation = onOpenLocation,
                     onOpenTimetable = onOpenTimetable,
                 )
-                Tab.Qibla -> QiblaScreen(onOpenLocation = onOpenLocation)
+                Tab.Qibla -> QiblaScreen(onOpenLocation = onOpenLocation, shown = pager.currentPage == page)
                 Tab.Tasbih -> TasbihScreen()
                 Tab.Adhkar -> AdhkarScreen(onOpen = onOpenReader)
                 Tab.Calendar -> CalendarScreen()
