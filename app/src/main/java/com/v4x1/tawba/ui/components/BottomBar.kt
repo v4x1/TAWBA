@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -31,6 +32,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -57,46 +59,92 @@ import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/** A tab asked for by a tap or by Back, for the drop to glide to. Each asking is a new one. */
+class Jump(val to: Int) {
+    var taken = false
+}
+
 /**
- * The tabs, floating, with a drop of glass over the one in use. The drop follows a swipe between
- * pages, flows over to a tapped tab, stretching on the way, and can be dragged along the bar.
+ * The tabs, floating, with a drop of glass over the one in use. The drop moves with a swipe between
+ * pages, glides to a tab asked for by [jump], stretching on the way, and can be dragged along the bar.
  */
 @Composable
-fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
+fun BottomBar(pager: PagerState, jump: Jump?, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
     val palette = LocalSeason.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val tabs = Tab.entries.size
+    val scope = rememberCoroutineScope()
 
     // Where a finger dragging along the bar holds the drop, counted in tabs from the first.
     var held by remember { mutableStateOf<Float?>(null) }
-    // The front of the drop is quicker than its back, so it draws out as it moves.
+    // Makes up for the finger having started beside the drop.
+    val slack = remember { Animatable(0f) }
+    // True while the drop glides on its own rather than going with the pages.
+    var gliding by remember { mutableStateOf(false) }
+    // The front of a gliding drop is quicker than its back, so it draws out as it moves.
     val head = remember { Animatable(pager.currentPage.toFloat()) }
     val tail = remember { Animatable(pager.currentPage.toFloat()) }
-    LaunchedEffect(pager) {
-        snapshotFlow { held ?: (pager.currentPage + pager.currentPageOffsetFraction) }.collectLatest { target ->
-            coroutineScope {
-                launch { head.animateTo(target, spring(0.72f, 520f, 0.001f)) }
-                launch { tail.animateTo(target, spring(0.85f, 210f, 0.001f)) }
+
+    // The two ends of the drop, in tabs. During a swipe they are read straight from the pages, so
+    // that the drop moves in the very same frame as they do.
+    val ends: () -> Pair<Float, Float> = remember(pager) {
+        {
+            val finger = held
+            when {
+                finger != null -> (finger + slack.value).let { it to it }
+                gliding -> head.value to tail.value
+                else -> {
+                    val position = pager.currentPage + pager.currentPageOffsetFraction
+                    val within = position - floor(position)
+                    // Drawn out while between two tabs.
+                    val pull = 0.8f * within * (1f - within)
+                    position - pull to position + pull
+                }
             }
         }
     }
-    // Once the chosen page is there, or a finger takes the pages, the drop follows them again.
-    LaunchedEffect(pager.currentPage) { held = null }
+
+    LaunchedEffect(jump) {
+        if (jump == null || jump.taken) return@LaunchedEffect
+        jump.taken = true
+        val to = jump.to.toFloat()
+        val (a, b) = ends()
+        val onwards = to > (a + b) / 2
+        head.snapTo(if (onwards) max(a, b) else min(a, b))
+        tail.snapTo(if (onwards) min(a, b) else max(a, b))
+        gliding = true
+        held = null
+        coroutineScope {
+            launch { head.animateTo(to, spring(0.72f, 520f, 0.001f)) }
+            launch { tail.animateTo(to, spring(0.85f, 210f, 0.001f)) }
+        }
+        // The page may still be on its way.
+        snapshotFlow { pager.currentPage }.first { it == jump.to }
+        gliding = false
+    }
+    // A finger on the pages takes the drop with it at once.
     val swiping by pager.interactionSource.collectIsDraggedAsState()
-    LaunchedEffect(swiping) { if (swiping) held = null }
+    LaunchedEffect(swiping) {
+        if (swiping) {
+            gliding = false
+            held = null
+        }
+    }
 
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
-    val moving by remember { derivedStateOf { abs(head.value - tail.value) > 0.03f } }
+    val moving by remember { derivedStateOf { ends().let { abs(it.first - it.second) > 0.03f } } }
     val under by remember {
-        derivedStateOf { ((head.value + tail.value) / 2).roundToInt().coerceIn(0, tabs - 1) }
+        derivedStateOf { ends().let { ((it.first + it.second) / 2).roundToInt().coerceIn(0, tabs - 1) } }
     }
     // The drop swells while it is touched or on its way.
     val swell by animateFloatAsState(
@@ -125,16 +173,20 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
                         return (fromStart / (size.width / tabs.toFloat()) - 0.5f).coerceIn(0f, tabs - 1f)
                     }
                     detectHorizontalDragGestures(
-                        onDragStart = { held = at(it.x) },
+                        onDragStart = {
+                            val finger = at(it.x)
+                            val (a, b) = ends()
+                            // The drop slides under the finger rather than appearing there.
+                            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                                slack.snapTo((a + b) / 2 - finger)
+                                slack.animateTo(0f, spring(stiffness = 600f))
+                            }
+                            held = finger
+                        },
                         onDragCancel = { held = null },
                         onDragEnd = {
                             val chosen = held?.roundToInt() ?: return@detectHorizontalDragGestures
-                            if (chosen == pager.currentPage) {
-                                held = null
-                            } else {
-                                held = chosen.toFloat()
-                                onSelect(Tab.entries[chosen])
-                            }
+                            onSelect(Tab.entries[chosen])
                         },
                     ) { change, _ ->
                         change.consume()
@@ -143,8 +195,9 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
                 }
                 .drawBehind {
                     val width = size.width / tabs
-                    val from = min(head.value, tail.value)
-                    val to = max(head.value, tail.value)
+                    val (a, b) = ends()
+                    val from = min(a, b)
+                    val to = max(a, b)
                     val stretch = (to - from).coerceAtMost(1f)
                     val grow = 3.dp.toPx() * swell
                     // A drawn-out drop is thinner.
@@ -181,7 +234,7 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
                 .selectableGroup(),
         ) {
             Tab.entries.forEachIndexed { index, tab ->
-                val colour by animateColorAsState(if (under == index) Gold else Cream, label = "tab")
+                val colour by animateColorAsState(if (under == index) Gold else Cream, tween(120), label = "tab")
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -193,15 +246,12 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
                             interactionSource = touch,
                             indication = null,
                             role = Role.Tab,
-                        ) {
-                            // The drop sets off at once, ahead of the page.
-                            held = if (index == pager.currentPage) null else index.toFloat()
-                            onSelect(tab)
-                        }
+                        ) { onSelect(tab) }
                         .padding(vertical = 5.dp)
                         // Seen larger through the glass while it passes over.
                         .graphicsLayer {
-                            val near = (1f - abs((head.value + tail.value) / 2 - index)).coerceIn(0f, 1f)
+                            val (a, b) = ends()
+                            val near = (1f - abs((a + b) / 2 - index)).coerceIn(0f, 1f)
                             val grown = 1f + 0.14f * near * swell
                             scaleX = grown
                             scaleY = grown

@@ -50,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.v4x1.tawba.R
 import com.v4x1.tawba.ui.components.BottomBar
+import com.v4x1.tawba.ui.components.Jump
 import com.v4x1.tawba.ui.components.MOTION
 import com.v4x1.tawba.ui.screens.AdhkarScreen
 import com.v4x1.tawba.ui.screens.CalendarScreen
@@ -148,7 +149,9 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
     val arrive = remember { Animatable(1f) }
     var side by remember { mutableFloatStateOf(1f) }
     var turning by remember { mutableStateOf<Job?>(null) }
+    var jump by remember { mutableStateOf<Jump?>(null) }
     val goTo: (Tab) -> Unit = { tab ->
+        jump = Jump(tab.ordinal)
         turning?.cancel()
         turning = scope.launch {
             if (tab.ordinal != pager.currentPage) {
@@ -242,6 +245,7 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
             ) {
                 BottomBar(
                     pager = pager,
+                    jump = jump,
                     onSelect = goTo,
                     modifier = Modifier.onSizeChanged { barHeight = it.height },
                 )

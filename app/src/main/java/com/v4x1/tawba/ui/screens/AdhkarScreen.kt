@@ -3,15 +3,17 @@ package com.v4x1.tawba.ui.screens
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -33,21 +36,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -60,7 +65,6 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.data.AdhkarRepository
 import com.v4x1.tawba.domain.Adhkar
 import com.v4x1.tawba.domain.Dhikr
-import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Suggestion
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
@@ -71,9 +75,9 @@ import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
+import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.Violet
 import com.v4x1.tawba.ui.theme.headingFont
-import com.v4x1.tawba.ui.theme.skyFor
 
 /** One group of adhkar; [short] is its name on the timeline of the day. */
 data class Category(
@@ -207,91 +211,94 @@ fun AdhkarScreen(
     }
 }
 
-/** What is best said now, with a small picture of the sky at that time. */
+/** What is best said now, on a picture of that time of day which fades away under the words. */
 @Composable
 private fun SuggestionCard(suggested: Suggested, state: AdhkarState, onClick: () -> Unit) {
     val category = category(suggested.suggestion.category)
     val shape = RoundedCornerShape(26.dp)
-    Row(
+    val surface = LocalSeason.current.surface
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .pressable(shape, onClick = onClick)
-            .background(LocalSeason.current.surface)
-            .border(1.dp, Gold.copy(alpha = 0.4f), shape)
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+            .background(surface)
+            .border(1.dp, Gold.copy(alpha = 0.4f), shape),
     ) {
-        SkyWindow(suggested.suggestion)
-        Column(Modifier.weight(1f)) {
+        // The picture holds the far side of the card, and is mirrored with the page.
+        Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterEnd) {
+            Crossfade(suggested.suggestion, label = "picture") { time ->
+                Image(
+                    painterResource(
+                        when (time) {
+                            Suggestion.MORNING -> R.drawable.adhkar_hero_morning
+                            Suggestion.EVENING -> R.drawable.adhkar_hero_evening
+                            Suggestion.SLEEP -> R.drawable.adhkar_hero_sleep
+                        },
+                    ),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth(0.76f)
+                        .fillMaxHeight()
+                        .graphicsLayer { scaleX = if (rtl) -1f else 1f }
+                        .drawWithContent {
+                            drawContent()
+                            drawRect(
+                                Brush.horizontalGradient(
+                                    listOf(surface, surface.copy(alpha = 0f)),
+                                    startX = 0f,
+                                    endX = size.width * 0.7f,
+                                ),
+                            )
+                        },
+                )
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .heightIn(min = 160.dp)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.Center,
+        ) {
             val reason = when (suggested.suggestion) {
                 Suggestion.MORNING -> R.string.suggested_after_fajr
                 Suggestion.EVENING -> R.string.suggested_after_asr
                 Suggestion.SLEEP -> R.string.suggested_after_isha
             }
+            // A soft shadow keeps the words clear where the picture begins.
+            val shaded = LocalTextStyle.current.merge(TextStyle(shadow = Shadow(Night, blurRadius = 12f)))
             Text(
                 stringResource(if (suggested.fromPrayerTimes) reason else R.string.suggested_now),
                 color = Gold,
-                style = MaterialTheme.typography.bodyMedium,
+                style = shaded.merge(MaterialTheme.typography.bodyMedium),
             )
-            Text(stringResource(category.label), color = Cream, fontFamily = headingFont, fontSize = 24.sp)
-            if (!state.loading) {
-                val count = state.category(category.id).size
-                Text(
-                    pluralStringResource(R.plurals.adhkar_count, count, count.toString()),
-                    color = Cream.copy(alpha = 0.7f),
-                    style = MaterialTheme.typography.bodySmall,
+            Text(
+                stringResource(category.label),
+                color = Cream,
+                fontFamily = headingFont,
+                fontSize = 30.sp,
+                style = shaded,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (!state.loading) {
+                    val count = state.category(category.id).size
+                    Text(
+                        pluralStringResource(R.plurals.adhkar_count, count, count.toString()),
+                        color = Cream.copy(alpha = 0.8f),
+                        style = shaded.merge(MaterialTheme.typography.bodySmall),
+                    )
+                }
+                // Points on towards the end of the line, to the left in Arabic.
+                Icon(
+                    painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                    tint = Gold,
+                    modifier = Modifier.size(16.dp),
                 )
             }
         }
-        // Points on towards the end of the line, to the left in Arabic.
-        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, tint = Gold)
-    }
-}
-
-/** The sky of the suggested time in an arched window. */
-@Composable
-private fun SkyWindow(suggestion: Suggestion) {
-    val art = skyFor(
-        when (suggestion) {
-            Suggestion.MORNING -> Prayer.FAJR
-            Suggestion.EVENING -> Prayer.ASR
-            Suggestion.SLEEP -> Prayer.ISHA
-        },
-    )
-    Canvas(
-        Modifier
-            .size(width = 76.dp, height = 96.dp)
-            .clip(RoundedCornerShape(topStart = 38.dp, topEnd = 38.dp, bottomStart = 14.dp, bottomEnd = 14.dp)),
-    ) {
-        val w = size.width
-        val h = size.height
-        drawRect(Brush.verticalGradient(colorStops = art.sky.toTypedArray()))
-        val sun = Offset(w * 0.68f, h * 0.52f)
-        val radius = w * 0.14f
-        if (art.moon) {
-            val moon = Path().apply { addOval(Rect(sun, radius)) }
-            val shade = Path().apply { addOval(Rect(sun + Offset(radius * 0.55f, -radius * 0.3f), radius * 0.85f)) }
-            drawPath(Path.combine(PathOperation.Difference, moon, shade), art.sun)
-        } else {
-            drawCircle(art.sun, radius, sun)
-        }
-        val back = Path().apply {
-            moveTo(0f, h * 0.66f)
-            cubicTo(w * 0.3f, h * 0.56f, w * 0.55f, h * 0.80f, w, h * 0.64f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(back, art.duneBack)
-        val front = Path().apply {
-            moveTo(0f, h * 0.82f)
-            cubicTo(w * 0.35f, h * 0.90f, w * 0.65f, h * 0.70f, w, h * 0.80f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(front, art.duneFront)
     }
 }
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.8.0 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.8.1 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.8.0 beta** (latest) | 23 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.0/Tawba-0.8.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.0) |
+| **0.8.1 beta** (latest) | 24 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
+| 0.8.0 beta | 23 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.0/Tawba-0.8.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.0) |
 | 0.7.1 beta | 22 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.1/Tawba-0.7.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.1) |
 | 0.7.0 beta | 21 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.0/Tawba-0.7.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.0) |
 | 0.6.2 beta | 20 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.6.2/Tawba-0.6.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.6.2) |
@@ -112,6 +113,11 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.8.1
+
+- The drop on the bottom bar now moves with your finger while you swipe between tabs
+- Adhkar: the suggestion card is one large picture of that time of day, fading away under the words
 
 ### New in 0.8.0
 
