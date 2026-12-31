@@ -9,7 +9,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -27,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -59,6 +61,7 @@ import com.v4x1.tawba.ui.screens.SettingsScreen
 import com.v4x1.tawba.ui.screens.TasbihScreen
 import com.v4x1.tawba.ui.screens.TimetableScreen
 import com.v4x1.tawba.ui.screens.WelcomeScreen
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
@@ -140,17 +143,22 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
     }
     val pager = rememberPagerState(initialPage = firstTab.ordinal) { Tab.entries.size }
     val scope = rememberCoroutineScope()
-    // A tapped tab's page glides in from its side, without running past the tabs between.
+    // A tapped tab's page fades out to one side and the new one glides in from the other, without
+    // running past the tabs between.
     val arrive = remember { Animatable(1f) }
     var side by remember { mutableFloatStateOf(1f) }
+    var turning by remember { mutableStateOf<Job?>(null) }
     val goTo: (Tab) -> Unit = { tab ->
-        if (tab.ordinal != pager.currentPage) {
-            scope.launch {
-                side = if (tab.ordinal > pager.currentPage) 1f else -1f
-                arrive.snapTo(0f)
+        turning?.cancel()
+        turning = scope.launch {
+            if (tab.ordinal != pager.currentPage) {
+                val direction = if (tab.ordinal > pager.currentPage) 1f else -1f
+                side = -direction
+                arrive.animateTo(0f, tween(90, easing = FastOutLinearInEasing))
                 pager.scrollToPage(tab.ordinal)
-                arrive.animateTo(1f, tween(MOTION + 40, easing = FastOutSlowInEasing))
+                side = direction
             }
+            arrive.animateTo(1f, tween(MOTION, easing = LinearOutSlowInEasing))
         }
     }
     val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f

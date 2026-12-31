@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -86,8 +87,10 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
             }
         }
     }
-    // Once the page chosen by dragging is there, the drop follows the pages again.
+    // Once the chosen page is there, or a finger takes the pages, the drop follows them again.
     LaunchedEffect(pager.currentPage) { held = null }
+    val swiping by pager.interactionSource.collectIsDraggedAsState()
+    LaunchedEffect(swiping) { if (swiping) held = null }
 
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
@@ -190,7 +193,11 @@ fun BottomBar(pager: PagerState, onSelect: (Tab) -> Unit, modifier: Modifier = M
                             interactionSource = touch,
                             indication = null,
                             role = Role.Tab,
-                        ) { onSelect(tab) }
+                        ) {
+                            // The drop sets off at once, ahead of the page.
+                            held = if (index == pager.currentPage) null else index.toFloat()
+                            onSelect(tab)
+                        }
                         .padding(vertical = 5.dp)
                         // Seen larger through the glass while it passes over.
                         .graphicsLayer {

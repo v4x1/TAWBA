@@ -35,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -81,23 +83,40 @@ fun Modifier.appear(play: Boolean = true, key: Any? = Unit): Modifier = composed
 @Composable
 fun RollingText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Row(modifier.clearAndSetSemantics { contentDescription = text }) {
-            text.forEachIndexed { index, character ->
-                // Counted from the end, so that a number growing longer keeps its last places.
-                key(text.length - index) {
-                    AnimatedContent(
-                        targetState = character,
-                        transitionSpec = {
-                            (slideInVertically(tween(MOTION)) { it / 2 } + fadeIn(tween(MOTION)))
-                                .togetherWith(slideOutVertically(tween(MOTION)) { -it / 2 } + fadeOut(tween(MOTION / 2)))
-                                .using(SizeTransform(clip = false))
-                        },
-                        label = "digit",
-                    ) { shown -> Text(shown.toString(), style = style) }
+        Layout(
+            modifier = modifier.clearAndSetSemantics { contentDescription = text },
+            content = {
+                // Never drawn. It says where the line's baseline is, which must not ride along with
+                // a rolling digit.
+                Text(text, style = style)
+                Row {
+                    text.forEachIndexed { index, character ->
+                        // Counted from the end, so that a number growing longer keeps its last places.
+                        key(text.length - index) { RollingCharacter(character, style) }
+                    }
                 }
+            },
+        ) { (line, digits), constraints ->
+            val still = line.measure(constraints)
+            val rolling = digits.measure(constraints)
+            layout(rolling.width, rolling.height, mapOf(FirstBaseline to still[FirstBaseline])) {
+                rolling.place(0, 0)
             }
         }
     }
+}
+
+@Composable
+private fun RollingCharacter(character: Char, style: TextStyle) {
+    AnimatedContent(
+        targetState = character,
+        transitionSpec = {
+            (slideInVertically(tween(MOTION)) { it / 2 } + fadeIn(tween(MOTION)))
+                .togetherWith(slideOutVertically(tween(MOTION)) { -it / 2 } + fadeOut(tween(MOTION / 2)))
+                .using(SizeTransform(clip = false))
+        },
+        label = "digit",
+    ) { shown -> Text(shown.toString(), style = style) }
 }
 
 /** One month gives way to the next from the side it comes from; mirrored with the page. */

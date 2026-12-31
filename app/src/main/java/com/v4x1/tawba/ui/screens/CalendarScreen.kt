@@ -101,7 +101,7 @@ fun CalendarScreen(viewModel: CalendarViewModel = hiltViewModel()) {
         // The cards below grow and shrink with what there is to tell.
         val day = state.selected ?: state.today
         val opened = remember { day }
-        Column(Modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             NearEventCard(state)
             key(day) { DayCard(state, day, locale, Modifier.appear(play = day != opened)) }
             MonthEvents(state, locale, viewModel::select)
