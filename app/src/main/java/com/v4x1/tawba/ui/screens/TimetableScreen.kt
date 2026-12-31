@@ -1,5 +1,6 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -43,8 +44,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.components.FadingText
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
+import com.v4x1.tawba.ui.components.turnPage
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.theme.Cream
@@ -93,15 +96,16 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
                                     tint = Gold,
                                 )
                             }
-                            Text(
-                                DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month)
-                                    .replaceFirstChar { it.titlecase(locale) },
-                                fontSize = 28.sp,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .semantics { heading() },
-                            )
+                            val title = DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month)
+                                .replaceFirstChar { it.titlecase(locale) }
+                            FadingText(title, Modifier.weight(1f)) {
+                                Text(
+                                    it,
+                                    fontSize = 28.sp,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.semantics { heading() },
+                                )
+                            }
                             IconButton(onClick = { viewModel.move(1) }, colors = arrows) {
                                 Icon(
                                     painterResource(R.drawable.ic_chevron_right),
@@ -116,7 +120,14 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
             }
         },
     ) {
-        if (state != null) Table(state)
+        if (state != null) {
+            AnimatedContent(
+                targetState = state,
+                contentKey = { it.month },
+                transitionSpec = { turnPage(forward = targetState.month > initialState.month) },
+                label = "month",
+            ) { shown -> Table(shown) }
+        }
         TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
     }
 }

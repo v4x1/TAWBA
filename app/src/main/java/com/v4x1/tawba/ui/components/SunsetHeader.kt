@@ -47,7 +47,7 @@ fun SunsetHeader(
     val palette = LocalSeason.current
     val season = palette.season
     // A season's own look comes first.
-    val shown = art?.takeIf { season == Season.NONE } ?: palette.art
+    val shown = flowing(art?.takeIf { season == Season.NONE } ?: palette.art)
     Box(
         modifier = modifier
             .fillMaxWidth()

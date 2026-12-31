@@ -1,5 +1,12 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -30,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -38,6 +47,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -52,8 +62,10 @@ import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Season
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.PrayerIcon
+import com.v4x1.tawba.ui.components.RollingText
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
+import com.v4x1.tawba.ui.components.appear
 import com.v4x1.tawba.ui.components.prayerFade
 import com.v4x1.tawba.ui.countdown
 import com.v4x1.tawba.ui.displayName
@@ -67,8 +79,8 @@ import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
-import com.v4x1.tawba.ui.theme.skyFor
 import com.v4x1.tawba.ui.theme.headingFont
+import com.v4x1.tawba.ui.theme.skyFor
 import com.v4x1.tawba.ui.time
 import java.time.DayOfWeek
 import java.time.ZoneId
@@ -83,13 +95,15 @@ fun PrayerScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val ready = state as? PrayerUiState.Ready
+    // What had to be read first fades in; what was already there is simply shown.
+    val arriving = remember { state is PrayerUiState.Loading }
 
     ScreenScaffold(
         header = {
             SunsetHeader(minHeight = 300.dp, art = ready?.moment?.current?.let(::skyFor)) {
                 Column(Modifier.fillMaxWidth()) {
                     TopRow(ready?.place?.displayName(appLanguage()), onOpenLocation, onOpenSettings)
-                    if (ready != null) HeaderInfo(ready)
+                    if (ready != null) Box(Modifier.appear(arriving)) { HeaderInfo(ready) }
                 }
             }
         },
@@ -109,6 +123,7 @@ fun PrayerScreen(
                         friday = current.date.dayOfWeek == DayOfWeek.FRIDAY,
                         zoneId = current.zone.id,
                         clockFormat = current.clockFormat,
+                        modifier = Modifier.appear(arriving),
                     )
                     OutlinedButton(onClick = onOpenTimetable, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.timetable_title))
@@ -249,8 +264,16 @@ private fun HeaderInfo(state: PrayerUiState.Ready) {
             val (main, seconds) = countdown(state.now, target)
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row {
-                    Text(main, fontSize = 76.sp, color = Color.White, modifier = Modifier.alignByBaseline())
-                    Text(seconds, fontSize = 24.sp, color = Cream, modifier = Modifier.alignByBaseline())
+                    RollingText(
+                        main,
+                        LocalTextStyle.current.merge(TextStyle(fontSize = 76.sp, color = Color.White)),
+                        Modifier.alignByBaseline(),
+                    )
+                    RollingText(
+                        seconds,
+                        LocalTextStyle.current.merge(TextStyle(fontSize = 24.sp, color = Cream)),
+                        Modifier.alignByBaseline(),
+                    )
                 }
             }
         }
@@ -279,7 +302,8 @@ private fun HeaderInfo(state: PrayerUiState.Ready) {
 
 @Composable
 private fun NotificationBanner() {
-    val fix = rememberNotificationFix() ?: return
+    val fix = rememberNotificationFix()
+    AnimatedVisibility(visible = fix != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -293,7 +317,8 @@ private fun NotificationBanner() {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = fix) { Text(stringResource(R.string.action_allow)) }
+        TextButton(onClick = { fix?.invoke() }) { Text(stringResource(R.string.action_allow)) }
+    }
     }
 }
 
@@ -327,7 +352,14 @@ private fun NoPlaceCard(onOpenLocation: () -> Unit) {
  * as the design requires.
  */
 @Composable
-private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: String, clockFormat: ClockFormat) {
+private fun PrayerList(
+    day: DayTimes,
+    now: Prayer?,
+    friday: Boolean,
+    zoneId: String,
+    clockFormat: ClockFormat,
+    modifier: Modifier = Modifier,
+) {
     val arabic = appLanguage() == "ar"
     val formatter = rememberTimeFormatter(clockFormat)
     val zone = remember(zoneId) { ZoneId.of(zoneId) }
@@ -335,19 +367,22 @@ private fun PrayerList(day: DayTimes, now: Prayer?, friday: Boolean, zoneId: Str
 
     val surface = LocalSeason.current.surface
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Prayer.entries.forEach { prayer ->
                 val current = now == prayer
-                val textColor = if (current) Night else Cream
+                // The gold flows from one prayer to the next.
+                val lit by animateFloatAsState(if (current) 1f else 0f, tween(700), label = "current")
+                val textColor = lerp(Cream, Night, lit)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
+                        .prayerFade(prayer, surface)
                         .then(
-                            if (current) {
-                                Modifier.background(Brush.horizontalGradient(listOf(Gold, Ember)))
+                            if (lit > 0f) {
+                                Modifier.background(Brush.horizontalGradient(listOf(Gold, Ember)), alpha = lit)
                             } else {
-                                Modifier.prayerFade(prayer, surface)
+                                Modifier
                             },
                         )
                         .semantics(mergeDescendants = true) { selected = current }

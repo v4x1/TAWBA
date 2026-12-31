@@ -1,6 +1,15 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,8 +26,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -35,9 +44,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +58,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,6 +78,9 @@ import com.v4x1.tawba.data.AdhkarRepository
 import com.v4x1.tawba.data.ArabicTextSize
 import com.v4x1.tawba.domain.Dhikr
 import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.components.FadingText
+import com.v4x1.tawba.ui.components.MOTION
+import com.v4x1.tawba.ui.components.RollingText
 import com.v4x1.tawba.ui.components.SunsetHeader
 import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
@@ -188,6 +203,16 @@ private fun Pages(
         Progress(index, items.size, Modifier.weight(1f))
         TextSize(size, viewModel)
         val favourite = dhikr.id in favourites
+        // The heart jumps when it is chosen.
+        val beat = remember { Animatable(1f) }
+        var chosenBefore by remember(dhikr.id) { mutableStateOf(favourite) }
+        LaunchedEffect(dhikr.id, favourite) {
+            if (favourite != chosenBefore) {
+                chosenBefore = favourite
+                beat.snapTo(0.5f)
+                beat.animateTo(1f, spring(dampingRatio = 0.4f, stiffness = 500f))
+            }
+        }
         IconButton(onClick = { viewModel.setFavourite(dhikr.id, !favourite) }) {
             Icon(
                 painterResource(if (favourite) R.drawable.ic_heart_filled else R.drawable.ic_heart),
@@ -195,7 +220,12 @@ private fun Pages(
                     if (favourite) R.string.favourite_remove else R.string.favourite_add,
                 ),
                 tint = Gold,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier
+                    .size(24.dp)
+                    .graphicsLayer {
+                        scaleX = beat.value
+                        scaleY = beat.value
+                    },
             )
         }
     }
@@ -207,13 +237,15 @@ private fun Pages(
         }
 
         Counter(said, dhikr.repeat) { count() }
-        Text(
-            stringResource(if (allDone) R.string.adhkar_all_done else R.string.reader_hint),
-            color = if (allDone) Gold else Cream.copy(alpha = 0.7f),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 10.dp),
-        )
+        val hint = stringResource(if (allDone) R.string.adhkar_all_done else R.string.reader_hint)
+        FadingText(hint, Modifier.padding(bottom = 10.dp)) {
+            Text(
+                it,
+                color = if (allDone) Gold else Cream.copy(alpha = 0.7f),
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
@@ -271,6 +303,8 @@ private fun Page(dhikr: Dhikr, size: ArabicTextSize, onTap: () -> Unit) {
     val shape = RoundedCornerShape(topStart = 110.dp, topEnd = 110.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
     val tap by rememberUpdatedState(onTap)
     val scroll = rememberScrollState()
+    // A− and A+ grow the words smoothly.
+    val words by animateFloatAsState(size.sp.toFloat(), tween(MOTION), label = "words")
     // A short dhikr sits in the middle of the card; a long one scrolls.
     Box(
         modifier = Modifier
@@ -307,8 +341,8 @@ private fun Page(dhikr: Dhikr, size: ArabicTextSize, onTap: () -> Unit) {
                 dhikr.arabic,
                 style = TextStyle(
                     fontFamily = Amiri,
-                    fontSize = size.sp.sp,
-                    lineHeight = (size.sp * 1.9f).sp,
+                    fontSize = words.sp,
+                    lineHeight = (words * 1.9f).sp,
                     textDirection = TextDirection.Rtl,
                 ),
                 textAlign = TextAlign.Center,
@@ -348,12 +382,25 @@ private fun Counter(said: Int, repeat: Int, onCount: () -> Unit) {
     } else {
         stringResource(R.string.repeat_done)
     }
+    val face by animateColorAsState(if (left > 0) LocalSeason.current.surface else Gold, tween(400), label = "face")
+    // Each count gives the button a small push.
+    val push = remember { Animatable(1f) }
+    LaunchedEffect(said) {
+        if (said > 0) {
+            push.snapTo(0.92f)
+            push.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 500f))
+        }
+    }
     Box(
         modifier = Modifier
             .padding(vertical = 12.dp)
             .size(132.dp)
+            .graphicsLayer {
+                scaleX = push.value
+                scaleY = push.value
+            }
             .clip(CircleShape)
-            .background(if (left > 0) LocalSeason.current.surface else Gold)
+            .background(face)
             .clickable(enabled = left > 0, role = Role.Button, onClick = onCount)
             .semantics(mergeDescendants = true) { contentDescription = spoken },
         contentAlignment = Alignment.Center,
@@ -369,18 +416,31 @@ private fun Counter(said: Int, repeat: Int, onCount: () -> Unit) {
                 drawArc(color, -90f, 360f * part, useCenter = false, corner, arc, style = stroke)
             }
         }
-        if (left > 0) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(said.toString(), fontSize = 42.sp, lineHeight = 48.sp, color = Cream)
-                Text(stringResource(R.string.of_target, repeat.toString()), fontSize = 14.sp, color = Gold)
+        AnimatedContent(
+            targetState = left > 0,
+            contentAlignment = Alignment.Center,
+            transitionSpec = {
+                (scaleIn(spring(dampingRatio = 0.55f, stiffness = 400f), initialScale = 0.4f) + fadeIn())
+                    .togetherWith(fadeOut(tween(MOTION / 2)))
+            },
+            label = "done",
+        ) { counting ->
+            if (counting) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    RollingText(
+                        said.toString(),
+                        LocalTextStyle.current.merge(TextStyle(fontSize = 42.sp, lineHeight = 48.sp, color = Cream)),
+                    )
+                    Text(stringResource(R.string.of_target, repeat.toString()), fontSize = 14.sp, color = Gold)
+                }
+            } else {
+                Icon(
+                    painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = Night,
+                    modifier = Modifier.size(48.dp),
+                )
             }
-        } else {
-            Icon(
-                painterResource(R.drawable.ic_check),
-                contentDescription = null,
-                tint = Night,
-                modifier = Modifier.size(48.dp),
-            )
         }
     }
 }

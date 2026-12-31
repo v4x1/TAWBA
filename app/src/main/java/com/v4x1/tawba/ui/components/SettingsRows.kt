@@ -1,6 +1,7 @@
 package com.v4x1.tawba.ui.components
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,23 +18,19 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import com.v4x1.tawba.ui.theme.Cream
-import com.v4x1.tawba.ui.theme.Ember
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.material3.Icon
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,18 +39,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.v4x1.tawba.R
+import com.v4x1.tawba.ui.theme.Cream
+import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import kotlin.math.roundToInt
@@ -74,6 +76,8 @@ fun SettingsSection(@StringRes title: Int, content: @Composable () -> Unit) {
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(18.dp))
                 .background(LocalSeason.current.surface)
+                // Lines that come or go open and close the box smoothly.
+                .animateContentSize()
                 .padding(vertical = 6.dp),
         ) { content() }
     }
@@ -92,13 +96,9 @@ fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(label, modifier = Modifier.weight(1f))
-        Text(
-            value,
-            color = Gold,
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.End,
-            modifier = Modifier.widthIn(max = 170.dp),
-        )
+        FadingText(value, Modifier.widthIn(max = 170.dp), Alignment.CenterEnd) {
+            Text(it, color = Gold, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End)
+        }
         // Points towards the end of the line, to the left in Arabic.
         Icon(
             painterResource(R.drawable.ic_chevron_right),
@@ -179,7 +179,7 @@ fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Uni
                         .semantics { contentDescription = less },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
                 ) { Text("−") }
-                Text(value, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 10.dp))
+                RollingText(value, LocalTextStyle.current, Modifier.padding(horizontal = 10.dp))
                 OutlinedButton(
                     onClick = onPlus,
                     modifier = Modifier
@@ -196,16 +196,13 @@ fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Uni
 @Composable
 fun GoldSwitch(checked: Boolean) {
     val place by animateFloatAsState(if (checked) 1f else 0f, label = "switch")
-    val track = if (checked) {
-        Brush.horizontalGradient(listOf(Gold, Ember))
-    } else {
-        SolidColor(Cream.copy(alpha = 0.22f))
-    }
     Box(
         Modifier
             .size(width = 52.dp, height = 30.dp)
             .clip(CircleShape)
-            .background(track)
+            .background(SolidColor(Cream.copy(alpha = 0.22f)))
+            // The gold comes in as the knob crosses.
+            .background(Brush.horizontalGradient(listOf(Gold, Ember)), alpha = place.coerceIn(0f, 1f))
             .padding(3.dp),
     ) {
         Box(

@@ -1,13 +1,15 @@
 package com.v4x1.tawba.ui.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -23,16 +25,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -42,6 +48,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.v4x1.tawba.R
 import com.v4x1.tawba.ui.components.BottomBar
+import com.v4x1.tawba.ui.components.MOTION
 import com.v4x1.tawba.ui.screens.AdhkarScreen
 import com.v4x1.tawba.ui.screens.CalendarScreen
 import com.v4x1.tawba.ui.screens.LocationScreen
@@ -84,17 +91,16 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageOut(): ExitTra
 private fun Tabs(
     pager: PagerState,
     bar: Dp,
+    onBack: () -> Unit,
+    modifier: Modifier,
     onOpenSettings: () -> Unit,
     onOpenLocation: () -> Unit,
     onOpenTimetable: () -> Unit,
     onOpenReader: (String, String?) -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     // Back leads to the prayer screen before it leaves the app.
-    BackHandler(enabled = pager.currentPage != Tab.Prayer.ordinal) {
-        scope.launch { pager.scrollToPage(Tab.Prayer.ordinal) }
-    }
-    HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+    BackHandler(enabled = pager.currentPage != Tab.Prayer.ordinal, onBack = onBack)
+    HorizontalPager(state = pager, modifier = modifier.fillMaxSize()) { page ->
         Box(Modifier.fillMaxSize().padding(bottom = bar)) {
             when (Tab.entries[page]) {
                 Tab.Prayer -> PrayerScreen(
@@ -134,6 +140,20 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
     }
     val pager = rememberPagerState(initialPage = firstTab.ordinal) { Tab.entries.size }
     val scope = rememberCoroutineScope()
+    // A tapped tab's page glides in from its side, without running past the tabs between.
+    val arrive = remember { Animatable(1f) }
+    var side by remember { mutableFloatStateOf(1f) }
+    val goTo: (Tab) -> Unit = { tab ->
+        if (tab.ordinal != pager.currentPage) {
+            scope.launch {
+                side = if (tab.ordinal > pager.currentPage) 1f else -1f
+                arrive.snapTo(0f)
+                pager.scrollToPage(tab.ordinal)
+                arrive.animateTo(1f, tween(MOTION + 40, easing = FastOutSlowInEasing))
+            }
+        }
+    }
+    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
 
     val hasBottomBar = (route ?: start) == TABS
     // The bar lies over the screens, so that opening or closing a page moves nothing on the one behind.
@@ -171,6 +191,11 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 Tabs(
                     pager = pager,
                     bar = bar,
+                    onBack = { goTo(Tab.Prayer) },
+                    modifier = Modifier.graphicsLayer {
+                        alpha = arrive.value
+                        translationX = (1f - arrive.value) * 56.dp.toPx() * side * mirror
+                    },
                     onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
                     onOpenLocation = openLocation,
                     onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
@@ -208,9 +233,8 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 exit = fadeOut(tween(PAGE)),
             ) {
                 BottomBar(
-                    current = Tab.entries[pager.currentPage],
-                    // A tap goes straight there, without running past the tabs between.
-                    onSelect = { tab -> scope.launch { pager.scrollToPage(tab.ordinal) } },
+                    pager = pager,
+                    onSelect = goTo,
                     modifier = Modifier.onSizeChanged { barHeight = it.height },
                 )
             }

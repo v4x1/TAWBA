@@ -1,5 +1,10 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -13,8 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +49,7 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Qibla
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.components.appear
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
@@ -59,6 +65,9 @@ import kotlin.math.sin
 fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: QiblaViewModel = hiltViewModel()) {
     // The compass runs only while this tab is the one on screen, not while it waits beside another.
     val state by if (shown) viewModel.state.collectAsStateWithLifecycle() else remember { mutableStateOf(viewModel.latest) }
+
+    // Fades in if it had to be read first.
+    val arriving = remember { state.loading }
 
     ScreenScaffold(
         header = { TitleHeader(stringResource(R.string.qibla_title), stringResource(R.string.qibla_subtitle)) },
@@ -81,6 +90,7 @@ fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: Qi
             heading = state.heading ?: 0.0,
             aligned = state.aligned,
             modifier = Modifier
+                .appear(arriving)
                 .padding(top = 8.dp)
                 .widthIn(max = minOf(320, LocalConfiguration.current.screenHeightDp * 2 / 5).dp)
                 .fillMaxWidth()
@@ -88,14 +98,17 @@ fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: Qi
                 .semantics { contentDescription = description },
         )
 
+        val found by animateColorAsState(if (state.aligned) Ember else Gold, label = "found")
         Column(
             modifier = Modifier
+                .appear(arriving)
                 .clip(RoundedCornerShape(18.dp))
                 .background(LocalSeason.current.surface)
+                .animateContentSize()
                 .padding(horizontal = 24.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(heading ?: bearing, fontSize = 48.sp, color = if (state.aligned) Ember else Gold)
+            Text(heading ?: bearing, fontSize = 48.sp, color = found)
             val hint = when {
                 !state.hasCompass -> stringResource(R.string.qibla_no_compass)
                 state.needsCalibration -> stringResource(R.string.qibla_calibrate)
@@ -105,13 +118,21 @@ fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: Qi
                 else -> stringResource(R.string.qibla_turn_left, degreesText(-turn))
             }
             if (hint != null) {
-                // Announced once the Qibla is found, not at every degree.
-                Text(
-                    hint,
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { if (state.aligned) liveRegion = LiveRegionMode.Polite },
-                )
+                // One advice fades into another; a change of degrees alone is simply written.
+                AnimatedContent(
+                    targetState = hint,
+                    contentKey = { text -> text.filterNot(Char::isDigit) },
+                    contentAlignment = Alignment.Center,
+                    label = "hint",
+                ) { advice ->
+                    // Announced once the Qibla is found, not at every degree.
+                    Text(
+                        advice,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.semantics { if (state.aligned) liveRegion = LiveRegionMode.Polite },
+                    )
+                }
             }
             if (state.hasCompass) {
                 Text(
@@ -134,6 +155,7 @@ private fun degreesText(degrees: Double): String =
  */
 @Composable
 private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: Modifier) {
+    val ring by animateDpAsState(if (aligned) 10.dp else 6.dp, spring(dampingRatio = 0.45f), label = "ring")
     val measurer = rememberTextMeasurer()
     val letters = listOf(R.string.compass_north, R.string.compass_east, R.string.compass_south, R.string.compass_west)
         .map { stringResource(it) }
@@ -153,7 +175,7 @@ private fun Dial(bearing: Double, heading: Double, aligned: Boolean, modifier: M
             ),
             radius,
             center,
-            style = Stroke(if (aligned) 10.dp.toPx() else 6.dp.toPx()),
+            style = Stroke(ring.toPx()),
         )
 
         rotate(-heading.toFloat()) {

@@ -6,6 +6,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,8 +42,10 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.notifications.canPostNotifications
 import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.components.FadingText
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.components.appear
 import com.v4x1.tawba.ui.countryName
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.theme.Gold
@@ -86,19 +89,16 @@ fun WelcomeScreen(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(22.dp))
                 .background(LocalSeason.current.surface)
+                .animateContentSize()
                 .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(R.string.welcome_location), style = MaterialTheme.typography.titleMedium)
             if (place != null) {
-                Text(
-                    place.displayName(appLanguage()),
-                    color = Gold,
-                    fontFamily = headingFont,
-                    fontSize = 32.sp,
-                    textAlign = TextAlign.Center,
-                )
+                FadingText(place.displayName(appLanguage())) {
+                    Text(it, color = Gold, fontFamily = headingFont, fontSize = 32.sp, textAlign = TextAlign.Center)
+                }
                 val source = when {
                     chosen == null -> stringResource(R.string.from_time_zone)
                     place.fromGps -> stringResource(R.string.from_gps)
@@ -181,7 +181,7 @@ fun GpsProblem(status: GpsStatus) {
         GpsStatus.FAILED -> R.string.gps_failed to null
         GpsStatus.IDLE, GpsStatus.SEARCHING -> return
     }
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.appear(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(stringResource(message), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         if (settings != null) {
             TextButton(onClick = { context.startActivity(settings) }) {

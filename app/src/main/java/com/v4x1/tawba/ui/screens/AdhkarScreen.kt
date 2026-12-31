@@ -2,10 +2,12 @@ package com.v4x1.tawba.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +26,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,7 +45,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -62,6 +65,8 @@ import com.v4x1.tawba.domain.Suggestion
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.components.appear
+import com.v4x1.tawba.ui.components.pressable
 import com.v4x1.tawba.ui.theme.Amiri
 import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
@@ -108,6 +113,7 @@ fun AdhkarScreen(
     val suggested by viewModel.suggested.collectAsStateWithLifecycle()
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
+    var searched by remember { mutableStateOf(false) }
 
     ScreenScaffold(
         header = {
@@ -116,6 +122,7 @@ fun AdhkarScreen(
                 IconButton(
                     onClick = {
                         searching = !searching
+                        searched = true
                         query = ""
                     },
                     modifier = Modifier
@@ -132,7 +139,7 @@ fun AdhkarScreen(
             }
         },
     ) {
-        if (searching) {
+        AnimatedVisibility(visible = searching) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -141,14 +148,24 @@ fun AdhkarScreen(
                 shape = CircleShape,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+        if (searching) {
             if (query.isNotBlank()) {
                 val results = Adhkar.search(state.all, query)
                 if (results.isEmpty()) Text(stringResource(R.string.search_none))
-                results.forEach { dhikr -> Result(dhikr) { onOpen(dhikr.category, dhikr.id) } }
+                results.forEach { dhikr ->
+                    key(dhikr.id) { Result(dhikr, Modifier.appear()) { onOpen(dhikr.category, dhikr.id) } }
+                }
                 return@ScreenScaffold
             }
         }
 
+        // Back from the search, the page fades in again.
+        Column(
+            modifier = Modifier.appear(play = searched),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         val now = suggested?.suggestion?.category
         suggested?.let { SuggestionCard(it, state) { onOpen(it.suggestion.category, null) } }
 
@@ -186,6 +203,7 @@ fun AdhkarScreen(
                 row.forEach { id -> PlaceTile(category(id), Modifier.weight(1f)) { onOpen(id, null) } }
             }
         }
+        }
     }
 }
 
@@ -197,10 +215,9 @@ private fun SuggestionCard(suggested: Suggested, state: AdhkarState, onClick: ()
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
+            .pressable(shape, onClick = onClick)
             .background(LocalSeason.current.surface)
             .border(1.dp, Gold.copy(alpha = 0.4f), shape)
-            .clickable(role = Role.Button, onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -282,9 +299,8 @@ private fun SkyWindow(suggestion: Suggestion) {
 private fun FavouritesChip(onClick: () -> Unit) {
     Row(
         modifier = Modifier
-            .clip(CircleShape)
+            .pressable(CircleShape, onClick = onClick)
             .background(LocalSeason.current.surface)
-            .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 40.dp)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -311,11 +327,13 @@ private fun Moment(
 ) {
     val page = LocalSeason.current.backgroundTop
     val finished = stringResource(R.string.repeat_done)
+    // The dot fills, and the halo comes, rather than switching on.
+    val fill by animateFloatAsState(if (done || now) 1f else 0f, tween(500), label = "dot")
+    val halo by animateFloatAsState(if (now) 1f else 0f, tween(500), label = "halo")
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressable(RoundedCornerShape(16.dp), onClick = onClick)
             .semantics(mergeDescendants = true) { if (done) stateDescription = finished }
             .drawBehind {
                 val x = if (layoutDirection == LayoutDirection.Ltr) 20.dp.toPx() else size.width - 20.dp.toPx()
@@ -327,13 +345,10 @@ private fun Moment(
                     strokeWidth = 1.5.dp.toPx(),
                 )
                 val dot = Offset(x, middle)
-                if (now) drawCircle(Gold.copy(alpha = 0.25f), 13.dp.toPx(), dot)
-                if (done || now) {
-                    drawCircle(Gold, 7.dp.toPx(), dot)
-                } else {
-                    drawCircle(page, 7.dp.toPx(), dot)
-                    drawCircle(Gold, 7.dp.toPx(), dot, style = Stroke(1.8.dp.toPx()))
-                }
+                if (halo > 0f) drawCircle(Gold.copy(alpha = 0.25f * halo), 13.dp.toPx() * halo, dot)
+                drawCircle(page, 7.dp.toPx(), dot)
+                drawCircle(Gold, 7.dp.toPx(), dot, style = Stroke(1.8.dp.toPx()))
+                if (fill > 0f) drawCircle(Gold, 7.dp.toPx() * fill, dot)
             }
             .heightIn(min = 54.dp)
             .padding(start = 48.dp, end = 8.dp),
@@ -354,9 +369,8 @@ private fun Moment(
 private fun PlaceTile(category: Category, modifier: Modifier, onClick: () -> Unit) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(22.dp))
+            .pressable(RoundedCornerShape(22.dp), onClick = onClick)
             .background(LocalSeason.current.surface)
-            .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 88.dp)
             .padding(horizontal = 4.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -373,15 +387,14 @@ private fun PlaceTile(category: Category, modifier: Modifier, onClick: () -> Uni
 
 /** One dhikr found by the search. */
 @Composable
-private fun Result(dhikr: Dhikr, onClick: () -> Unit) {
+private fun Result(dhikr: Dhikr, modifier: Modifier, onClick: () -> Unit) {
     val language = appLanguage()
     val category = Categories.firstOrNull { it.id == dhikr.category }
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .pressable(RoundedCornerShape(22.dp), onClick = onClick)
             .background(LocalSeason.current.surface)
-            .clickable(role = Role.Button, onClick = onClick)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {

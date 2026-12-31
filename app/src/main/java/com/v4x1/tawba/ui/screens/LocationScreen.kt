@@ -3,6 +3,8 @@ package com.v4x1.tawba.ui.screens
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,6 +37,7 @@ import com.v4x1.tawba.domain.Place
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.components.appear
 import com.v4x1.tawba.ui.countryName
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.theme.Gold
@@ -74,13 +77,13 @@ fun LocationScreen(onDone: () -> Unit, viewModel: LocationViewModel = hiltViewMo
             textAlign = TextAlign.Center,
         )
 
-        if (gps == GpsStatus.SEARCHING) LinearProgressIndicator(Modifier.fillMaxWidth())
+        AnimatedVisibility(visible = gps == GpsStatus.SEARCHING) { LinearProgressIndicator(Modifier.fillMaxWidth()) }
         GpsProblem(gps)
 
         // When the phone cannot say where it is, its time zone usually can, in one tap.
         guess?.let { city ->
             if (gps != GpsStatus.IDLE && gps != GpsStatus.SEARCHING) {
-                OutlinedButton(onClick = { viewModel.select(city) }) {
+                OutlinedButton(onClick = { viewModel.select(city) }, modifier = Modifier.appear()) {
                     Text(stringResource(R.string.action_use_city, city.displayName(appLanguage())))
                 }
             }
@@ -133,6 +136,7 @@ private fun PlaceCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(LocalSeason.current.surface)
+            .animateContentSize()
             .padding(vertical = 6.dp),
     ) {
         places.forEach { place ->

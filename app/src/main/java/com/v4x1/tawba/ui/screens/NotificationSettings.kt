@@ -9,6 +9,12 @@ import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,6 +57,7 @@ import com.v4x1.tawba.notifications.canPostNotifications
 import com.v4x1.tawba.notifications.post
 import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.components.ChoiceDialog
+import com.v4x1.tawba.ui.components.FadingText
 import com.v4x1.tawba.ui.components.PrayerIcon
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
@@ -120,7 +127,11 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
         }
     }
 
-    if (!reminders.enabled) return
+    AnimatedVisibility(
+        visible = reminders.enabled,
+        enter = expandVertically() + fadeIn(),
+        exit = shrinkVertically() + fadeOut(),
+    ) {
     SettingsSection(R.string.section_reminders) {
         SwitchRow(stringResource(R.string.reminder_day_before), reminders.eventsDayBefore) { on ->
             viewModel.update { setEventsDayBefore(on) }
@@ -168,6 +179,7 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
             )
         }
     }
+    }
 }
 
 /** One prayer's bar with how it announces itself; a tap changes that. */
@@ -175,12 +187,13 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
 private fun AlertBar(prayer: Prayer, alert: Alert, enabled: Boolean, onSelect: (Alert) -> Unit) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     val name = stringResource(prayerName(prayer, friday = false))
+    val strength by animateFloatAsState(if (enabled && alert != Alert.OFF) 1f else 0.5f, label = "alert")
     // Laid out like the prayer screen: the picture and the colour start on the left in every language.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .alpha(if (enabled && alert != Alert.OFF) 1f else 0.5f)
+                .alpha(strength)
                 .clip(RoundedCornerShape(18.dp))
                 .prayerFade(prayer, Raised)
                 .clickable(enabled = enabled, role = Role.Button) { choosing = true }
@@ -191,7 +204,9 @@ private fun AlertBar(prayer: Prayer, alert: Alert, enabled: Boolean, onSelect: (
         ) {
             PrayerIcon(prayer)
             Text(name, modifier = Modifier.weight(1f))
-            Text(stringResource(alertName(alert)), color = Gold, style = MaterialTheme.typography.bodyMedium)
+            FadingText(stringResource(alertName(alert))) {
+                Text(it, color = Gold, style = MaterialTheme.typography.bodyMedium)
+            }
             Icon(
                 painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,

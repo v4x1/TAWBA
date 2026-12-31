@@ -1,5 +1,8 @@
 package com.v4x1.tawba.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,6 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,8 +52,11 @@ import com.v4x1.tawba.domain.Events
 import com.v4x1.tawba.domain.Hijri
 import com.v4x1.tawba.domain.IslamicEvent
 import com.v4x1.tawba.ui.appLanguage
+import com.v4x1.tawba.ui.components.FadingText
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SunsetHeader
+import com.v4x1.tawba.ui.components.appear
+import com.v4x1.tawba.ui.components.turnPage
 import com.v4x1.tawba.ui.eventName
 import com.v4x1.tawba.ui.hijriText
 import com.v4x1.tawba.ui.theme.Cream
@@ -79,17 +87,33 @@ fun CalendarScreen(viewModel: CalendarViewModel = hiltViewModel()) {
         },
     ) {
         if (state == null) return@ScreenScaffold
-        MonthGrid(state, locale, viewModel::select)
+        AnimatedContent(
+            targetState = state,
+            contentKey = { it.month },
+            transitionSpec = { turnPage(forward = targetState.month > initialState.month) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(LocalSeason.current.surface),
+            label = "month",
+        ) { shown -> MonthGrid(shown, locale, viewModel::select) }
 
-        NearEventCard(state)
-        DayCard(state, state.selected ?: state.today, locale)
-        MonthEvents(state, locale, viewModel::select)
+        // The cards below grow and shrink with what there is to tell.
+        val day = state.selected ?: state.today
+        val opened = remember { day }
+        Column(Modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NearEventCard(state)
+            key(day) { DayCard(state, day, locale, Modifier.appear(play = day != opened)) }
+            MonthEvents(state, locale, viewModel::select)
+        }
     }
 }
 
 @Composable
 private fun MonthHeader(state: CalendarState, locale: Locale, viewModel: CalendarViewModel) {
     val months = stringArrayResource(R.array.hijri_months)
+    val title = DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month)
+        .replaceFirstChar { it.titlecase(locale) }
     val first = Hijri.of(state.month.atDay(1), state.hijriAdjustment)
     val last = Hijri.of(state.month.atEndOfMonth(), state.hijriAdjustment)
     val hijriRange = when {
@@ -112,15 +136,14 @@ private fun MonthHeader(state: CalendarState, locale: Locale, viewModel: Calenda
                     tint = Gold,
                 )
             }
-            Text(
-                DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(state.month)
-                    .replaceFirstChar { it.titlecase(locale) },
-                fontSize = 30.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { heading() },
-            )
+            FadingText(title, Modifier.weight(1f)) {
+                Text(
+                    it,
+                    fontSize = 30.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
             IconButton(onClick = { viewModel.move(1) }) {
                 Icon(
                     painterResource(R.drawable.ic_chevron_right),
@@ -129,7 +152,9 @@ private fun MonthHeader(state: CalendarState, locale: Locale, viewModel: Calenda
                 )
             }
         }
-        Text(hijriRange, color = Gold, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        FadingText(hijriRange) {
+            Text(it, color = Gold, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        }
         TextButton(onClick = viewModel::today) { Text(stringResource(R.string.calendar_today), color = Cream) }
     }
 }
@@ -142,8 +167,6 @@ private fun MonthGrid(state: CalendarState, locale: Locale, onSelect: (LocalDate
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(LocalSeason.current.surface)
             .padding(5.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
@@ -186,12 +209,16 @@ private fun DayCell(
     val isSelected = date == state.selected
     val isToday = date == state.today
     val shape = RoundedCornerShape(12.dp)
-    val background = when {
-        isSelected -> Gold
-        isToday -> Ember
-        else -> Color.Transparent
-    }
-    val text = if (isSelected || isToday) Night else Cream
+    // The choice flows from one day to another.
+    val background by animateColorAsState(
+        when {
+            isSelected -> Gold
+            isToday -> Ember
+            else -> Gold.copy(alpha = 0f)
+        },
+        label = "day",
+    )
+    val text by animateColorAsState(if (isSelected || isToday) Night else Cream, label = "number")
     val names = events.mapNotNull { eventName(it.id) }.map { stringResource(it) }
     val description = listOf("${date.dayOfMonth}, ${hijri.day} ${months[hijri.month - 1]}")
         .plus(names)
@@ -249,7 +276,7 @@ private fun NearEventCard(state: CalendarState) {
 }
 
 @Composable
-private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
+private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale, modifier: Modifier) {
     val hijri = Hijri.of(date, state.hijriAdjustment)
     val events = Events.on(date, state.events, state.hijriAdjustment)
     val fastDay = state.suggestMondayThursday && Events.isVoluntaryFastDay(date, state.hijriAdjustment)
@@ -260,7 +287,7 @@ private fun DayCard(state: CalendarState, date: LocalDate, locale: Locale) {
     if (events.isEmpty() && !friday && !fastDay && !shawwal) return
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(LocalSeason.current.surface)

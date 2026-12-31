@@ -156,6 +156,48 @@ rm -f "$OUT/tap.txt"
 
 shot en prayer en-shortcut "${skip[@]}" --es open_tab qibla
 
+# A short film with animations on, to see the movement that still pictures cannot show.
+scales="window_animation_scale transition_animation_scale animator_duration_scale"
+for scale in $scales; do adb shell settings put global $scale 1; done
+shot en prayer motion-start "${skip[@]}"
+# Where the tabs of the bar are.
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+adb shell cat /sdcard/ui.xml | python3 -c '
+import re, sys
+import xml.etree.ElementTree as ET
+found = {}
+for node in ET.fromstring(sys.stdin.buffer.read()).iter("node"):
+    name = node.get("text")
+    if name in ("Prayer", "Qibla", "Tasbih", "Adhkar", "Calendar"):
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+        if name not in found or y1 > found[name][1]:
+            found[name] = ((x1 + x2) // 2, (y1 + y2) // 2)
+for name, (x, y) in found.items():
+    print(f"{name}={x}; bar={y}")
+' > "$OUT/bar.txt"
+if . "$OUT/bar.txt" && [ -n "${Calendar:-}" ]; then
+  adb shell screenrecord --time-limit 24 --size 540x1200 /sdcard/motion.mp4 &
+  sleep 2
+  for x in $Tasbih $Adhkar $Calendar $Prayer; do
+    adb shell input tap $x $bar
+    sleep 1.3
+  done
+  adb shell input swipe 900 1300 150 1300 250
+  sleep 1.3
+  adb shell input swipe 150 1300 900 1300 250
+  sleep 1.3
+  adb shell input swipe $Prayer $bar $Calendar $bar 1500
+  sleep 1.5
+  tap_text 'next month' || echo "No next month button"
+  sleep 1.5
+  wait
+  adb pull /sdcard/motion.mp4 "$OUT/motion.mp4"
+else
+  echo "The bottom bar was not found; no film" >&2
+fi
+for scale in $scales; do adb shell settings put global $scale 0; done
+rm -f "$OUT/tap.txt"
+
 # A small phone with very large text: nothing may be cut off.
 adb shell wm size 720x1280
 adb shell wm density 320
