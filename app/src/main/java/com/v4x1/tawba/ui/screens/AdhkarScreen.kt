@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -238,6 +239,8 @@ private fun SuggestionCard(suggested: Suggested, state: AdhkarState, onClick: ()
                     ),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
+                    // A little above the middle, where the sun, the lantern's top and the moon are.
+                    alignment = BiasAlignment(0f, -0.5f),
                     modifier = Modifier
                         .fillMaxWidth(0.76f)
                         .fillMaxHeight()
@@ -258,8 +261,8 @@ private fun SuggestionCard(suggested: Suggested, state: AdhkarState, onClick: ()
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.7f)
-                .heightIn(min = 160.dp)
-                .padding(20.dp),
+                .heightIn(min = 142.dp)
+                .padding(18.dp),
             verticalArrangement = Arrangement.Center,
         ) {
             val reason = when (suggested.suggestion) {

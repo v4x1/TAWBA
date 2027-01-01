@@ -88,7 +88,7 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.8.1 beta** (latest) | 24 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
+| **0.8.1 beta** (latest) | 24 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
 | 0.8.0 beta | 23 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.0/Tawba-0.8.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.0) |
 | 0.7.1 beta | 22 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.1/Tawba-0.7.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.1) |
 | 0.7.0 beta | 21 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.0/Tawba-0.7.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.0) |
