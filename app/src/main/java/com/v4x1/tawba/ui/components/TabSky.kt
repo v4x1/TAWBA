@@ -94,19 +94,19 @@ class TabSky {
 
     /** Brings a turn that was cut short, or has only just begun, to its end. */
     suspend fun settle() = coroutineScope {
-        launch { progress.animateTo(1f, spring(dampingRatio = 0.76f, stiffness = 230f, visibilityThreshold = 0.001f)) }
-        launch { reveal.animateTo(1f, tween(620, delayMillis = 60, easing = LinearEasing)) }
+        launch { progress.animateTo(1f, spring(dampingRatio = 0.74f, stiffness = 320f, visibilityThreshold = 0.001f)) }
+        launch { reveal.animateTo(1f, tween(480, delayMillis = 30, easing = LinearEasing)) }
     }
 
     /** How much of a page's header has appeared. */
-    fun header(page: Int): Float = shown(page, after = 0.08f)
+    fun header(page: Int): Float = shown(page, after = 0f)
 
     /** How much of what is under the header has appeared. */
-    fun body(page: Int): Float = shown(page, after = 0.36f)
+    fun body(page: Int): Float = shown(page, after = 0.22f)
 
     private fun shown(page: Int, after: Float): Float {
         if (page != arriving) return 1f
-        val part = ((reveal.value - after) / 0.64f).coerceIn(0f, 1f)
+        val part = ((reveal.value - after) / 0.74f).coerceIn(0f, 1f)
         val left = 1f - part
         return 1f - left * left * left
     }

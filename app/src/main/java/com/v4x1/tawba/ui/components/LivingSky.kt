@@ -77,8 +77,12 @@ fun LivingSky(modifier: Modifier = Modifier) {
     // A season's own colours come first.
     val art = flowing(if (season == Season.NONE) everyday else palette.art)
     val seconds = rememberSkySeconds()
-    // A layer of its own: the moving sky redraws nothing else.
-    Box(modifier.graphicsLayer().drawWithCache { sky(art, season, palette.backgroundTop, heavens, seconds) })
+    // A layer of its own: the moving sky redraws nothing else. Nothing of it may spill below.
+    Box(
+        modifier
+            .graphicsLayer { clip = true }
+            .drawWithCache { sky(art, season, palette.backgroundTop, heavens, seconds) },
+    )
 }
 
 /** Seconds that run while the screen is in front. With the phone's animations off they stand still. */
@@ -130,7 +134,8 @@ private val Clouds = listOf(
 
 /** The colour of the mosque against the hills. */
 private val Silhouette = Color(0xFF1B1434)
-private val LowSun = Color(0xFFF2A65A)
+private val LowSun = Color(0xFFF7A14F)
+private val HighSun = Color(0xFFFFD27A)
 private val Bird = Color(0xFF17122B)
 
 /** The shapes are made once for a size; each moment after that only moves them. */
@@ -178,6 +183,11 @@ private fun CacheDrawScope.sky(
         close()
     }
 
+    // 0 in the low headers and 1 in the tall one of the prayer screen. Everything that differs
+    // between them goes by this, so that nothing jumps while the sky changes its size.
+    val tall = ((h - 200.dp.toPx()) / 120.dp.toPx()).coerceIn(0f, 1f)
+    fun byHeight(low: Float, high: Float) = low + (high - low) * tall
+
     val unit = duneHeight / 88f
     val foot = Offset(x(0.19f), y(0.94f))
     val mosque = mosque(foot, unit)
@@ -188,16 +198,17 @@ private fun CacheDrawScope.sky(
     val travel = now.travel
     val arc = sin(PI.toFloat() * travel)
     val horizon = y(0.42f)
-    val highest = minOf(h * 0.22f, horizon)
+    val highest = minOf(h * byHeight(0.17f, 0.22f), horizon)
     val body = Offset(w * (0.08f + 0.84f * travel), horizon - (horizon - highest) * arc)
     // Behind the words in the middle it turns faint, so that they stay easy to read.
     val middle = (1f - abs(body.x / w - 0.5f) / 0.36f).coerceIn(0f, 1f)
-    val clear = 1f - 0.64f * middle * middle * (3f - 2f * middle)
-    val radius = minOf(duneHeight * 0.31f, 23.dp.toPx()) * (1f - 0.16f * arc)
+    // Only the low headers have their title there.
+    val clear = 1f - byHeight(0.46f, 0.12f) * middle * middle * (3f - 2f * middle)
+    val radius = minOf(duneHeight * 0.31f, byHeight(17f, 23f).dp.toPx()) * (1f - 0.16f * arc)
     val low = (1f - arc / 0.55f).coerceIn(0f, 1f)
-    val light = if (now.sunUp) lerp(art.sun, LowSun, low) else art.sun
+    val light = if (now.sunUp) lerp(HighSun, LowSun, low) else art.sun
     val halo = Brush.radialGradient(
-        listOf(light.copy(alpha = 0.34f * clear), light.copy(alpha = 0f)),
+        listOf(light.copy(alpha = 0.46f * clear), light.copy(alpha = 0f)),
         center = body,
         radius = radius * 3.2f,
     )
@@ -212,6 +223,12 @@ private fun CacheDrawScope.sky(
         null
     }
     // Never quite new, so that there is always a moon to see.
+    // Brightest at its heart, so that it shines even when it is faint.
+    val disc = Brush.radialGradient(
+        listOf(lerp(light, Color.White, 0.55f), light),
+        center = body,
+        radius = radius,
+    )
     val moon = if (now.sunUp) null else moon(body, radius * 0.9f, heavens.moonPhase.coerceIn(0.09f, 0.91f))
 
     val clouds = Clouds.map { cloud(it.scale) }
@@ -236,7 +253,7 @@ private fun CacheDrawScope.sky(
 
         drawCircle(halo, radius * 3.2f, body)
         if (moon == null) {
-            drawCircle(light.copy(alpha = clear), radius, body)
+            drawCircle(disc, radius, body, alpha = clear)
         } else {
             rotate(-22f, body) { drawPath(moon, light.copy(alpha = clear)) }
         }
@@ -259,12 +276,12 @@ private fun CacheDrawScope.sky(
         drawPath(floor, ground)
 
         if (season == Season.RAMADAN) {
-            val short = h < 260.dp.toPx()
             // They swing a little, as a lantern in the evening air does.
             val swing = sin(t * 1.1f) * 3f
+            // Between the app's name and the city on the prayer screen, at the sides elsewhere.
             listOf(
-                Offset(w * if (short) 0.10f else 0.25f, (if (short) 48 else 62).dp.toPx()) to swing,
-                Offset(w * if (short) 0.90f else 0.75f, (if (short) 62 else 82).dp.toPx()) to -swing,
+                Offset(w * byHeight(0.10f, 0.34f), byHeight(48f, 62f).dp.toPx()) to swing,
+                Offset(w * byHeight(0.90f, 0.66f), byHeight(62f, 82f).dp.toPx()) to -swing,
             ).forEach { (end, lean) ->
                 rotate(lean, Offset(end.x, 0f)) { drawLantern(end) }
             }
