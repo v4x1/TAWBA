@@ -80,7 +80,6 @@ import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.Night
 import com.v4x1.tawba.ui.theme.headingFont
-import com.v4x1.tawba.ui.theme.skyFor
 import com.v4x1.tawba.ui.time
 import java.time.DayOfWeek
 import java.time.ZoneId
@@ -100,7 +99,7 @@ fun PrayerScreen(
 
     ScreenScaffold(
         header = {
-            SunsetHeader(minHeight = 300.dp, art = ready?.moment?.current?.let(::skyFor)) {
+            SunsetHeader(minHeight = 300.dp) {
                 Column(Modifier.fillMaxWidth()) {
                     TopRow(ready?.place?.displayName(appLanguage()), onOpenLocation, onOpenSettings)
                     if (ready != null) Box(Modifier.appear(arriving)) { HeaderInfo(ready) }

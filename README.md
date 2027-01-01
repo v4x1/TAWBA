@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.8.1 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.9.0 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.8.1 beta** (latest) | 24 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
+| **0.9.0 beta** (latest) | 25 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.9.0/Tawba-0.9.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.9.0) |
+| 0.8.1 beta | 24 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
 | 0.8.0 beta | 23 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.0/Tawba-0.8.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.0) |
 | 0.7.1 beta | 22 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.1/Tawba-0.7.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.1) |
 | 0.7.0 beta | 21 | 2026-12-30 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.7.0/Tawba-0.7.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.7.0) |
@@ -113,6 +114,12 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.9.0
+
+- A living sky on every screen: the sun crosses it from sunrise to sunset and the moon, with tonight's shape, from sunset to sunrise, by your city's real times, with drifting clouds, birds by day and stars by night
+- Tapping a tab no longer fades the screen: the sky grows or shrinks to the new page's size, then the page rises into place
+- Settings rebuilt: five clear entries, each opening one short page
 
 ### New in 0.8.1
 

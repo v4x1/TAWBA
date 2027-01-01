@@ -8,12 +8,10 @@ import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -24,9 +22,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,13 +32,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -49,19 +46,31 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.v4x1.tawba.R
+import com.v4x1.tawba.domain.SkyTimes
 import com.v4x1.tawba.ui.components.BottomBar
 import com.v4x1.tawba.ui.components.Jump
-import com.v4x1.tawba.ui.components.MOTION
+import com.v4x1.tawba.ui.components.LocalHeavens
+import com.v4x1.tawba.ui.components.LocalTabSlot
+import com.v4x1.tawba.ui.components.TabSky
+import com.v4x1.tawba.ui.components.TabSkyBackdrop
+import com.v4x1.tawba.ui.components.TabSlot
+import com.v4x1.tawba.ui.components.heavensAt
 import com.v4x1.tawba.ui.screens.AdhkarScreen
 import com.v4x1.tawba.ui.screens.CalendarScreen
 import com.v4x1.tawba.ui.screens.LocationScreen
 import com.v4x1.tawba.ui.screens.PrayerScreen
 import com.v4x1.tawba.ui.screens.QiblaScreen
 import com.v4x1.tawba.ui.screens.ReaderScreen
+import com.v4x1.tawba.ui.screens.SettingsPage
+import com.v4x1.tawba.ui.screens.SettingsPageScreen
 import com.v4x1.tawba.ui.screens.SettingsScreen
+import com.v4x1.tawba.ui.screens.SkyViewModel
 import com.v4x1.tawba.ui.screens.TasbihScreen
 import com.v4x1.tawba.ui.screens.TimetableScreen
 import com.v4x1.tawba.ui.screens.WelcomeScreen
+import com.v4x1.tawba.ui.theme.LocalSeason
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -94,6 +103,7 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.pageOut(): ExitTra
 @Composable
 private fun Tabs(
     pager: PagerState,
+    sky: TabSky,
     bar: Dp,
     onBack: () -> Unit,
     modifier: Modifier,
@@ -104,18 +114,29 @@ private fun Tabs(
 ) {
     // Back leads to the prayer screen before it leaves the app.
     BackHandler(enabled = pager.currentPage != Tab.Prayer.ordinal, onBack = onBack)
-    HorizontalPager(state = pager, modifier = modifier.fillMaxSize()) { page ->
-        Box(Modifier.fillMaxSize().padding(bottom = bar)) {
-            when (Tab.entries[page]) {
-                Tab.Prayer -> PrayerScreen(
-                    onOpenSettings = onOpenSettings,
-                    onOpenLocation = onOpenLocation,
-                    onOpenTimetable = onOpenTimetable,
-                )
-                Tab.Qibla -> QiblaScreen(onOpenLocation = onOpenLocation, shown = pager.currentPage == page)
-                Tab.Tasbih -> TasbihScreen()
-                Tab.Adhkar -> AdhkarScreen(onOpen = onOpenReader)
-                Tab.Calendar -> CalendarScreen()
+    val palette = LocalSeason.current
+    Box(
+        modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(palette.backgroundTop, palette.backgroundBottom))),
+    ) {
+        // The pages are see-through at the top: the sky stays while a finger moves them over it.
+        TabSkyBackdrop(sky, pager)
+        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+            CompositionLocalProvider(LocalTabSlot provides remember(page) { TabSlot(sky, page) }) {
+                Box(Modifier.fillMaxSize().padding(bottom = bar)) {
+                    when (Tab.entries[page]) {
+                        Tab.Prayer -> PrayerScreen(
+                            onOpenSettings = onOpenSettings,
+                            onOpenLocation = onOpenLocation,
+                            onOpenTimetable = onOpenTimetable,
+                        )
+                        Tab.Qibla -> QiblaScreen(onOpenLocation = onOpenLocation, shown = pager.currentPage == page)
+                        Tab.Tasbih -> TasbihScreen()
+                        Tab.Adhkar -> AdhkarScreen(onOpen = onOpenReader)
+                        Tab.Calendar -> CalendarScreen()
+                    }
+                }
             }
         }
     }
@@ -128,7 +149,14 @@ private fun Page(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortcut: String? = null) {
+fun TawbaNavHost(
+    startTab: String? = null,
+    needsWelcome: Boolean = false,
+    shortcut: String? = null,
+    /** Lets the screenshot tests of debug builds show the sky of another minute of the day. */
+    skyMinute: Int? = null,
+    skyViewModel: SkyViewModel = hiltViewModel(),
+) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
@@ -144,27 +172,26 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
     }
     val pager = rememberPagerState(initialPage = firstTab.ordinal) { Tab.entries.size }
     val scope = rememberCoroutineScope()
-    // A tapped tab's page fades out to one side and the new one glides in from the other, without
-    // running past the tabs between.
-    val arrive = remember { Animatable(1f) }
-    var side by remember { mutableFloatStateOf(1f) }
+    val sky = remember { TabSky() }
     var turning by remember { mutableStateOf<Job?>(null) }
     var jump by remember { mutableStateOf<Jump?>(null) }
+    // A tap does not slide past the tabs between: the sky changes its size to the new page's.
     val goTo: (Tab) -> Unit = { tab ->
         jump = Jump(tab.ordinal)
         turning?.cancel()
         turning = scope.launch {
-            if (tab.ordinal != pager.currentPage) {
-                val direction = if (tab.ordinal > pager.currentPage) 1f else -1f
-                side = -direction
-                arrive.animateTo(0f, tween(90, easing = FastOutLinearInEasing))
-                pager.scrollToPage(tab.ordinal)
-                side = direction
-            }
-            arrive.animateTo(1f, tween(MOTION, easing = LinearOutSlowInEasing))
+            if (tab.ordinal == pager.currentPage) sky.settle() else sky.turnTo(pager, tab.ordinal)
         }
     }
-    val mirror = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    val now by skyViewModel.heavens.collectAsStateWithLifecycle()
+    val heavens = remember(now, skyMinute) {
+        if (skyMinute == null) {
+            now
+        } else {
+            val zone = ZoneId.systemDefault()
+            heavensAt(LocalDate.now(zone).atStartOfDay(zone).plusMinutes(skyMinute.toLong()).toInstant(), zone, SkyTimes())
+        }
+    }
 
     val hasBottomBar = (route ?: start) == TABS
     // The bar lies over the screens, so that opening or closing a page moves nothing on the one behind.
@@ -173,6 +200,7 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
 
     val openLocation = { navController.navigate(LOCATION) { launchSingleTop = true } }
 
+    CompositionLocalProvider(LocalHeavens provides heavens) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box {
             NavHost(
@@ -201,12 +229,10 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
             composable(TABS) {
                 Tabs(
                     pager = pager,
+                    sky = sky,
                     bar = bar,
                     onBack = { goTo(Tab.Prayer) },
-                    modifier = Modifier.graphicsLayer {
-                        alpha = arrive.value
-                        translationX = (1f - arrive.value) * 56.dp.toPx() * side * mirror
-                    },
+                    modifier = Modifier,
                     onOpenSettings = { navController.navigate(SETTINGS) { launchSingleTop = true } },
                     onOpenLocation = openLocation,
                     onOpenTimetable = { navController.navigate(TIMETABLE) { launchSingleTop = true } },
@@ -231,7 +257,26 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 }
             }
             composable(SETTINGS) {
-                Page { SettingsScreen(onBack = { navController.popBackStack() }, onOpenLocation = openLocation) }
+                Page {
+                    SettingsScreen(
+                        onBack = { navController.popBackStack() },
+                        onOpen = { page ->
+                            navController.navigate("$SETTINGS/${page.route}") { launchSingleTop = true }
+                        },
+                    )
+                }
+            }
+            composable(
+                route = "$SETTINGS/{page}",
+                arguments = listOf(navArgument("page") { type = NavType.StringType }),
+            ) { backStack ->
+                Page {
+                    SettingsPageScreen(
+                        page = SettingsPage.of(backStack.arguments?.getString("page")),
+                        onBack = { navController.popBackStack() },
+                        onOpenLocation = openLocation,
+                    )
+                }
             }
             composable(TIMETABLE) { Page { TimetableScreen(onBack = { navController.popBackStack() }) } }
             composable(LOCATION) { Page { LocationScreen(onDone = { navController.popBackStack() }) } }
@@ -251,10 +296,13 @@ fun TawbaNavHost(startTab: String? = null, needsWelcome: Boolean = false, shortc
                 )
             }
         }
-        // Screenshot tests of debug builds may ask to open the reader directly. This runs after
+        // Screenshot tests of debug builds may ask to open a page directly. This runs after
         // NavHost, which has to set up the routes first.
         LaunchedEffect(Unit) {
-            if (startTab?.startsWith("$READER/") == true) navController.navigate(startTab)
+            if (startTab?.startsWith("$READER/") == true || startTab?.startsWith("$SETTINGS/") == true) {
+                navController.navigate(startTab)
+            }
         }
+    }
     }
 }

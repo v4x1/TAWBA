@@ -2,6 +2,7 @@ package com.v4x1.tawba.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,9 +14,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -35,19 +38,30 @@ fun ScreenScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalSeason.current
+    // On the five tabs the sky and the page colour lie behind the pages.
+    val slot = LocalTabSlot.current
+    val scroll = rememberScrollState()
+    if (slot != null) SideEffect { slot.sky.follows(slot.page, scroll) }
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(palette.backgroundTop, palette.backgroundBottom)))
-            .verticalScroll(rememberScrollState()),
+            .then(
+                if (slot == null) {
+                    Modifier.background(Brush.verticalGradient(listOf(palette.backgroundTop, palette.backgroundBottom)))
+                } else {
+                    Modifier
+                },
+            )
+            .verticalScroll(scroll),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        header()
+        Box(Modifier.fillMaxWidth().arriving(slot, rise = 16) { sky, page -> sky.header(page) }) { header() }
+        val body = Modifier.arriving(slot, rise = 36) { sky, page -> sky.body(page) }
         Column(
             modifier = if (edgeToEdge) {
-                Modifier.fillMaxWidth().padding(vertical = 12.dp)
+                body.fillMaxWidth().padding(vertical = 12.dp)
             } else {
-                Modifier
+                body
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 12.dp)
@@ -58,6 +72,18 @@ fun ScreenScaffold(
         )
     }
 }
+
+/** After a tap on the bar, a page's things rise [rise] dp into place. */
+private inline fun Modifier.arriving(slot: TabSlot?, rise: Int, crossinline part: (TabSky, Int) -> Float): Modifier =
+    if (slot == null) {
+        this
+    } else {
+        graphicsLayer {
+            val shown = part(slot.sky, slot.page)
+            alpha = shown
+            translationY = (1f - shown) * rise.dp.toPx()
+        }
+    }
 
 /** Header with a title and a line under it. */
 @Composable

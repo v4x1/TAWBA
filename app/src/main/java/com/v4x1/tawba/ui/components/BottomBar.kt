@@ -268,7 +268,7 @@ fun BottomBar(pager: PagerState, jump: Jump?, onSelect: (Tab) -> Unit, modifier:
                         text = stringResource(tab.label),
                         color = colour,
                         maxLines = 1,
-                        autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 12.sp),
                         modifier = Modifier.padding(top = 3.dp, start = 2.dp, end = 2.dp),
                     )
                 }
