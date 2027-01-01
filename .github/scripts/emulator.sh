@@ -35,7 +35,15 @@ for i in 1 2 3; do
   adb shell am force-stop $PKG
   adb shell am start -W -n $PKG/.MainActivity | grep TotalTime >> "$OUT/start-time-release.txt"
 done
-adb shell monkey -p $PKG -s 11 --throttle 150 --pct-syskeys 0 --pct-appswitch 0 700 > "$OUT/monkey.txt" 2>&1
+# The taps take under a minute. A hang is reported with its log instead of using up the whole step.
+timeout 300 adb shell monkey -p $PKG -s 11 --throttle 150 --pct-syskeys 0 --pct-appswitch 0 700 > "$OUT/monkey.txt" 2>&1
+if [ $? = 124 ]; then
+  echo "The random taps did not finish" | tee "$OUT/monkey-hung.txt"
+  timeout 60 adb exec-out screencap -p > "$OUT/monkey-hung.png"
+  timeout 60 adb logcat -d -t 600 > "$OUT/monkey-hung.log"
+  timeout 30 adb shell pkill -f com.android.commands.monkey
+  FAILED=1
+fi
 adb logcat -d -b crash > "$OUT/crash-release.txt"
 if grep -q "$PKG" "$OUT/crash-release.txt"; then echo "The release build crashed"; FAILED=1; fi
 adb uninstall $PKG >/dev/null

@@ -34,13 +34,17 @@ val LocalTabSlot = compositionLocalOf<TabSlot?> { null }
  * new height, after which the page's own things rise into place.
  */
 @Stable
-class TabSky {
+class TabSky(
+    /** The page with nothing written in the top middle of its header. */
+    private val openPage: Int,
+) {
     private val heights = mutableStateMapOf<Int, Int>()
     private val scrolls = mutableStateMapOf<Int, ScrollState>()
     private val progress = Animatable(1f)
     private val reveal = Animatable(1f)
     private var fromHeight by mutableFloatStateOf(0f)
     private var fromShift by mutableFloatStateOf(0f)
+    private var fromOpen by mutableFloatStateOf(0f)
     private var arriving by mutableIntStateOf(-1)
 
     fun measured(page: Int, height: Int) {
@@ -59,6 +63,9 @@ class TabSky {
         fromShift,
         live(pager) { page -> minOf(scrolls[page]?.value ?: 0, heights[page] ?: 0).toFloat() },
     )
+
+    /** 1 when the page in front is [openPage], the one with nothing written in its top middle. */
+    fun openTop(pager: PagerState): Float = between(fromOpen, live(pager) { if (it == openPage) 1f else 0f })
 
     private fun between(from: Float, to: Float?): Float =
         if (to == null) from else from + (to - from) * progress.value
@@ -81,8 +88,10 @@ class TabSky {
         // Start from what is on the screen, even if the last turn had not finished.
         val height = height(pager)
         val shift = shift(pager)
+        val open = openTop(pager)
         fromHeight = height
         fromShift = shift
+        fromOpen = open
         progress.snapTo(0f)
         arriving = page
         reveal.snapTo(0f)
@@ -125,6 +134,6 @@ fun TabSkyBackdrop(sky: TabSky, pager: PagerState) {
             }
         },
     ) {
-        LivingSky(Modifier.matchParentSize())
+        LivingSky(Modifier.matchParentSize(), openTop = { sky.openTop(pager) })
     }
 }

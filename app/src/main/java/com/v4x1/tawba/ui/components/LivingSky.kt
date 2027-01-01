@@ -67,7 +67,11 @@ val LocalHeavens = compositionLocalOf { heavensAt(Instant.now(), ZoneId.systemDe
  * and hills. The art is not mirrored in right-to-left layouts.
  */
 @Composable
-fun LivingSky(modifier: Modifier = Modifier) {
+fun LivingSky(
+    modifier: Modifier = Modifier,
+    /** 1 where nothing is written in the top middle of the header, 0 where its title is. */
+    openTop: () -> Float = { 0f },
+) {
     val palette = LocalSeason.current
     val season = palette.season
     val heavens = LocalHeavens.current
@@ -81,7 +85,7 @@ fun LivingSky(modifier: Modifier = Modifier) {
     Box(
         modifier
             .graphicsLayer { clip = true }
-            .drawWithCache { sky(art, season, palette.backgroundTop, heavens, seconds) },
+            .drawWithCache { sky(art, season, palette.backgroundTop, heavens, seconds, openTop) },
     )
 }
 
@@ -145,6 +149,7 @@ private fun CacheDrawScope.sky(
     ground: Color,
     heavens: Heavens,
     seconds: State<Float>,
+    openTop: () -> Float,
 ): DrawResult {
     val w = size.width
     val h = size.height
@@ -202,13 +207,12 @@ private fun CacheDrawScope.sky(
     val body = Offset(w * (0.08f + 0.84f * travel), horizon - (horizon - highest) * arc)
     // Behind the words in the middle it turns faint, so that they stay easy to read.
     val middle = (1f - abs(body.x / w - 0.5f) / 0.36f).coerceIn(0f, 1f)
-    // Only the low headers have their title there.
-    val clear = 1f - byHeight(0.46f, 0.12f) * middle * middle * (3f - 2f * middle)
+    val behindWords = middle * middle * (3f - 2f * middle)
     val radius = minOf(duneHeight * 0.31f, byHeight(17f, 23f).dp.toPx()) * (1f - 0.16f * arc)
     val low = (1f - arc / 0.55f).coerceIn(0f, 1f)
     val light = if (now.sunUp) lerp(HighSun, LowSun, low) else art.sun
     val halo = Brush.radialGradient(
-        listOf(light.copy(alpha = 0.46f * clear), light.copy(alpha = 0f)),
+        listOf(light.copy(alpha = 0.46f), light.copy(alpha = 0f)),
         center = body,
         radius = radius * 3.2f,
     )
@@ -251,7 +255,8 @@ private fun CacheDrawScope.sky(
             shootingStar(t, now.stars)
         }
 
-        drawCircle(halo, radius * 3.2f, body)
+        val clear = 1f - (0.62f - 0.5f * openTop()) * behindWords
+        drawCircle(halo, radius * 3.2f, body, alpha = clear)
         if (moon == null) {
             drawCircle(disc, radius, body, alpha = clear)
         } else {

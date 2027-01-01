@@ -172,7 +172,7 @@ fun TawbaNavHost(
     }
     val pager = rememberPagerState(initialPage = firstTab.ordinal) { Tab.entries.size }
     val scope = rememberCoroutineScope()
-    val sky = remember { TabSky() }
+    val sky = remember { TabSky(openPage = Tab.Prayer.ordinal) }
     var turning by remember { mutableStateOf<Job?>(null) }
     var jump by remember { mutableStateOf<Jump?>(null) }
     // A tap does not slide past the tabs between: the sky changes its size to the new page's.
