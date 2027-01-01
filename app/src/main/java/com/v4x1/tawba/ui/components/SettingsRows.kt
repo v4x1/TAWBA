@@ -61,9 +61,9 @@ import com.v4x1.tawba.ui.theme.LocalSeason
 import kotlin.math.roundToInt
 
 @Composable
-fun SettingsSection(@StringRes title: Int, content: @Composable () -> Unit) {
+fun SettingsSection(@StringRes title: Int?, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        Text(
+        if (title != null) Text(
             stringResource(title),
             color = Gold,
             style = MaterialTheme.typography.titleSmall,

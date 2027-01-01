@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -16,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.domain.Season
+import com.v4x1.tawba.domain.SkyHour
 
 val Night = Color(0xFF0D111D)
 val Surface = Color(0xFF171D2E)
@@ -36,8 +38,6 @@ data class SkyArt(
     val duneBack: Color,
     val duneFront: Color,
     val sun: Color = Color(0xFFF3DBAE),
-    /** A crescent in place of the sun. */
-    val moon: Boolean = false,
 )
 
 private fun sky(top: Long, middle: Long, horizon: Long) =
@@ -54,8 +54,8 @@ private val Dusk = SkyArt(
     duneFront = Color(0xFF35254A),
 )
 
-/** The home screen's sky follows the prayer: the same calm colours, lighter or darker. */
-fun skyFor(prayer: Prayer): SkyArt = when (prayer) {
+/** The sky at the time of each prayer: the same calm colours, lighter or darker. */
+private fun skyFor(prayer: Prayer): SkyArt = when (prayer) {
     Prayer.FAJR -> Dusk.copy(
         sky = sky(0xFF0D0F26, 0xFF3A3670, 0xFF7D5C92, 0xFFD3A191),
         duneBack = Color(0xFF6C5078),
@@ -73,7 +73,33 @@ fun skyFor(prayer: Prayer): SkyArt = when (prayer) {
         sky = sky(0xFF0A0B1E, 0xFF1A1840, 0xFF2F2558, 0xFF4A3670),
         duneBack = Color(0xFF342A55),
         duneFront = Color(0xFF201A3B),
-        moon = true,
+    )
+}
+
+/** The warm first light after the sun is up. */
+private val Morning = SkyArt(
+    sky = sky(0xFF1A1A44, 0xFF554A88, 0xFFB56F8A, 0xFFECB07E),
+    duneBack = Color(0xFF8E5662),
+    duneFront = Color(0xFF35254A),
+)
+
+private fun artOf(hour: SkyHour): SkyArt = when (hour) {
+    SkyHour.NIGHT -> skyFor(Prayer.ISHA)
+    SkyHour.DAWN -> skyFor(Prayer.FAJR)
+    SkyHour.SUNRISE -> Morning
+    SkyHour.DAY -> skyFor(Prayer.DHUHR)
+    SkyHour.AFTERNOON -> skyFor(Prayer.ASR)
+    SkyHour.DUSK -> Dusk
+}
+
+/** The everyday colours part of the way from one hour's sky to another's. */
+fun skyBetween(from: SkyHour, to: SkyHour, blend: Float): SkyArt {
+    val a = artOf(from)
+    val b = artOf(to)
+    return a.copy(
+        sky = a.sky.zip(b.sky) { (stop, start), (_, end) -> stop to lerp(start, end, blend) },
+        duneBack = lerp(a.duneBack, b.duneBack, blend),
+        duneFront = lerp(a.duneFront, b.duneFront, blend),
     )
 }
 

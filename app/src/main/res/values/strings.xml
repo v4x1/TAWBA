@@ -289,5 +289,11 @@
     <string name="day_sleep">Sleep</string>
     <string name="reader_hint">Tap to count · swipe for the next</string>
     <string name="section_alerts">Prayer alerts</string>
-    <string name="section_reminders">Reminders</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="summary_notifications">Adhan and reminders</string>
+    <string name="summary_app">Clock, text size, sound, widgets</string>
+    <string name="section_daily">Regular reminders</string>
+    <string name="section_events">Islamic dates</string>
+    <string name="section_display">Display</string>
+    <string name="settings_advanced">Advanced options</string>
 </resources>

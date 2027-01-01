@@ -2,7 +2,6 @@ package com.v4x1.tawba.ui.screens
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.v4x1.tawba.data.AppSettings
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,8 +16,9 @@ class SettingsViewModel @Inject constructor(
     places: PlaceRepository,
 ) : ViewModel() {
 
+    /** Null until read, so that a switch never shows a wrong state for a moment. */
     val settings = repository.settings
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val place = places.active.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

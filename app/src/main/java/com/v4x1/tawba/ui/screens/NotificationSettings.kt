@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -108,13 +109,16 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
     val reminders = settings.reminders
     val fix = rememberNotificationFix()
 
-    SettingsSection(R.string.section_alerts) {
+    SettingsSection(null) {
         if (fix != null) {
             SettingsRow(stringResource(R.string.notifications_blocked), stringResource(R.string.action_allow), fix)
         }
         SwitchRow(stringResource(R.string.setting_all_notifications), reminders.enabled) { on ->
             viewModel.update { setNotifications(on) }
         }
+    }
+
+    SettingsSection(R.string.section_alerts) {
         Column(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -132,53 +136,66 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
         enter = expandVertically() + fadeIn(),
         exit = shrinkVertically() + fadeOut(),
     ) {
-    SettingsSection(R.string.section_reminders) {
-        SwitchRow(stringResource(R.string.reminder_day_before), reminders.eventsDayBefore) { on ->
-            viewModel.update { setEventsDayBefore(on) }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SettingsSection(R.string.section_daily) {
+                SwitchRow(stringResource(R.string.reminder_morning), reminders.morningAdhkar) { on ->
+                    viewModel.update { setMorningAdhkar(on) }
+                }
+                SwitchRow(stringResource(R.string.reminder_evening), reminders.eveningAdhkar) { on ->
+                    viewModel.update { setEveningAdhkar(on) }
+                }
+                SwitchRow(stringResource(R.string.reminder_jumuah), reminders.jumuah) { on ->
+                    viewModel.update { setJumuahReminder(on) }
+                }
+                SwitchRow(stringResource(R.string.reminder_monday_thursday), reminders.mondayThursday) { on ->
+                    viewModel.update { setMondayThursday(on) }
+                }
+                SwitchRow(stringResource(R.string.reminder_shawwal), reminders.shawwalSix) { on ->
+                    viewModel.update { setShawwalSix(on) }
+                }
+            }
+            SettingsSection(R.string.section_events) {
+                SwitchRow(stringResource(R.string.reminder_day_before), reminders.eventsDayBefore) { on ->
+                    viewModel.update { setEventsDayBefore(on) }
+                }
+                // The hour only matters for the reminder of the day before.
+                if (reminders.eventsDayBefore) {
+                    val time = reminders.eventTime
+                    val formatter = rememberTimeFormatter(settings.clockFormat)
+                    SettingsRow(stringResource(R.string.reminder_time), formatter.format(time)) {
+                        TimePickerDialog(
+                            context,
+                            { _, hour, minute -> viewModel.update { setEventTime(hour * 60 + minute) } },
+                            time.hour,
+                            time.minute,
+                            settings.clockFormat == ClockFormat.H24 ||
+                                settings.clockFormat == ClockFormat.SYSTEM && DateFormat.is24HourFormat(context),
+                        ).show()
+                    }
+                }
+                SwitchRow(stringResource(R.string.reminder_on_day), reminders.eventsOnTheDay) { on ->
+                    viewModel.update { setEventsOnTheDay(on) }
+                }
+            }
+            TextButton(
+                onClick = {
+                    val localized = AppLanguage.context(context)
+                    Channels.create(localized)
+                    context.post(
+                        2,
+                        localized.baseNotification(
+                            Channels.BEEP,
+                            localized.getString(R.string.test_notification),
+                            localized.getString(R.string.test_notification_text),
+                        ).build(),
+                    )
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.test_notification)) }
         }
-        val time = reminders.eventTime
-        val formatter = rememberTimeFormatter(settings.clockFormat)
-        SettingsRow(stringResource(R.string.reminder_time), formatter.format(time)) {
-            TimePickerDialog(
-                context,
-                { _, hour, minute -> viewModel.update { setEventTime(hour * 60 + minute) } },
-                time.hour,
-                time.minute,
-                settings.clockFormat == ClockFormat.H24 ||
-                    settings.clockFormat == ClockFormat.SYSTEM && DateFormat.is24HourFormat(context),
-            ).show()
-        }
-        SwitchRow(stringResource(R.string.reminder_on_day), reminders.eventsOnTheDay) { on ->
-            viewModel.update { setEventsOnTheDay(on) }
-        }
-        SwitchRow(stringResource(R.string.reminder_jumuah), reminders.jumuah) { on ->
-            viewModel.update { setJumuahReminder(on) }
-        }
-        SwitchRow(stringResource(R.string.reminder_morning), reminders.morningAdhkar) { on ->
-            viewModel.update { setMorningAdhkar(on) }
-        }
-        SwitchRow(stringResource(R.string.reminder_evening), reminders.eveningAdhkar) { on ->
-            viewModel.update { setEveningAdhkar(on) }
-        }
-        SwitchRow(stringResource(R.string.reminder_monday_thursday), reminders.mondayThursday) { on ->
-            viewModel.update { setMondayThursday(on) }
-        }
-        SwitchRow(stringResource(R.string.reminder_shawwal), reminders.shawwalSix) { on ->
-            viewModel.update { setShawwalSix(on) }
-        }
-        SettingsRow(stringResource(R.string.test_notification), "") {
-            val localized = AppLanguage.context(context)
-            Channels.create(localized)
-            context.post(
-                2,
-                localized.baseNotification(
-                    Channels.BEEP,
-                    localized.getString(R.string.test_notification),
-                    localized.getString(R.string.test_notification_text),
-                ).build(),
-            )
-        }
-    }
     }
 }
 

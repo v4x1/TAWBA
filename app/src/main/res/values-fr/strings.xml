@@ -287,5 +287,11 @@
     <string name="day_sleep">Sommeil</string>
     <string name="reader_hint">Touchez pour compter · glissez pour la suite</string>
     <string name="section_alerts">Alertes de prière</string>
-    <string name="section_reminders">Rappels</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="summary_notifications">Adhan et rappels</string>
+    <string name="summary_app">Horloge, taille du texte, son, widgets</string>
+    <string name="section_daily">Rappels réguliers</string>
+    <string name="section_events">Dates islamiques</string>
+    <string name="section_display">Affichage</string>
+    <string name="settings_advanced">Options avancées</string>
 </resources>

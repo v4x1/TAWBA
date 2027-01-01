@@ -157,7 +157,7 @@ fun flowing(art: SkyArt): SkyArt {
     val back by animateColorAsState(art.duneBack, slow, label = "back")
     val front by animateColorAsState(art.duneFront, slow, label = "front")
     // The same object while nothing changes, so that the sky is not drawn anew each second.
-    return remember(sky, sun, back, front, art.moon) {
+    return remember(sky, sun, back, front) {
         art.copy(sky = sky, sun = sun, duneBack = back, duneFront = front)
     }
 }

@@ -61,6 +61,13 @@ class MainActivity : AppCompatActivity() {
         )
         // Lets the screenshot tests of debug builds open a given tab.
         val startTab = if (BuildConfig.DEBUG) intent.getStringExtra("tab") else null
+        // Lets the screenshot tests of debug builds show the sky of an hour, given as "18:30".
+        val skyMinute = if (BuildConfig.DEBUG) {
+            intent.getStringExtra("sky")?.split(":")?.mapNotNull(String::toIntOrNull)
+                ?.takeIf { it.size == 2 }?.let { (hour, minute) -> hour * 60 + minute }
+        } else {
+            null
+        }
         // Lets the screenshot tests of debug builds start with a city already chosen.
         val demoCity = if (BuildConfig.DEBUG) intent.getStringExtra("city") else null
         if (demoCity != null) {
@@ -74,6 +81,7 @@ class MainActivity : AppCompatActivity() {
                     startTab = startTab,
                     needsWelcome = !ready.onboarded && !skipWelcome,
                     shortcut = shortcut,
+                    skyMinute = skyMinute,
                 )
             }
         }

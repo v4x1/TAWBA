@@ -38,6 +38,19 @@ for lang in en ar fr; do
     shot $lang $tab "$lang-$tab" "${skip[@]}"
   done
 done
+# The short pages of the settings.
+for page in notifications prayer app about; do
+  shot en settings/$page "en-settings-$page" "${skip[@]}"
+done
+shot ar settings/notifications ar-settings-notifications "${skip[@]}"
+shot ar settings/prayer ar-settings-prayer "${skip[@]}"
+# The sky through a day, and the night on the other screens.
+for hour in 06:40 07:30 12:40 17:00 18:00 23:00; do
+  shot en prayer "sky-${hour/:/}" "${skip[@]}" --es sky $hour
+done
+for tab in calendar tasbih adhkar; do
+  shot ar $tab "sky-night-$tab" "${skip[@]}" --es sky 23:00
+done
 for tab in qibla tasbih; do
   shot en $tab "en-$tab" "${skip[@]}"
   shot ar $tab "ar-$tab" "${skip[@]}"
