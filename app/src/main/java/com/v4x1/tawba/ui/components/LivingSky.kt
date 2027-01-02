@@ -42,6 +42,7 @@ import com.v4x1.tawba.ui.theme.Cream
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import com.v4x1.tawba.ui.theme.SkyArt
+import com.v4x1.tawba.ui.theme.seasonSky
 import com.v4x1.tawba.ui.theme.skyBetween
 import java.time.Instant
 import java.time.ZoneId
@@ -78,8 +79,12 @@ fun LivingSky(
     val everyday = remember(heavens.now.from, heavens.now.to, heavens.now.blend) {
         skyBetween(heavens.now.from, heavens.now.to, heavens.now.blend)
     }
-    // A season's own colours come first.
-    val art = flowing(if (season == Season.NONE) everyday else palette.art)
+    // In Ramadan and at Eid the season's colours tint the hour: noon is still day.
+    val night = heavens.now.stars
+    val tinted = remember(everyday, palette, night) {
+        if (season == Season.NONE) everyday else seasonSky(everyday, palette.art, night)
+    }
+    val art = flowing(tinted)
     val seconds = rememberSkySeconds()
     // A layer of its own: the moving sky redraws nothing else. Nothing of it may spill below.
     Box(

@@ -16,3 +16,16 @@ fun String.searchKey(): String =
         .replace('ة', 'ه')
         .replace('ى', 'ي')
         .trim()
+
+private val Between = Regex("[\\s'’\\-]+")
+
+/** The words typed into a search box, ready to look for. */
+fun searchWords(query: String): List<String> = query.searchKey().split(Between).filter { it.isNotEmpty() }
+
+/**
+ * Whether [key], itself a search key, holds every one of [words]. An Arabic article typed before a
+ * word may be missing there.
+ */
+fun containsWords(key: String, words: List<String>): Boolean = words.isNotEmpty() && words.all { word ->
+    word in key || word.length > 3 && word.startsWith("ال") && word.substring(2) in key
+}

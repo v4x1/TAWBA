@@ -1,8 +1,10 @@
 package com.v4x1.tawba.domain
 
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.floor
 
-/** The times that shape the sky, in minutes after midnight. The defaults serve until a city is known. */
+/** The times that shape the sky, in minutes after midnight. The defaults serve only where none are known. */
 data class SkyTimes(
     val fajr: Int = 5 * 60 + 30,
     val sunrise: Int = 7 * 60,
@@ -24,6 +26,22 @@ data class SkyNow(
     /** 0 in daylight, 1 in the dark of night. */
     val stars: Float,
 )
+
+/**
+ * The times of [date] at [place], on the clock of [zone]: late sunsets in summer, early ones in
+ * winter. The defaults where they cannot be computed.
+ */
+fun skyTimes(place: Place, date: LocalDate, settings: CalculationSettings, zone: ZoneId): SkyTimes {
+    val day = PrayerCalculator.calculate(place, date, settings) ?: return SkyTimes()
+    fun minute(prayer: Prayer) = day.at(prayer).atZone(zone).toLocalTime().toSecondOfDay() / 60
+    return SkyTimes(
+        fajr = minute(Prayer.FAJR),
+        sunrise = minute(Prayer.SUNRISE),
+        asr = minute(Prayer.ASR),
+        maghrib = minute(Prayer.MAGHRIB),
+        isha = minute(Prayer.ISHA),
+    )
+}
 
 object SkyClock {
     private const val DAY_MINUTES = 24 * 60

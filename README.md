@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 8.0+</strong> · Version <strong>0.9.1 beta</strong> · Free
+  <strong>Android 8.0+</strong> · Version <strong>0.9.2 beta</strong> · Free
 </p>
 
 <p align="center">
@@ -88,7 +88,8 @@ The screenshots below are captured from the Android app in the project's automat
 
 | Version | Version code | Release date | Android | Download |
 |---|---:|---|---|---|
-| **0.9.1 beta** (latest) | 26 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.9.1/Tawba-0.9.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.9.1) |
+| **0.9.2 beta** (latest) | 27 | 2027-01-02 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.9.2/Tawba-0.9.2.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.9.2) |
+| 0.9.1 beta | 26 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.9.1/Tawba-0.9.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.9.1) |
 | 0.9.0 beta | 25 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.9.0/Tawba-0.9.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.9.0) |
 | 0.8.1 beta | 24 | 2027-01-01 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.1/Tawba-0.8.1.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.1) |
 | 0.8.0 beta | 23 | 2026-12-31 | 8.0+ (API 26) | [⬇️ APK](https://github.com/v4x1/TAWBA/releases/download/v0.8.0/Tawba-0.8.0.apk) · [Release page](https://github.com/v4x1/TAWBA/releases/tag/v0.8.0) |
@@ -115,6 +116,14 @@ The screenshots below are captured from the Android app in the project's automat
 | 0.2.0 beta | 2 | 2026-12-22 | 8.0+ (API 26) | Replaced by 0.3.0 |
 
 The download button at the top of this page always gives the latest version. It installs over an older beta and keeps your settings.
+
+### New in 0.9.2
+
+- A search box in Settings: type in Arabic, English or French, whatever the app's language, and tap the result to go to its line
+- The Tasbih beads no longer show on the next page while swiping
+- On Friday the Jumu'ah row of the prayer list is green
+- A real airplane for the travel adhkar
+- The sky follows the season also before a city is chosen, and keeps day and night in Ramadan and at Eid
 
 ### New in 0.9.1
 

@@ -13,6 +13,8 @@
     <string name="adhkar_subtitle">ذكر الله</string>
     <string name="calendar_subtitle">الهجري والميلادي</string>
     <string name="settings_subtitle">خيارات التطبيق</string>
+    <string name="search_settings">ابحث في الإعدادات</string>
+    <string name="action_clear">مسح</string>
 
     <string name="action_settings">الإعدادات</string>
     <string name="action_back">رجوع</string>

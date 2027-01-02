@@ -21,16 +21,21 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -38,10 +43,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -58,12 +66,14 @@ import com.v4x1.tawba.ui.AppLanguage
 import com.v4x1.tawba.ui.appLanguage
 import com.v4x1.tawba.ui.components.ChoiceDialog
 import com.v4x1.tawba.ui.components.ChoiceRow
+import com.v4x1.tawba.ui.components.LocalFound
 import com.v4x1.tawba.ui.components.ScreenScaffold
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.Stepper
 import com.v4x1.tawba.ui.components.SwitchRow
 import com.v4x1.tawba.ui.components.TitleHeader
+import com.v4x1.tawba.ui.components.found
 import com.v4x1.tawba.ui.components.pressable
 import com.v4x1.tawba.ui.displayName
 import com.v4x1.tawba.ui.methodName
@@ -90,48 +100,70 @@ enum class SettingsPage(val route: String, val title: Int) {
     }
 }
 
-/** The settings: a few large entries, each leading to one short page. */
+/** The settings: a search box, then a few large entries, each leading to one short page. */
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
-    onOpen: (SettingsPage) -> Unit,
+    onOpen: (SettingsPage, SettingsItem?) -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val place by viewModel.place.collectAsStateWithLifecycle()
+    var query by rememberSaveable { mutableStateOf("") }
+    var choosingLanguage by rememberSaveable { mutableStateOf(false) }
+    val find = rememberSettingsSearch()
+    val focus = LocalFocusManager.current
 
     ScreenScaffold(
         header = { SettingsHeader(R.string.settings_title, stringResource(R.string.settings_subtitle), onBack) },
     ) {
         val current = settings ?: return@ScreenScaffold
+        SearchBox(query) { query = it }
+        if (choosingLanguage) LanguageDialog { choosingLanguage = false }
+        if (query.isNotBlank()) {
+            val results = find(query)
+            if (results.isEmpty()) Text(stringResource(R.string.search_none))
+            results.forEach { item ->
+                key(item) {
+                    Result(item) {
+                        focus.clearFocus()
+                        val page = item.page
+                        if (page == null) choosingLanguage = true else onOpen(page, item)
+                    }
+                }
+            }
+            return@ScreenScaffold
+        }
         Entry(
             R.drawable.ic_notify,
             stringResource(R.string.settings_notifications),
             stringResource(
                 if (current.reminders.enabled) R.string.summary_notifications else R.string.alert_off,
             ),
-        ) { onOpen(SettingsPage.Notifications) }
+        ) { onOpen(SettingsPage.Notifications, null) }
         val method = stringResource(methodName(current.calculation.method))
         Entry(
             R.drawable.ic_prayer,
             stringResource(R.string.section_prayer),
             place?.let { "${it.displayName(appLanguage())} · $method" } ?: method,
-        ) { onOpen(SettingsPage.PrayerTimes) }
-        LanguageEntry()
+        ) { onOpen(SettingsPage.PrayerTimes, null) }
+        LanguageEntry { choosingLanguage = true }
         Entry(R.drawable.ic_settings, stringResource(R.string.section_app), stringResource(R.string.summary_app)) {
-            onOpen(SettingsPage.App)
+            onOpen(SettingsPage.App, null)
         }
         Entry(
             R.drawable.ic_info,
             stringResource(R.string.section_about),
             stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-        ) { onOpen(SettingsPage.About) }
+        ) { onOpen(SettingsPage.About, null) }
     }
 }
 
 @Composable
 fun SettingsPageScreen(
     page: SettingsPage,
+    /** What a search was looking for, to be pointed out. */
+    item: SettingsItem?,
     onBack: () -> Unit,
     onOpenLocation: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
@@ -141,6 +173,15 @@ fun SettingsPageScreen(
 
     ScreenScaffold(header = { SettingsHeader(page.title, stringResource(R.string.settings_title), onBack) }) {
         val current = settings ?: return@ScreenScaffold
+        // A line that is not there at the moment: the switch that brings it back is pointed out.
+        val shown = when {
+            item == null -> null
+            item.needsNotifications && !current.reminders.enabled -> SettingsItem.ALL_NOTIFICATIONS
+            item == SettingsItem.EVENT_TIME && !current.reminders.eventsDayBefore -> SettingsItem.DAY_BEFORE
+            else -> item
+        }
+        val found = shown?.let { stringResource(it.title) }
+        CompositionLocalProvider(LocalFound provides found) {
         when (page) {
             SettingsPage.Notifications -> NotificationSettings(current, viewModel)
             SettingsPage.PrayerTimes -> {
@@ -168,7 +209,66 @@ fun SettingsPageScreen(
                 ResetButton(viewModel)
             }
         }
+        }
     }
+}
+
+/** Finds a setting by a word of its name or of its choices, in any of the app's languages. */
+@Composable
+private fun SearchBox(query: String, onChange: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    OutlinedTextField(
+        value = query,
+        onValueChange = onChange,
+        placeholder = { Text(stringResource(R.string.search_settings)) },
+        leadingIcon = {
+            Icon(painterResource(R.drawable.ic_search), contentDescription = null, tint = Gold)
+        },
+        trailingIcon = if (query.isEmpty()) {
+            null
+        } else {
+            {
+                IconButton(
+                    onClick = {
+                        onChange("")
+                        focus.clearFocus()
+                    },
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_close),
+                        contentDescription = stringResource(R.string.action_clear),
+                        tint = Cream,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+        },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+        shape = CircleShape,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("settings-search"),
+    )
+}
+
+/** One setting the search has found, and the page it is on. */
+@Composable
+private fun Result(item: SettingsItem, onClick: () -> Unit) {
+    val page = item.page
+    Entry(
+        when (page) {
+            SettingsPage.Notifications -> R.drawable.ic_notify
+            SettingsPage.PrayerTimes -> R.drawable.ic_prayer
+            SettingsPage.App -> R.drawable.ic_settings
+            SettingsPage.About -> R.drawable.ic_info
+            null -> R.drawable.ic_globe
+        },
+        stringResource(item.title),
+        stringResource(page?.title ?: R.string.settings_title),
+        onClick,
+    )
 }
 
 @Composable
@@ -223,34 +323,43 @@ private fun Entry(@DrawableRes icon: Int, title: String, summary: String, onClic
     }
 }
 
+@Composable
+private fun languages(): List<Pair<String, String>> = listOf(
+    "ar" to stringResource(R.string.language_ar),
+    "en" to stringResource(R.string.language_en),
+    "fr" to stringResource(R.string.language_fr),
+)
+
 /** The language stays one tap from the start, for whoever cannot read the one shown. */
 @Composable
-private fun LanguageEntry() {
-    var open by rememberSaveable { mutableStateOf(false) }
-    val languages = listOf(
-        "ar" to stringResource(R.string.language_ar),
-        "en" to stringResource(R.string.language_en),
-        "fr" to stringResource(R.string.language_fr),
+private fun LanguageEntry(onClick: () -> Unit) {
+    Entry(
+        R.drawable.ic_globe,
+        stringResource(R.string.setting_language),
+        languages().firstOrNull { it.first == AppLanguage.current }?.second.orEmpty(),
+        onClick,
     )
-    val label = stringResource(R.string.setting_language)
-    Entry(R.drawable.ic_globe, label, languages.firstOrNull { it.first == AppLanguage.current }?.second.orEmpty()) {
-        open = true
-    }
-    if (open) {
-        ChoiceDialog(
-            label,
-            languages,
-            AppLanguage.current,
-            onDismiss = { open = false },
-            onSelect = { AppLanguage.choose(it) },
-        )
-    }
+}
+
+@Composable
+private fun LanguageDialog(onDismiss: () -> Unit) {
+    ChoiceDialog(
+        stringResource(R.string.setting_language),
+        languages(),
+        AppLanguage.current,
+        onDismiss = onDismiss,
+        onSelect = { AppLanguage.choose(it) },
+    )
 }
 
 /** What few people ever need, closed until asked for. */
 @Composable
 private fun AdvancedSection(settings: AppSettings, viewModel: SettingsViewModel) {
-    var open by rememberSaveable { mutableStateOf(false) }
+    // Open already when a search leads to one of its lines.
+    val wanted = LocalFound.current
+    val inside = wanted == stringResource(R.string.setting_high_latitude) ||
+        wanted == stringResource(R.string.setting_adjust)
+    var open by rememberSaveable { mutableStateOf(inside) }
     val turn by animateFloatAsState(if (open) 90f else 0f, label = "advanced")
     val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     SettingsSection(null) {
@@ -427,7 +536,8 @@ private fun AboutSection() {
 @Composable
 private fun ResetButton(viewModel: SettingsViewModel) {
     var asking by rememberSaveable { mutableStateOf(false) }
-    OutlinedButton(onClick = { asking = true }) { Text(stringResource(R.string.setting_reset)) }
+    val label = stringResource(R.string.setting_reset)
+    OutlinedButton(onClick = { asking = true }, modifier = Modifier.found(label)) { Text(label) }
     if (!asking) return
     AlertDialog(
         onDismissRequest = { asking = false },
