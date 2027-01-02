@@ -44,6 +44,29 @@ for page in notifications prayer app about; do
 done
 shot ar settings/notifications ar-settings-notifications "${skip[@]}"
 shot ar settings/prayer ar-settings-prayer "${skip[@]}"
+# The search of the settings: words of one language typed while the app is in another.
+. .github/scripts/tap.sh
+search() { # app language, words, name, result to open
+  shot "$1" settings "$3" "${skip[@]}"
+  if tap_text 'Search settings|ابحث في الإعدادات|Chercher un réglage'; then
+    sleep 1
+    adb shell input text "$2"
+    sleep 2
+    adb exec-out screencap -p > "$OUT/$3.png"
+    adb shell input keyevent KEYCODE_BACK
+    sleep 1
+    # The page the result is on, with its line lit.
+    if [ -n "$4" ] && tap_text "$4"; then
+      sleep 1
+      adb exec-out screencap -p > "$OUT/$3-open.png"
+    fi
+  else
+    echo "No search box" >&2
+  fi
+}
+search ar vibra search-ar-english 'الاهتزاز'
+search en heure search-en-french 'Clock format|Time format|Clock'
+rm -f "$OUT/tap.txt"
 # The sky through a day, and the night on the other screens.
 for hour in 06:40 07:30 12:40 17:00 18:00 23:00; do
   shot en prayer "sky-${hour/:/}" "${skip[@]}" --es sky $hour
@@ -189,12 +212,21 @@ for name, (x, y) in found.items():
     print(f"{name}={x}; bar={y}")
 ' > "$OUT/bar.txt"
 if . "$OUT/bar.txt" && [ -n "${Calendar:-}" ]; then
-  adb shell screenrecord --time-limit 24 --size 540x1200 /sdcard/motion.mp4 &
+  adb shell screenrecord --time-limit 34 --size 540x1200 /sdcard/motion.mp4 &
   sleep 2
   for x in $Tasbih $Adhkar $Calendar $Prayer; do
     adb shell input tap $x $bar
     sleep 1.3
   done
+  # From the beads to the pages beside them, slowly: nothing of them may show on those.
+  adb shell input tap $Tasbih $bar
+  sleep 1.3
+  for way in "900 150" "150 900" "150 900" "900 150"; do
+    adb shell input swipe ${way% *} 1900 ${way#* } 1900 500
+    sleep 1.3
+  done
+  adb shell input tap $Prayer $bar
+  sleep 1.3
   adb shell input swipe 900 1300 150 1300 250
   sleep 1.3
   adb shell input swipe 150 1300 900 1300 250
@@ -222,6 +254,22 @@ adb shell wm size reset
 adb shell wm density reset
 adb shell settings put system font_scale 1.0
 adb shell cmd locale set-app-locales $PKG --locales en
+
+# The sky by the real date: the same hour in summer and in winter, a Friday, and noon in Ramadan.
+# 25 June and 24 December 2027 are Fridays, as is 19 February, early in Ramadan.
+adb root >/dev/null && adb wait-for-device
+adb shell settings put global auto_time 0
+dated() { # UTC date as MMDDhhmmYYYY, file name
+  adb shell am force-stop $PKG
+  adb shell date -u "$1.00" >/dev/null
+  shot en prayer "$2" "${skip[@]}"
+}
+dated 062518002027 date-summer-friday-1900
+dated 122418002027 date-winter-friday-1900
+dated 021911002027 date-ramadan-noon
+dated 021921002027 date-ramadan-night
+adb shell date -u "$(date -u +%m%d%H%M%Y.%S)" >/dev/null
+adb shell settings put global auto_time 1
 
 adb logcat -d -b crash > "$OUT/crash.txt"
 # Fail the build if the app crashed.

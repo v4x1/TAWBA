@@ -13,6 +13,8 @@
     <string name="adhkar_subtitle">Invocations</string>
     <string name="calendar_subtitle">Hégirien et grégorien</string>
     <string name="settings_subtitle">Options de l’application</string>
+    <string name="search_settings">Chercher un réglage</string>
+    <string name="action_clear">Effacer</string>
 
     <string name="action_settings">Réglages</string>
     <string name="action_back">Retour</string>

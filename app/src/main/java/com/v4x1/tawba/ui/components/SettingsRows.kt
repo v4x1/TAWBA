@@ -2,7 +2,9 @@ package com.v4x1.tawba.ui.components
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -32,13 +36,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -59,6 +67,7 @@ import com.v4x1.tawba.ui.theme.Ember
 import com.v4x1.tawba.ui.theme.Gold
 import com.v4x1.tawba.ui.theme.LocalSeason
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 @Composable
 fun SettingsSection(@StringRes title: Int?, content: @Composable () -> Unit) {
@@ -68,6 +77,7 @@ fun SettingsSection(@StringRes title: Int?, content: @Composable () -> Unit) {
             color = Gold,
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier
+                .found(stringResource(title))
                 .padding(start = 8.dp, bottom = 6.dp)
                 .semantics { heading() },
         )
@@ -89,6 +99,7 @@ fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .found(label)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 52.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -222,6 +233,7 @@ fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .found(label)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
             .heightIn(min = 52.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp),
@@ -230,5 +242,28 @@ fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     ) {
         Text(label, modifier = Modifier.weight(1f))
         GoldSwitch(checked)
+    }
+}
+
+/** The name of the line a search has led to. */
+val LocalFound = compositionLocalOf<String?> { null }
+
+/** The line a search has led to is brought into view and lit for a moment. */
+@Composable
+fun Modifier.found(name: String): Modifier {
+    if (LocalFound.current != name) return this
+    val view = remember { BringIntoViewRequester() }
+    val light = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        // After the page has slid in.
+        delay(350)
+        view.bringIntoView()
+        light.animateTo(1f, tween(250))
+        delay(1600)
+        light.animateTo(0f, tween(900))
+    }
+    return bringIntoViewRequester(view).drawWithContent {
+        drawRect(Gold, alpha = 0.22f * light.value)
+        drawContent()
     }
 }

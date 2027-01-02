@@ -61,6 +61,7 @@ import com.v4x1.tawba.ui.screens.LocationScreen
 import com.v4x1.tawba.ui.screens.PrayerScreen
 import com.v4x1.tawba.ui.screens.QiblaScreen
 import com.v4x1.tawba.ui.screens.ReaderScreen
+import com.v4x1.tawba.ui.screens.SettingsItem
 import com.v4x1.tawba.ui.screens.SettingsPage
 import com.v4x1.tawba.ui.screens.SettingsPageScreen
 import com.v4x1.tawba.ui.screens.SettingsScreen
@@ -260,19 +261,24 @@ fun TawbaNavHost(
                 Page {
                     SettingsScreen(
                         onBack = { navController.popBackStack() },
-                        onOpen = { page ->
-                            navController.navigate("$SETTINGS/${page.route}") { launchSingleTop = true }
+                        onOpen = { page, item ->
+                            val show = item?.name.orEmpty()
+                            navController.navigate("$SETTINGS/${page.route}?show=$show") { launchSingleTop = true }
                         },
                     )
                 }
             }
             composable(
-                route = "$SETTINGS/{page}",
-                arguments = listOf(navArgument("page") { type = NavType.StringType }),
+                route = "$SETTINGS/{page}?show={show}",
+                arguments = listOf(
+                    navArgument("page") { type = NavType.StringType },
+                    navArgument("show") { defaultValue = "" },
+                ),
             ) { backStack ->
                 Page {
                     SettingsPageScreen(
                         page = SettingsPage.of(backStack.arguments?.getString("page")),
+                        item = SettingsItem.entries.find { it.name == backStack.arguments?.getString("show") },
                         onBack = { navController.popBackStack() },
                         onOpenLocation = openLocation,
                     )

@@ -63,6 +63,7 @@ import com.v4x1.tawba.ui.components.PrayerIcon
 import com.v4x1.tawba.ui.components.SettingsRow
 import com.v4x1.tawba.ui.components.SettingsSection
 import com.v4x1.tawba.ui.components.SwitchRow
+import com.v4x1.tawba.ui.components.found
 import com.v4x1.tawba.ui.components.prayerFade
 import com.v4x1.tawba.ui.prayerName
 import com.v4x1.tawba.ui.rememberTimeFormatter
@@ -193,7 +194,7 @@ fun NotificationSettings(settings: AppSettings, viewModel: SettingsViewModel) {
                         ).build(),
                     )
                 },
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier.found(stringResource(R.string.test_notification)).heightIn(min = 48.dp),
             ) { Text(stringResource(R.string.test_notification)) }
         }
     }

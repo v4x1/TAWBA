@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -180,6 +181,20 @@ class AppTest {
                 up()
             }
             waitForText("Tap anywhere or swipe the beads to count")
+        }
+    }
+
+    @Test
+    fun settingsAreFoundInAnyLanguage() {
+        launch("settings").use {
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("settings-search").fetchSemanticsNodes().isNotEmpty()
+            }
+            // Arabic typed while the app is in English.
+            compose.onNodeWithTag("settings-search").performTextInput("اهتزاز")
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("Vibration").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Vibration").performClick()
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("Sounds").fetchSemanticsNodes().isNotEmpty() }
         }
     }
 

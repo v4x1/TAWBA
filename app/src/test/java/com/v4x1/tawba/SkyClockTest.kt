@@ -1,9 +1,13 @@
 package com.v4x1.tawba
 
 import com.v4x1.tawba.domain.SkyClock
+import com.v4x1.tawba.domain.skyTimes
+import com.v4x1.tawba.domain.Place
+import com.v4x1.tawba.domain.CalculationSettings
 import com.v4x1.tawba.domain.SkyHour
 import com.v4x1.tawba.domain.SkyTimes
 import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -55,5 +59,23 @@ class SkyClockTest {
         assertEquals(0.5f, SkyClock.moonPhase(LocalDate.of(2000, 1, 21).toEpochDay() + 0.2), 0.04f)
         val phase = SkyClock.moonPhase(LocalDate.of(2000, 2, 5).toEpochDay() + 0.5)
         assertTrue(phase < 0.04f || phase > 0.96f)
+    }
+
+    /** At seven in the evening in Tunis the sun is still up in June, and long gone in December. */
+    @Test
+    fun theSkyFollowsTheSeason() {
+        val zone = ZoneId.of("Africa/Tunis")
+        val tunis = Place(
+            name = "Tunis", nameAr = "تونس", country = "TN",
+            latitude = 36.8190, longitude = 10.1658, zoneId = zone.id,
+        )
+        fun on(month: Int) = skyTimes(tunis, LocalDate.of(2027, month, 21), CalculationSettings(), zone)
+        val summer = SkyClock.at(19 * 60f, on(6))
+        val winter = SkyClock.at(19 * 60f, on(12))
+        assertTrue(summer.sunUp)
+        assertTrue(summer.stars < 0.1f)
+        assertFalse(winter.sunUp)
+        assertTrue(winter.stars > 0.5f)
+        assertTrue(on(6).maghrib - on(12).maghrib > 120)
     }
 }

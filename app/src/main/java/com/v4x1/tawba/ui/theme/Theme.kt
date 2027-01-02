@@ -103,6 +103,25 @@ fun skyBetween(from: SkyHour, to: SkyHour, blend: Float): SkyArt {
     )
 }
 
+/** A season's colours over the sky of the hour: light by day, strong after dark. */
+fun seasonSky(hour: SkyArt, season: SkyArt, night: Float): SkyArt {
+    val strength = 0.3f + 0.6f * night
+    return hour.copy(
+        sky = hour.sky.map { (stop, color) -> stop to lerp(color, season.colorAt(stop), strength) },
+        duneBack = lerp(hour.duneBack, season.duneBack, strength),
+        duneFront = lerp(hour.duneFront, season.duneFront, strength),
+    )
+}
+
+/** The colour of the sky part of the way down, between the two stops around it. */
+private fun SkyArt.colorAt(stop: Float): Color {
+    val below = sky.indexOfFirst { it.first >= stop }
+    if (below <= 0) return if (below == 0) sky.first().second else sky.last().second
+    val (from, start) = sky[below - 1]
+    val (to, end) = sky[below]
+    return lerp(start, end, (stop - from) / (to - from))
+}
+
 /** Everything a seasonal theme may change. Screens read these values and never hard-code them. */
 @Immutable
 data class SeasonPalette(

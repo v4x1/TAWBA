@@ -376,7 +376,7 @@ private fun PrayerList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .prayerFade(prayer, surface)
+                        .prayerFade(prayer, surface, friday)
                         .then(
                             if (lit > 0f) {
                                 Modifier.background(Brush.horizontalGradient(listOf(Gold, Ember)), alpha = lit)

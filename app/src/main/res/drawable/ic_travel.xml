@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- An airliner seen from above, climbing to the upper right. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M21 3L3 10.500l7 3l3 7ZM10 13.500L21 3" android:fillColor="#29FFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:rotation="45" android:pivotX="12" android:pivotY="12">
+        <path
+            android:pathData="M12 2C12.900 2 13.500 3 13.500 4.400L13.500 8.800L21.200 13.600L21.200 15.600L13.500 13.300L13.500 17.800L16 19.800L16 21.400L12 20.300L8 21.400L8 19.800L10.500 17.800L10.500 13.300L2.800 15.600L2.800 13.600L10.500 8.800L10.500 4.400C10.500 3 11.100 2 12 2Z"
+            android:fillColor="#29FFFFFF"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

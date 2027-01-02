@@ -14,11 +14,11 @@ import com.v4x1.tawba.R
 import com.v4x1.tawba.domain.Prayer
 import com.v4x1.tawba.ui.theme.Cream
 
-/** The colour of each prayer's hour. */
-private fun hourColor(prayer: Prayer): Color = when (prayer) {
+/** The colour of each prayer's hour. On Friday the noon prayer is Jumu'ah, in green. */
+private fun hourColor(prayer: Prayer, friday: Boolean): Color = when (prayer) {
     Prayer.FAJR -> Color(0xFF5A4C96)
     Prayer.SUNRISE -> Color(0xFFAD5F73)
-    Prayer.DHUHR -> Color(0xFF3F6C9C)
+    Prayer.DHUHR -> if (friday) Color(0xFF2F7D55) else Color(0xFF3F6C9C)
     Prayer.ASR -> Color(0xFFA9683F)
     Prayer.MAGHRIB -> Color(0xFF8F456F)
     Prayer.ISHA -> Color(0xFF41377F)
@@ -39,8 +39,8 @@ private fun picture(prayer: Prayer): Int = when (prayer) {
  * A prayer's bar: the colour of its hour on the left, fading away into [base] towards the right.
  * Two colours only: a fade with a middle step brought down the graphics of the CI virtual phone.
  */
-fun Modifier.prayerFade(prayer: Prayer, base: Color): Modifier =
-    background(Brush.horizontalGradient(listOf(hourColor(prayer), base)))
+fun Modifier.prayerFade(prayer: Prayer, base: Color, friday: Boolean = false): Modifier =
+    background(Brush.horizontalGradient(listOf(hourColor(prayer, friday), base)))
 
 @Composable
 fun PrayerIcon(prayer: Prayer, tint: Color = Cream) {

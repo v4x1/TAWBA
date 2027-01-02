@@ -3,12 +3,12 @@ package com.v4x1.tawba.ui.screens
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.v4x1.tawba.data.AppSettings
+import com.v4x1.tawba.data.CityRepository
 import com.v4x1.tawba.data.PlaceRepository
 import com.v4x1.tawba.data.SettingsRepository
 import com.v4x1.tawba.domain.Place
-import com.v4x1.tawba.domain.Prayer
-import com.v4x1.tawba.domain.PrayerCalculator
 import com.v4x1.tawba.domain.SkyTimes
+import com.v4x1.tawba.domain.skyTimes
 import com.v4x1.tawba.ui.components.Heavens
 import com.v4x1.tawba.ui.components.heavensAt
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,11 +24,15 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 
-/** The sky of this moment, by the real prayer times of the chosen city. */
+/**
+ * The sky of this moment, by today's real times of the chosen city. Until one is chosen, by those
+ * of the largest city that keeps the phone's time.
+ */
 @HiltViewModel
 class SkyViewModel @Inject constructor(
     places: PlaceRepository,
     settings: SettingsRepository,
+    private val cities: CityRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -40,6 +44,7 @@ class SkyViewModel @Inject constructor(
     }
 
     private var cache: Pair<Any, SkyTimes>? = null
+    private var guessed: Pair<ZoneId, Place?>? = null
 
     val heavens = combine(places.active, settings.settings, ticker, ::build)
         .flowOn(Dispatchers.Default)
@@ -49,26 +54,19 @@ class SkyViewModel @Inject constructor(
             heavensAt(clock.instant(), ZoneId.systemDefault(), SkyTimes()),
         )
 
-    private fun build(place: Place?, settings: AppSettings, now: Instant): Heavens {
+    private suspend fun build(chosen: Place?, settings: AppSettings, now: Instant): Heavens {
+        val place = chosen ?: likelyPlace(ZoneId.systemDefault())
         val zone = place?.let { runCatching { ZoneId.of(it.zoneId) }.getOrNull() } ?: ZoneId.systemDefault()
         if (place == null) return heavensAt(now, zone, SkyTimes())
         val date = now.atZone(zone).toLocalDate()
         val key = Triple(place, settings.calculation, date)
-        val times = cache?.takeIf { it.first == key }?.second ?: timesOf(place, settings, now, zone)
-            .also { cache = key to it }
+        val times = cache?.takeIf { it.first == key }?.second
+            ?: skyTimes(place, date, settings.calculation, zone).also { cache = key to it }
         return heavensAt(now, zone, times)
     }
 
-    private fun timesOf(place: Place, settings: AppSettings, now: Instant, zone: ZoneId): SkyTimes {
-        val day = PrayerCalculator.calculate(place, now.atZone(zone).toLocalDate(), settings.calculation)
-            ?: return SkyTimes()
-        fun minute(prayer: Prayer) = day.at(prayer).atZone(zone).toLocalTime().toSecondOfDay() / 60
-        return SkyTimes(
-            fajr = minute(Prayer.FAJR),
-            sunrise = minute(Prayer.SUNRISE),
-            asr = minute(Prayer.ASR),
-            maghrib = minute(Prayer.MAGHRIB),
-            isha = minute(Prayer.ISHA),
-        )
+    private suspend fun likelyPlace(zone: ZoneId): Place? {
+        guessed?.takeIf { it.first == zone }?.let { return it.second }
+        return cities.guess(zone).also { guessed = zone to it }
     }
 }
