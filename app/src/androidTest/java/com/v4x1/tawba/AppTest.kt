@@ -194,7 +194,7 @@ class AppTest {
             compose.onNodeWithTag("settings-search").performTextInput("اهتزاز")
             compose.waitUntil(15_000) { compose.onAllNodesWithText("Vibration").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Vibration").performClick()
-            compose.waitUntil(15_000) { compose.onAllNodesWithText("Sounds").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(15_000) { compose.onAllNodesWithText("Sound effects").fetchSemanticsNodes().isNotEmpty() }
         }
     }
 
