@@ -123,7 +123,9 @@ private fun Tabs(
     ) {
         // The pages are see-through at the top: the sky stays while a finger moves them over it.
         TabSkyBackdrop(sky, pager)
-        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+        // The pages on both sides are built before a finger reaches for them. Building one during the
+        // swipe held the screen for a moment, with half of the old page still on it.
+        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page ->
             CompositionLocalProvider(LocalTabSlot provides remember(page) { TabSlot(sky, page) }) {
                 Box(Modifier.fillMaxSize().padding(bottom = bar)) {
                     when (Tab.entries[page]) {

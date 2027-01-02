@@ -11,6 +11,9 @@ import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -90,14 +93,17 @@ class AppTest {
         }
     }
 
+    /** A tab of the bar: a page waiting beside the one shown may carry the same word as its title. */
+    private fun tab(name: String) = compose.onNode(hasText(name) and hasClickAction())
+
     @Test
     fun bottomBarOpensEachTab() {
         launch().use {
-            compose.onNodeWithText("Tasbih").performClick()
+            tab("Tasbih").performClick()
             compose.onNodeWithText("Tap anywhere or swipe the beads to count").assertIsDisplayed()
-            compose.onNodeWithText("Adhkar").performClick()
+            tab("Adhkar").performClick()
             compose.onNodeWithText("Your day").assertIsDisplayed()
-            compose.onNodeWithText("Calendar").performClick()
+            tab("Calendar").performClick()
             compose.onNodeWithText("Today").assertIsDisplayed()
         }
     }
@@ -161,6 +167,8 @@ class AppTest {
         fun waitForText(text: String) = compose.waitUntil(15_000) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
+        // The pages beside the one shown are there too: a tab has changed once its words are in view.
+        fun waitToSee(text: String) = compose.waitUntil(15_000) { compose.onNodeWithText(text).isDisplayed() }
         launch("tasbih").use {
             waitForText("1 / $total")
             compose.onNodeWithTag("tasbih-phrases").performTouchInput { swipeLeft() }
@@ -174,13 +182,13 @@ class AppTest {
             waitForText("1 / $total")
             // Elsewhere on the screen the finger changes the tab.
             compose.onNodeWithText("Tap anywhere or swipe the beads to count").performTouchInput { swipeLeft() }
-            waitForText("Your day")
+            waitToSee("Your day")
             compose.onNodeWithText("Your day").performTouchInput {
                 down(centerLeft)
                 moveBy(Offset(700f, 0f), delayMillis = 100)
                 up()
             }
-            waitForText("Tap anywhere or swipe the beads to count")
+            waitToSee("Tap anywhere or swipe the beads to count")
         }
     }
 
