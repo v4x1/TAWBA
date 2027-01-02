@@ -73,6 +73,7 @@ import com.v4x1.tawba.ui.theme.LocalSeason
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
@@ -123,9 +124,17 @@ private fun Tabs(
     ) {
         // The pages are see-through at the top: the sky stays while a finger moves them over it.
         TabSkyBackdrop(sky, pager)
-        // The pages on both sides are built before a finger reaches for them. Building one during the
-        // swipe held the screen for a moment, with half of the old page still on it.
-        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page ->
+        // Every page is built before a finger reaches for it: building one in the middle of a swipe held
+        // the screen for a moment, with half of the old page still on it. They are built one at a time
+        // once the first page is up, so that the app opens no slower.
+        var ready by remember { mutableIntStateOf(0) }
+        LaunchedEffect(Unit) {
+            while (ready < Tab.entries.lastIndex) {
+                delay(350)
+                ready++
+            }
+        }
+        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), beyondViewportPageCount = ready) { page ->
             CompositionLocalProvider(LocalTabSlot provides remember(page) { TabSlot(sky, page) }) {
                 Box(Modifier.fillMaxSize().padding(bottom = bar)) {
                     when (Tab.entries[page]) {

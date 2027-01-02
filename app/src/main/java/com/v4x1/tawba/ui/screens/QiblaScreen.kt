@@ -64,7 +64,9 @@ import kotlin.math.sin
 @Composable
 fun QiblaScreen(onOpenLocation: () -> Unit, shown: Boolean = true, viewModel: QiblaViewModel = hiltViewModel()) {
     // The compass runs only while this tab is the one on screen, not while it waits beside another.
-    val state by if (shown) viewModel.state.collectAsStateWithLifecycle() else remember { mutableStateOf(viewModel.latest) }
+    val live by if (shown) viewModel.state.collectAsStateWithLifecycle() else remember { mutableStateOf(viewModel.latest) }
+    val still by viewModel.still.collectAsStateWithLifecycle()
+    val state = if (live.loading) still else live
 
     // Fades in if it had to be read first.
     val arriving = remember { state.loading }

@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class QiblaState(
@@ -46,15 +47,22 @@ class QiblaViewModel @Inject constructor(
         .flatMapLatest { place -> if (place == null) flowOf(QiblaState()) else track(place) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), QiblaState(loading = true))
 
+    /** The dial without the compass, ready for a page that waits beside another. */
+    val still = places.active
+        .map { place -> place?.let(::start) ?: QiblaState() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), QiblaState(loading = true))
+
     /** What was last shown, for a screen that is not listening to the compass. */
     val latest: QiblaState get() = state.value
 
+    private fun start(place: Place) = QiblaState(
+        place = place,
+        bearing = Qibla.bearing(place.latitude, place.longitude),
+        hasCompass = compass.available,
+    )
+
     private fun track(place: Place): Flow<QiblaState> = flow {
-        val start = QiblaState(
-            place = place,
-            bearing = Qibla.bearing(place.latitude, place.longitude),
-            hasCompass = compass.available,
-        )
+        val start = start(place)
         emit(start)
         if (!compass.available) return@flow
 
