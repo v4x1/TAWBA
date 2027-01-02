@@ -1,0 +1,21 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{3a60081 u0 com.v4x1.tawba/.widget.CountdownService}
+    intent={cmp=com.v4x1.tawba/.widget.CountdownService}
+    packageName=com.v4x1.tawba
+    processName=com.v4x1.tawba
+    baseDir=/data/app/~~x4jHc6fuV9waep19lGw4dw==/com.v4x1.tawba-bhWf1lb1mBJjjeIusnZjEw==/base.apk
+    dataDir=/data/user/0/com.v4x1.tawba
+    app=ProcessRecord{4c515db 6838:com.v4x1.tawba/u0a141}
+    mAllowWhileInUsePermissionInFgsReason=PROC_STATE_TOP
+    allowUiJobScheduling=true
+    recentCallingPackage=com.v4x1.tawba
+    recentCallingUid=10141
+    allowStartForeground=PROC_STATE_TOP
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: com.v4x1.tawba; callingUid: 10141; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.v4x1.tawba/.widget.CountdownService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=7001 types=40000000 foregroundNoti=Notification(channel=widget_countdown shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xffc9895c vis=PRIVATE)
+    createTime=-2m30s462ms startingBgTimeout=--
+    lastActivity=-2m30s462ms restartTime=-2m30s462ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1

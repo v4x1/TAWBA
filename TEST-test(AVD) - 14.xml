@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="8" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T09:24:21" hostname="localhost">
+  <testsuite name="com.v4x1.tawba.AppTest" tests="8" failures="0" errors="0" skipped="0" time="31.124" timestamp="2027-01-02T09:24:21" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="widgetsDrawInEveryLanguage" classname="com.v4x1.tawba.AppTest" time="0.903" />
+    <testcase name="tasbihCountsOneBead" classname="com.v4x1.tawba.AppTest" time="7.898" />
+    <testcase name="bottomBarOpensEachTab" classname="com.v4x1.tawba.AppTest" time="5.236" />
+    <testcase name="aFingerMovesBetweenPhrasesAndTabs" classname="com.v4x1.tawba.AppTest" time="5.016" />
+    <testcase name="arabicPrayerListKeepsNamesOnTheLeft" classname="com.v4x1.tawba.AppTest" time="3.188" />
+    <testcase name="firstSetupNeedsOneTap" classname="com.v4x1.tawba.AppTest" time="3.107" />
+    <testcase name="monthlyTimesOpenFromThePrayerScreen" classname="com.v4x1.tawba.AppTest" time="2.751" />
+    <testcase name="settingsAreFoundInAnyLanguage" classname="com.v4x1.tawba.AppTest" time="3.025" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,5 @@
+Prayer=140; bar=2200
+Qibla=340; bar=2200
+Tasbih=541; bar=2200
+Adhkar=741; bar=2200
+Calendar=941; bar=2200
